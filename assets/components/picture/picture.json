@@ -1,11 +1,13 @@
 {
   "schemaVersion": 1,
-  "version": "2.0.0",
+  "version": "2.1.0",
   "type": "component",
   "name": "picture",
   "slug": "picture",
   "assets": {
-    "css": { "loading": "critical" }
+    "css": {
+      "loading": "critical"
+    }
   },
   "dependencies": {
     "components": [],
@@ -14,5 +16,39 @@
     "heroes": [],
     "common": [],
     "modules": []
+  },
+  "acf": {
+    "fields": [
+      {
+        "key": "field_component_picture__images",
+        "label": "Images",
+        "name": "images",
+        "type": "group",
+        "required": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_component_picture__desktop",
+            "label": "Desktop",
+            "name": "desktop",
+            "type": "image",
+            "required": 0,
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all"
+          },
+          {
+            "key": "field_component_picture__mobile",
+            "label": "Mobile",
+            "name": "mobile",
+            "type": "image",
+            "required": 0,
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all"
+          }
+        ]
+      }
+    ]
   }
 }

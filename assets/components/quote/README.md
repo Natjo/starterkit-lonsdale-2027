@@ -59,3 +59,16 @@ L’image est rendue avec `component('image')` et conserve son texte alternatif
 WordPress. Le `<figcaption>` est omis si l’auteur et la source sont absents. Le
 lien est omis si l’URL est absente ou invalide. `class` est réservé dans
 `attributes`, car la classe du conteneur est construite par le composant.
+
+## Modèle ACF Forge
+
+`quote.json` fournit le groupe `quote` : citation WYSIWYG basique, auteur,
+source / fonction, image retournant un ID et URL de la source. Il s’insère comme
+copie éditable dans les définitions ACF de Forge :
+
+```php
+component('quote', $args['quote'] ?? []);
+```
+
+Le modèle ne change pas l’API : une fonction peut servir de `source`. Son URL
+reste facultative. Une citation vide ne produit toujours aucun rendu.

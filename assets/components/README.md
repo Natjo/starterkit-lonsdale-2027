@@ -273,3 +273,27 @@ l’élément affichée dans Forge et ses Design systems. Le suivi commence à
 `"1.0.0"` ; incrémenter cette valeur lors des prochaines évolutions.
 Elle est indépendante de `schemaVersion`, qui décrit le format du manifeste.
 Sans version déclarée, l’élément reste compatible et affiche « Version non renseignée ».
+
+## Modèles de champs ACF pour Forge
+
+Le manifeste existant d’un composant peut déclarer une section facultative
+`acf.fields`, au format des champs ACF JSON (`key`, `label`, `name`, `type`,
+`sub_fields` et réglages standards). Picture, Quote et Header en fournissent un exemple.
+Ce sont des modèles éditoriaux ; ils ne créent aucun groupe dans WordPress et
+ne changent pas le rendu PHP du composant.
+
+Forge propose ces modèles dans « Ajouter les champs d’un composant », dans tous
+ses éditeurs de définitions ACF, y compris les groupes et répéteurs. Les composants
+du projet sont présentés avant les modèles du starter. Sans section `acf`, le
+composant n’est pas proposé.
+
+L’insertion copie les champs et leurs réglages. Chaque copie reçoit des clés ACF
+uniques, ses conditions internes sont remappées, et les noms déjà utilisés au
+même niveau sont suffixés (`images_2`, etc.). Les champs restent éditables et
+indépendants : une synchronisation du starter ne modifie pas les copies existantes.
+Les conditions doivent référencer des clés présentes dans le modèle ; les clones
+vers des groupes externes ne sont pas pris en charge. La limite est de 256 champs
+et 12 niveaux d’imbrication par modèle.
+
+Ajouter les champs n’active pas le composant PHP. Déclarer son utilisation dans
+les dépendances du manifeste de la strate ou du hero concerné comme d’habitude.

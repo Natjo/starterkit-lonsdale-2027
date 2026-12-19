@@ -155,3 +155,16 @@ Produit :
 - `lsd_image_file_dimensions()` ;
 - `starter_enqueue_preload_image()` ;
 - `wp_check_filetype()`.
+
+## Modèle ACF Forge
+
+`picture.json` fournit le groupe `images`, avec deux champs image `desktop` et
+`mobile` retournant des IDs. Son insertion dans l’éditeur ACF de Forge produit
+une copie éditable. Le payload correspondant est :
+
+```php
+component('picture', ['images' => $args['images'] ?? null]);
+```
+
+Les champs sont facultatifs par défaut. Le modèle ne crée aucun groupe ACF
+partagé dans le BO et ne change pas l’API du composant.

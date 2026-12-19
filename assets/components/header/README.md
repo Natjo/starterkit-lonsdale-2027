@@ -87,3 +87,18 @@ Les sous-composants gèrent eux-mêmes les valeurs vides. `class` est réservé 
 
 Le `<header>` représente l’introduction d’une section, d’un article ou d’un
 bloc de contenu. Il ne doit pas être placé dans un autre élément `<header>`.
+
+## Modèle ACF Forge
+
+`header.json` fournit le groupe `header` : titre texte, texte WYSIWYG basique et
+lien ACF retournant un tableau. Les trois champs sont facultatifs par défaut.
+Le modèle apparaît dans « Ajouter les champs d’un composant » après
+synchronisation du starter et s’insère comme copie indépendante et éditable.
+
+```php
+component('header', $args['header'] ?? []);
+```
+
+Les options de présentation (`classes`, `title_classes`, etc.) restent fournies
+par le template PHP. Insérer les champs n’active pas le composant : déclarer
+`header` dans les dépendances du manifeste de l’élément qui le rend.

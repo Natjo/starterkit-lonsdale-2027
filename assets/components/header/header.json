@@ -1,18 +1,63 @@
 {
   "schemaVersion": 1,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "component",
   "name": "header",
   "slug": "header",
   "assets": {
-    "css": { "loading": "critical" }
+    "css": {
+      "loading": "critical"
+    }
   },
   "dependencies": {
-    "components": ["title","text","link"],
+    "components": [
+      "title",
+      "text",
+      "link"
+    ],
     "cards": [],
     "strates": [],
     "heroes": [],
     "common": [],
     "modules": []
+  },
+  "acf": {
+    "fields": [
+      {
+        "key": "field_component_header_group",
+        "label": "Header",
+        "name": "header",
+        "type": "group",
+        "required": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_component_header_title",
+            "label": "Titre",
+            "name": "title",
+            "type": "text",
+            "required": 0
+          },
+          {
+            "key": "field_component_header_text",
+            "label": "Texte",
+            "name": "text",
+            "type": "wysiwyg",
+            "required": 0,
+            "tabs": "all",
+            "toolbar": "basic",
+            "media_upload": 0
+          },
+          {
+            "key": "field_component_header_link",
+            "label": "Lien",
+            "name": "link",
+            "type": "link",
+            "required": 0,
+            "return_format": "array"
+          }
+        ]
+      }
+    ]
   }
 }

@@ -1,18 +1,77 @@
 {
   "schemaVersion": 1,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "component",
   "name": "quote",
   "slug": "quote",
   "assets": {
-    "css": { "loading": "normal" }
+    "css": {
+      "loading": "normal"
+    }
   },
   "dependencies": {
-    "components": ["image"],
+    "components": [
+      "image"
+    ],
     "cards": [],
     "strates": [],
     "heroes": [],
     "common": [],
     "modules": []
+  },
+  "acf": {
+    "fields": [
+      {
+        "key": "field_component_quote_group",
+        "label": "Citation",
+        "name": "quote",
+        "type": "group",
+        "required": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_component_quote__quote",
+            "label": "Citation",
+            "name": "quote",
+            "type": "wysiwyg",
+            "required": 0,
+            "tabs": "all",
+            "toolbar": "basic",
+            "media_upload": 0
+          },
+          {
+            "key": "field_component_quote__author",
+            "label": "Auteur",
+            "name": "author",
+            "type": "text",
+            "required": 0
+          },
+          {
+            "key": "field_component_quote__source",
+            "label": "Source / fonction",
+            "name": "source",
+            "type": "text",
+            "required": 0
+          },
+          {
+            "key": "field_component_quote__image",
+            "label": "Image",
+            "name": "image",
+            "type": "image",
+            "required": 0,
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all"
+          },
+          {
+            "key": "field_component_quote__url",
+            "label": "Lien de la source",
+            "name": "url",
+            "type": "url",
+            "required": 0
+          }
+        ]
+      }
+    ]
   }
 }
