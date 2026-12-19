@@ -85,6 +85,18 @@ Ne pas renommer une clé de layout ou de champ déjà utilisée sans prévoir la
 migration des contenus enregistrés. Ne pas recopier les champs du groupe
 **Strates - Options** dans chaque layout : utiliser son clone.
 
+## Groupes de strates dans Forge
+
+Le catalogue `assets/strate-groups/` fournit des modèles de contenus flexibles
+avec leur sélection ordonnée de strates et leurs règles de localisation.
+Voir le [README des groupes](../strate-groups/README.md).
+
+Pour un site généré avec des groupes explicites, Forge crée une définition ACF
+source par strate. Les layouts des contenus flexibles clonent ces définitions
+sans préfixer les noms. Chaque flexible conserve le nom `strates` : les appels
+`strate()` et le dispatcher existant gardent leur contrat. Les groupes doivent
+avoir des règles qui ne se chevauchent pas.
+
 ## Options communes
 
 La plupart des strates configurables utilisent :

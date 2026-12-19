@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "type": "strate-group",
+  "name": "Strates Homepage",
+  "slug": "strates-homepage",
+  "strates": [],
+  "locations": [
+    [
+      {
+        "param": "page_type",
+        "operator": "==",
+        "value": "front_page"
+      }
+    ]
+  ]
+}

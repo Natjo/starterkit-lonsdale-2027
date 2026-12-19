@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "type": "strate-group",
+  "name": "Strates",
+  "slug": "strates",
+  "strates": [],
+  "locations": [
+    [
+      {
+        "param": "post_type",
+        "operator": "==",
+        "value": "page"
+      }
+    ]
+  ]
+}
