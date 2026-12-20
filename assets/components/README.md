@@ -285,9 +285,9 @@ Ce sont des modèles éditoriaux ; ils ne créent aucun groupe dans WordPress et
 ne changent pas le rendu PHP du composant.
 
 Forge propose ces modèles dans « Ajouter les champs d’un composant », dans tous
-ses éditeurs de définitions ACF, y compris les groupes et répéteurs. Les composants
-du projet sont présentés avant les modèles du starter. Sans section `acf`, le
-composant n’est pas proposé.
+ses éditeurs de définitions ACF, y compris les groupes et répéteurs. Seuls les
+composants activés dans le site sont proposés. Sans section `acf`, le composant
+n’est pas proposé.
 
 L’insertion copie les champs et leurs réglages. Chaque copie reçoit des clés ACF
 uniques, ses conditions internes sont remappées, et les noms déjà utilisés au
@@ -297,5 +297,6 @@ Les conditions doivent référencer des clés présentes dans le modèle ; les c
 vers des groupes externes ne sont pas pris en charge. La limite est de 256 champs
 et 12 niveaux d’imbrication par modèle.
 
-Ajouter les champs n’active pas le composant PHP. Déclarer son utilisation dans
-les dépendances du manifeste de la strate ou du hero concerné comme d’habitude.
+Dans les éditeurs de strates de Forge, insérer les champs ajoute aussi le
+composant aux dépendances de la strate. Dans les autres éditeurs, déclarer
+son utilisation dans les dépendances du manifeste concerné comme d’habitude.

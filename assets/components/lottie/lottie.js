@@ -30,10 +30,12 @@ const toPlayer = (renderer) => ({ default: lottie }) => {
     return { lottie, renderer };
 };
 
-const importPlayer = (renderer) => (renderer === "canvas"
-    ? import("@assets/vendors/lottie-canvas.js")
-    : import("@assets/vendors/lottie.js")
-).then(toPlayer(renderer));
+const importPlayer = (renderer) => {
+    if (renderer === "canvas") {
+        return Promise.reject(new Error("Canvas player is not included in this starter"));
+    }
+    return import("@assets/vendors/lottie/lottie_light.min.js").then(toPlayer("svg"));
+};
 
 /**
  * Un module dont l'évaluation a échoué reste en cache avec des exports vides :

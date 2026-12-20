@@ -109,12 +109,11 @@ correspondants.
 | Renderer | Build | Usage |
 | --- | --- | --- |
 | `svg` (défaut) | `lottie_light` | Rendu vectoriel net à toutes les tailles. Chaque image modifie le DOM SVG. |
-| `canvas` | `lottie_light_canvas` | Animations lourdes ou nombreuses (personnages pleine largeur, plusieurs players simultanés) : aucun nœud DOM par calque, coût d'exécution bien plus faible. |
+| `canvas` (non livré, repli SVG) | `lottie_light_canvas` | Animations lourdes ou nombreuses (personnages pleine largeur, plusieurs players simultanés) : aucun nœud DOM par calque, coût d'exécution bien plus faible. |
 
-Chaque renderer a sa propre build, chargée dans un chunk séparé : une page
-qui n'utilise que `svg` ne télécharge jamais la build canvas, et inversement.
-Si la build canvas ne peut pas être chargée (fichier absent du dépôt, erreur
-réseau), le composant signale l'erreur en console et rend l'animation en SVG.
+Le starter fournit uniquement le player SVG. Une demande `canvas` signale
+l’absence du player en console et utilise automatiquement le SVG. Le support
+canvas nécessite d’ajouter sa build dans le vendor et son import au composant.
 
 Avec `canvas` :
 
@@ -148,7 +147,7 @@ image lorsque `prefers-reduced-motion: reduce` est actif. Un appel manuel à
 
 ## Préchauffage
 
-Le module exporte `warmLottie`, appelé une seule fois depuis `app.js` :
+Le module exporte `warmLottie`, qui peut être appelé une seule fois depuis `app.js` :
 
 ```js
 import { warmLottie } from '@components/lottie/lottie';
@@ -165,8 +164,9 @@ déclenche aucune requête.
 
 ## Dépendances
 
-- `assets/vendors/lottie.js`, qui réexporte la build ESM `lottie_light` ;
-- `assets/vendors/lottie-canvas.js`, qui réexporte la build ESM
-  `lottie_light_canvas` ;
-- `assets/vendors/lottie/lottie_light.min.js` et
-  `assets/vendors/lottie/lottie_light_canvas.min.js` (`lottie-web` 5.13.0).
+- `assets/vendors/lottie/lottie_light.min.js`, importé directement ;
+- le manifeste `lottie.json` déclare le vendor `lottie` pour sa conservation
+  par Forge, le CSS `split` et le JavaScript hydraté à l’approche du viewport.
+
+Le préchauffage est facultatif : le consommateur peut appeler `warmLottie()`.
+Il n’est pas appelé globalement dans le starter.

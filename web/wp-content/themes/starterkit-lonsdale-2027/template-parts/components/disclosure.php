@@ -37,7 +37,7 @@ $btn = component_args($params['btn'] ?? null) ?? [];
     ]); ?>
     <div id="<?= esc_attr($panel_id) ?>" class="disclosure__panel" hidden>
         <?php component('text', ['text' => $content, 'classes' => 'rte']); ?>
-        <?php component('btn-close', [
+        <?php component('btn', [
             'name' => $close_label,
             'classes' => 'disclosure__close btn-close--up',
             'attributes' => [

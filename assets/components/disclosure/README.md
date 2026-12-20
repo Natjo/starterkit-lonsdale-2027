@@ -9,9 +9,6 @@ aucun champ ACF et ne contient aucun libellé traduit implicitement.
 Le PHP utilise désormais le helper `component_string()` du starter.
 Le composant importé nécessite encore une adaptation avant utilisation :
 
-- Il appelle `component('btn-close', ...)`, absent du catalogue. Ce composant
-  reste déclaré dans les dépendances du manifeste puisque l’appel existe dans
-  le PHP. Forge doit signaler cette dépendance manquante plutôt que l’ignorer.
 - Le JS attend un nœud de libellé dans `btn` (`data-btn-label` ou un `span`).
   Or le `btn` actuel rend le texte directement sans wrapper s’il n’a pas
   d’icône/SVG : dans ce cas, le disclosure ne s’initialise pas. Le cas avec
@@ -58,8 +55,8 @@ produit aucun HTML. Le composant `text` filtre le HTML avec `wp_kses_post()`.
 Les libellés, classes et attributs sont échappés à leur sortie.
 Seules `btn.classes` et `btn.icon` sont transmises au bouton ; le composant
 réserve son type, ses libellés et ses attributs de contrôle.
-Le comportement avec `close_label` vide dépend du contrat de `btn-close`, qui
-n’est pas encore présent : le PHP lui transmet actuellement le libellé vide.
+Le bouton de fermeture utilise `btn`. Avec `close_label` vide et sans icône
+ni libellé accessible, il ne produit aucun HTML selon le contrat de `btn`.
 
 ## Rendu et interactions
 
@@ -101,10 +98,9 @@ réservés sur la racine. Le composant génère les attributs du bouton et du pa
 
 ## Dépendances et manifeste
 
-`disclosure.json`, version `1.0.0`, déclare `btn`, `btn-close` et `text`, les
-assets et les données de démonstration `defaults`. Ces valeurs n’activent pas le
-composant globalement. `btn-close` doit être ajouté ou l’appel adapté avant de
-pouvoir résoudre toutes les dépendances du catalogue.
+`disclosure.json`, version `1.0.1`, déclare `btn` et `text`, les assets
+et les données de démonstration `defaults`. Ces valeurs n’activent pas le
+composant globalement.
 
 ## Vérification
 

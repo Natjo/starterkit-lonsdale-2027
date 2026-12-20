@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "component",
   "name": "disclosure",
   "slug": "disclosure",
@@ -15,7 +15,6 @@
   "dependencies": {
     "components": [
       "btn",
-      "btn-close",
       "text"
     ],
     "cards": [],
