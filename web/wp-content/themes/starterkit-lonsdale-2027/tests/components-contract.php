@@ -300,6 +300,7 @@ function get_fields(mixed $post_id = null, bool $format_value = true): array|fal
 
 function get_field(string $selector, mixed $post_id = null): mixed
 {
+    if ($selector === 'prefooter' && $post_id === 'option') return $GLOBALS['common_options_fixture'] ?? false;
     if ($selector !== 'hero-post' || !is_int($post_id) || $post_id <= 0) {
         return false;
     }
@@ -373,6 +374,7 @@ function get_template_part(string $slug, ?string $name = null, array $args = [])
 {
     global $loaded_templates, $query_vars, $rendering_component_fixture;
     $loaded_templates[] = $slug;
+    $GLOBALS['template_part_arguments'][$slug] = $args;
 
     $is_fixture = str_starts_with($slug, 'template-parts/components/')
         || str_starts_with($slug, 'template-parts/cards/');
@@ -445,6 +447,19 @@ $assert_same('component_args fusionne un payload associatif', ['name' => 'Test']
 $assert_same('component_args refuse un payload positionnel', null, component_args(['Test']));
 $assert_same('theme_string normalise une valeur scalaire', 'Test', theme_string(' Test '));
 $assert_same('theme_string refuse une structure', 'fallback', theme_string(['Test'], 'fallback'));
+$assert_same('component_string normalise le texte', 'Test', component_string(' Test '));
+$assert_same('component_string préserve zéro', '0', component_string(0));
+$assert_same('component_string normalise false', '', component_string(false));
+$assert_same('component_string fournit un repli pour null', 'fallback', component_string(null, 'fallback'));
+$assert_same('component_string refuse les tableaux', 'fallback', component_string(['Test'], 'fallback'));
+$assert_same('component_string refuse les objets ordinaires', '', component_string(new stdClass()));
+$stringable_component_label = new class implements Stringable { public function __toString(): string { return ' Label '; } };
+$assert_same('component_string accepte Stringable', 'Label', component_string($stringable_component_label));
+$assert_same('theme_string conserve la compatibilité Stringable', component_string($stringable_component_label), theme_string($stringable_component_label));
+foreach (glob(dirname(__DIR__) . '/template-parts/components/*.php') ?: [] as $component_path) {
+    $assert_not_contains('Les composants utilisent component_string plutôt que theme_string : ' . basename($component_path), 'theme_string(', (string) file_get_contents($component_path));
+}
+
 $assert_same('component_bool comprend les chaînes booléennes', false, component_bool('false', true));
 $assert_same('component_bool conserve le défaut pour une valeur invalide', true, component_bool('invalid', true));
 $assert_same('component_list conserve une liste', ['first', 'second'], component_list(['first', 'second']));
@@ -617,9 +632,24 @@ $assert_not_contains(
 );
 
 $common_signature = new ReflectionFunction('common');
+$common_test_templates = $loaded_templates;
+$common_test_modules = $queued_modules;
+$previous_template_args = get_query_var('template_args');
+common('header-nav', ['classes' => ['custom', 'featured'], 'title' => 'Ignored content']);
+$assert_same('Common transmet uniquement les classes via WordPress', ['classes' => ['custom', 'featured']], $GLOBALS['template_part_arguments']['template-parts/common/header-nav']);
+$assert_same('Common ne modifie pas les arguments éditoriaux', $previous_template_args, get_query_var('template_args'));
+common('header-nav');
+$assert_same('Common conserve les appels sans options', ['classes' => ''], $GLOBALS['template_part_arguments']['template-parts/common/header-nav']);
+$loaded_before_invalid_common = count($loaded_templates);
+common('../header-nav', ['classes' => 'invalid']);
+common('header-nav', ['positional']);
+$assert_same('Common refuse les noms invalides et options positionnelles', $loaded_before_invalid_common, count($loaded_templates));
+$loaded_templates = $common_test_templates;
+$queued_modules = $common_test_modules;
+
 $assert_same(
-    'Le renderer common accepte uniquement le nom du template',
-    1,
+    'Le renderer common accepte le nom et les classes facultatives',
+    2,
     $common_signature->getNumberOfParameters()
 );
 
@@ -3425,6 +3455,36 @@ try {
 } finally {
     restore_error_handler();
 }
+
+$popover = $render('popover', [
+    'id' => 'demo-popover', 'label' => '<Informations>',
+    'content' => '<p>Un <strong>complément</strong>.</p><script>alert(1)</script>',
+    'close_label' => 'Fermer', 'placement' => 'bottom', 'align' => 'right',
+    'attributes' => ['data-module' => 'wrong', 'data-popover' => 'wrong'],
+]);
+$assert_contains('Popover déclare son hydratation', 'data-module="components/popover"', $popover);
+$assert_contains('Popover utilise la cible native', 'popovertarget="demo-popover"', $popover);
+$assert_contains('Popover conserve le HTML éditorial', '<strong>complément</strong>', $popover);
+$assert_not_contains('Popover filtre les scripts', '<script>', $popover);
+$assert_contains('Popover échappe le label', '&lt;Informations&gt;', $popover);
+$assert_contains('Popover rend la fermeture', 'popovertargetaction="hide"', $popover);
+$assert_contains('Popover respecte le positionnement', 'popover-bottom popover-align-right', $popover);
+$assert_not_contains('Popover protège son module', 'data-module="wrong"', $popover);
+$assert_same('Popover ignore un contenu absent', '', $render('popover', ['label' => 'Info']));
+$assert_same('Popover ignore un label absent', '', $render('popover', ['content' => '<p>Info</p>']));
+
+$GLOBALS['common_options_fixture'] = ['title' => 'Un préfooter', 'text' => '<p>Son contenu global.</p>'];
+foreach (['prefooter', 'prefooter-newsletter'] as $common_name) {
+    $render_common_fixture = static function (string $name): string {
+        $args = ['classes' => ['custom', 'featured', 'custom']];
+        ob_start();
+        include dirname(__DIR__) . '/template-parts/common/' . $name . '.php';
+        return (string) ob_get_clean();
+    };
+    $common_html = $render_common_fixture($common_name);
+    $assert_contains('Le common ' . $common_name . ' conserve ses classes après lecture ACF', 'class="' . $common_name . ' custom featured"', $common_html);
+}
+unset($GLOBALS['common_options_fixture']);
 
 if ($failures !== []) {
     fwrite(STDERR, implode("\n\n", $failures) . "\n");

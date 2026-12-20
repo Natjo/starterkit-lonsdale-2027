@@ -21,12 +21,21 @@ Ils consomment un payload associatif via la variable **`$params`**.
 
 ## Normalisation des chaînes
 
-`theme_string(mixed $value, string $default = '')` convertit les scalaires
-et les objets `Stringable` en chaînes, puis retire les espaces aux extrémités.
-Les autres valeurs retournent `$default`. Ce helper est partagé par les
-composants, cards, strates, éléments common et helpers front : le réutiliser
-plutôt que déclarer une fonction anonyme `$to_string` dans chaque fichier.
-Il ne remplace pas l’échappement à la sortie.
+`component_string(mixed $value, string $default = '')` normalise les chaînes
+reçues par les composants et leurs helpers (`component_options`, `component_id`).
+Il accepte les scalaires et objets `Stringable`, convertit puis retire les
+espaces aux extrémités. Les autres valeurs retournent `$default`.
+Ce helper ne remplace jamais l’échappement à la sortie.
+
+```php
+$email_label = component_string($args['email_label'] ?? '');
+```
+
+`theme_string()` est défini dans `inc/front/methods.php` pour les cards,
+strates, common et helpers front ; il délègue à `component_string()` dans
+`inc/front/components.php` pour conserver la même normalisation.
+Les composants `btn` et `link` gardent leur normalisation locale autonome,
+comme demandé pour leur portabilité, sans fichier de rendu partagé.
 
 ## Normalisation des liens
 
@@ -93,16 +102,17 @@ Le second argument est toujours un tableau associatif transmis tel quel dans
 ## 2. `methods.php` — `common()`, `hero()`, `card()`, `strate()`
 
 `common()` est volontairement différent des renderers éditoriaux. Il reçoit
-uniquement le nom de la zone globale :
+le nom de la zone globale et un réglage facultatif de classes :
 
 ```php
-common('header-nav');
+common('header-nav', ['classes' => 'ma-classe']);
 common('footer');
 ```
 
 Le template common récupère directement ses données globales dans WordPress :
-emplacements de menus, options du site ou options ACF. Il ne reçoit aucun
-payload et n'appelle pas `get_template_args()`.
+emplacements de menus, options du site ou options ACF. Seul `classes` est
+transmis dans `$args['classes']` via le troisième argument natif de
+`get_template_part()`. Il n'appelle pas `get_template_args()`.
 
 `hero()`, `card()` et `strate()` transmettent en revanche leurs données avec
 `set_template_args($args)`. Leurs templates les récupèrent via
@@ -114,7 +124,7 @@ payload et n'appelle pas `get_template_args()`.
 
 | Helper | Avant | Après |
 |--------|-------|-------|
-| `common()` | Template global avec arguments | nom uniquement + données récupérées depuis WordPress |
+| `common()` | Template global avec arguments | nom + classes facultatives ; contenus récupérés depuis WordPress |
 | `hero()` | Appel direct avec arguments WordPress | `set_template_args($args)` + `get_template_part("template-parts/heros/hero-{$name}")` |
 | `card()` | Template imbriqué dans un dossier homonyme | validation du template + isolation de `template_args` + `get_template_part("template-parts/cards/{$name}")` |
 | `strate()` | Template imbriqué dans un dossier homonyme | validation + isolation de `template_args` + template plat dans `template-parts/strates/` |
@@ -122,13 +132,14 @@ payload et n'appelle pas `get_template_args()`.
 ### Code cible
 
 ```php
-function common(string $name): void
+function common(string $name, array $params = []): void
 {
     $name = trim($name);
     if ($name === '' || str_contains($name, '/') || str_contains($name, '..')) return;
+    if ($params !== [] && array_is_list($params)) return;
 
     theme_queue_module_assets("common/{$name}/{$name}");
-    get_template_part("template-parts/common/{$name}");
+    get_template_part("template-parts/common/{$name}", null, ['classes' => $params['classes'] ?? '']);
 }
 
 function hero(string $name, array $args = []): void
@@ -547,3 +558,33 @@ dans des champs cachés pour les soumissions GET et dans le groupe AJAX partagé
 Les groupes personnalisés combinant plusieurs contrôles conservent le rendu
 `filters`. Les manifestes des pages qui affichent la recherche déclarent donc
 les composants `search` et `filters`.
+
+## Ordre des ressources dans le head
+
+Après les métadonnées, le header réserve l’emplacement des preloads LCP avant
+`fontPreload()`. Le tampon HTML remplit cet emplacement après le rendu, même si
+l’image n’est découverte qu’au moment du hero ; il le retire sans image LCP.
+Les preloads conservent `fetchpriority="high"`, les sources et tailles responsive.
+
+Les ressources du thème suivent cet ordre : preload LCP, preloads des polices
+choisies par le template, CSS externes du head, JS principal en `defer`, puis
+CSS critical inline (base + hero) et CSS once préscannés. Le JS utilise la
+stratégie native WordPress et est enregistré dans le head ; sa configuration
+inline reste avant le script. Les styles split/once découverts pendant le rendu
+d’un module restent à leur point de rendu dans le body. Les scripts de plugins
+conservent leurs propres dépendances, stratégies et emplacements WordPress.
+
+Le critical CSS est émis à la priorité `wp_head` 20, après les styles (8) et
+scripts (9) WordPress ; les CSS once suivent à 21. Les contenus et hashes CSP
+restent calculés après la concaténation tardive des heroes.
+
+### Inspection du critical CSS en développement
+
+Avec `ENV_LOCAL === true` et un build de développement (map de `critical.css`
+présente), chaque fichier critical reste dans son propre `<style>` : base puis
+heroes, y compris ceux découverts tardivement. `sourceURL` identifie le CSS et
+`sourceMappingURL` utilise l’URL absolue de sa map, versionnée par sa date.
+L’inspecteur peut ainsi retrouver les SCSS d’origine avec les source maps CSS
+activées dans les DevTools. Les styles restent inline, sans requête CSS de plus.
+La CSP enregistre les octets exacts, commentaires de debug compris.
+En production ou sans maps compilées, la concaténation initiale est conservée.

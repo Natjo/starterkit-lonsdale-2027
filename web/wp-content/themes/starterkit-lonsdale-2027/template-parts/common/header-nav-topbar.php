@@ -7,7 +7,7 @@ $site_name = get_bloginfo('name');
 $has_menu = has_nav_menu($location);
 ?>
 
-<header id="header-nav-topbar" role="banner">
+<header id="header-nav-topbar" class="<?= component_classes($args['classes'] ?? '') ?>" role="banner">
         <?php if (has_nav_menu('menu-header-utility')) : ?>
             <nav class="header-nav-utility" aria-label="<?= esc_attr(__('Navigation utilitaire', 'theme')) ?>">
                 <?php wp_nav_menu([

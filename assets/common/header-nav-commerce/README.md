@@ -16,7 +16,7 @@ ni authentification, ni compteur. Connecter les liens aux pages de la boutique
 retenue lors de la réalisation du site.
 
 Menus WordPress : `menu-header` pour les catégories et `menu-header-tools` pour les liens Compte/Panier, premier niveau.
-Le common ne reçoit aucun argument. Il utilise le nom du site, son URL et le
+Le common accepte seulement le réglage de présentation `classes`. Il utilise le nom du site, son URL et le
 symbole `logo`. Aucun champ ACF ou plugin métier n'est requis.
 Les classes techniques et IDs des items de menus sont nettoyés par le walker.
 
@@ -44,3 +44,12 @@ les modèles à deux lignes ajustent `--header-height` sur `:root:has(#...)`.
 php web/wp-content/themes/starterkit-lonsdale-2027/tests/header-variants-contract.php
 node web/wp-content/themes/starterkit-lonsdale-2027/tests/header-nav-mobile-focus-contract.mjs
 ```
+
+### Classes à l’appel
+
+```php
+common('header-nav-commerce', ['classes' => 'ma-classe']);
+```
+
+`classes` accepte aussi un tableau. Les classes de la racine sont conservées,
+nettoyées et dédupliquées. Ce réglage ne remplace pas les données WordPress.

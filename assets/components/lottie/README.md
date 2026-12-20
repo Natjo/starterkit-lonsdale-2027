@@ -8,7 +8,7 @@ parent.
 
 ```php
 component('lottie', [
-    'src' => get_template_directory_uri() . '/assets/lottie/animation.json',
+    'src' => get_template_directory_uri() . '/assets/img/animation.json',
     'autoplay' => true,
     'loop' => true,
     'width' => 1920,
@@ -26,7 +26,7 @@ Le module parent rend le composant sans hydratation autonome :
 
 ```php
 component('lottie', [
-    'src' => get_template_directory_uri() . '/assets/lottie/animation.json',
+    'src' => get_template_directory_uri() . '/assets/img/animation.json',
     'autonomous' => false,
     'classes' => 'my-animation',
 ]);
@@ -60,6 +60,8 @@ et ne créent pas plusieurs players.
 | `autoplay` | `bool` | `false` | Lance la lecture après l'initialisation. |
 | `loop` | `bool` | `false` | Répète l'animation. |
 | `progressive_load` | `bool` | `true` | Construit progressivement les calques SVG. |
+| `renderer` | `'svg'\|'canvas'` | `'svg'` | Moteur de rendu. Toute autre valeur vaut `svg`. |
+| `subframe` | `bool` | `false` | Calcule des images intermédiaires à la fréquence de l'écran au lieu de la cadence native du JSON. |
 | `respect_reduced_motion` | `bool` | `true` | Neutralise la lecture automatique en mouvement réduit. |
 | `autonomous` | `bool` | `true` | Ajoute l'hydratation autonome au composant. |
 | `width` | `int\|float` | absent | Largeur native, utilisée avec `height` pour réserver le ratio. |
@@ -102,6 +104,42 @@ de média n'est posé. Une `mobile_src` seule est promue en source unique.
 En JavaScript, les options `mobileSrc` et `breakpoint` remplacent les attributs
 correspondants.
 
+## Renderer
+
+| Renderer | Build | Usage |
+| --- | --- | --- |
+| `svg` (défaut) | `lottie_light` | Rendu vectoriel net à toutes les tailles. Chaque image modifie le DOM SVG. |
+| `canvas` | `lottie_light_canvas` | Animations lourdes ou nombreuses (personnages pleine largeur, plusieurs players simultanés) : aucun nœud DOM par calque, coût d'exécution bien plus faible. |
+
+Chaque renderer a sa propre build, chargée dans un chunk séparé : une page
+qui n'utilise que `svg` ne télécharge jamais la build canvas, et inversement.
+Si la build canvas ne peut pas être chargée (fichier absent du dépôt, erreur
+réseau), le composant signale l'erreur en console et rend l'animation en SVG.
+
+Avec `canvas` :
+
+- la densité de pixels suit `devicePixelRatio`, plafonnée à `2` ;
+- un `ResizeObserver` redimensionne le canvas avec son conteneur, l'animation
+  reste donc nette après un redimensionnement. Il démarre à l'événement
+  `DOMLoaded`, car le contexte 2D n'existe qu'une fois le JSON chargé ;
+- `progressive_load` n'a pas d'effet, il ne concerne que le SVG ;
+- le rendu est rastérisé : un agrandissement au-delà de la taille prévue est
+  légèrement moins net qu'en SVG.
+
+En JavaScript, l'option `renderer` remplace `data-lottie-renderer`.
+
+## Cadence de rendu
+
+Par défaut, lottie-web interpole des images intermédiaires à chaque
+`requestAnimationFrame`, soit environ 60 rendus par seconde pour un JSON conçu à
+25 ou 30 images par seconde. Le composant appelle `setSubframe(false)` : le SVG
+n'est recalculé qu'aux images natives de l'animation, ce qui divise le travail
+du thread principal par deux ou plus sans différence visible pour une
+animation image par image. `subframe => true` rétablit l'interpolation pour une
+animation dont les mouvements lents doivent rester parfaitement lissés.
+
+En JavaScript, l'option `subframe` remplace `data-lottie-subframe`.
+
 ## Mouvement réduit
 
 Avec `respect_reduced_motion => true`, le composant reste sur sa première
@@ -125,11 +163,10 @@ animation initialisée plus tard, à l'entrée dans le viewport, démarre alors
 sans attendre le réseau. Sans composant Lottie dans la page, la fonction ne
 déclenche aucune requête.
 
-## Dépendances et fichiers JSON
+## Dépendances
 
-- le composant importe directement la build légère locale
-  `assets/vendors/lottie/lottie_light.min.js` ;
-- la licence du player est conservée dans `assets/vendors/lottie/LICENSE.md` ;
-- le player n'est pas installé ni chargé depuis `package.json` ;
-- les JSON co-localisés dans `assets/components/lottie/` sont copiés par le
-  build dans le dossier public `/assets/lottie/`.
+- `assets/vendors/lottie.js`, qui réexporte la build ESM `lottie_light` ;
+- `assets/vendors/lottie-canvas.js`, qui réexporte la build ESM
+  `lottie_light_canvas` ;
+- `assets/vendors/lottie/lottie_light.min.js` et
+  `assets/vendors/lottie/lottie_light_canvas.min.js` (`lottie-web` 5.13.0).

@@ -10,6 +10,14 @@
  */
 final class ThemeAssets
 {
+    private const IMAGE_PRELOAD_SLOT = '<!--theme-preload-images-->';
+
+    /** Reserved location before font preloads; resolved after page rendering. */
+    public static function renderImagePreloadSlot(): void
+    {
+        echo self::IMAGE_PRELOAD_SLOT;
+    }
+
     /** @var array<string, true> */
     private static array $splitModules = [];
 
@@ -209,6 +217,35 @@ final class ThemeAssets
     /** @var array<string, true> */
     private static array $renderedHeroCriticalModules = [];
 
+    /** Development source maps need one inline stylesheet per compiled file. */
+    public static function usesInlineSourceMaps(): bool
+    {
+        return defined('ENV_LOCAL') && ENV_LOCAL === true
+            && is_readable(THEME_DIR . 'assets/css/critical.css.map');
+    }
+
+    public static function prepareInlineCss(string $file, string $css): string
+    {
+        if (!self::usesInlineSourceMaps() || !is_readable($file . '.map')) return $css;
+        $prefix = THEME_DIR . 'assets/';
+        if (!str_starts_with($file, $prefix)) return $css;
+        $url = rtrim(THEME_ASSETS, '/') . '/' . substr($file, strlen($prefix));
+        $mapUrl = $url . '.map?ver=' . filemtime($file . '.map');
+        $css = preg_replace('#/\*[\#@]\s*source(?:Mapping)?URL=.*?\*/#s', '', $css) ?? $css;
+        return rtrim($css) . "\n/*# sourceURL=" . $url . " */\n/*# sourceMappingURL=" . $mapUrl . " */";
+    }
+
+    public static function getHeroCriticalStyleTagsForHead(): string
+    {
+        $html = '';
+        foreach (self::buildHeroCriticalChunks() as $module => $chunk) {
+            $css = self::prepareInlineCss($chunk['file'], $chunk['css']);
+            if (class_exists('Theme_CSP')) Theme_CSP::registerInline('style', $css);
+            $html .= '<style id="critical-' . esc_attr(str_replace('/', '-', $module)) . '">' . $css . "</style>\n";
+        }
+        return $html;
+    }
+
     public static function getHeroCriticalCssForHead(): string
     {
         return self::buildHeroCriticalCss();
@@ -225,6 +262,15 @@ final class ThemeAssets
 
     private static function injectHeroCriticalCss(string $html): string
     {
+        if (self::usesInlineSourceMaps()) {
+            $tags = self::getHeroCriticalStyleTagsForHead();
+            if ($tags === '') return $html;
+            if (preg_match('#<style id="critical-css">.*?</style>#s', $html)) {
+                return preg_replace_callback('#<style id="critical-css">.*?</style>#s',
+                    static fn(array $match): string => $match[0] . "\n" . $tags, $html, 1) ?? $html;
+            }
+            return str_replace('</head>', $tags . '</head>', $html);
+        }
         $heroCss = self::buildHeroCriticalCss();
 
         if ($heroCss === '') {
@@ -255,21 +301,22 @@ final class ThemeAssets
     private static function injectPreloadImages(string $html): string
     {
         $links = self::buildPreloadImageLinksHtml();
-
-        if ($links === '') {
-            return $html;
+        if (str_contains($html, self::IMAGE_PRELOAD_SLOT)) {
+            return str_replace(self::IMAGE_PRELOAD_SLOT, $links, $html);
         }
+        if ($links === '') return $html;
 
-        if (preg_match('#<style id="critical-css">.*?</style>#s', $html)) {
-            return preg_replace(
-                '#(<style id="critical-css">.*?</style>)#s',
-                '$1' . "\n" . $links,
-                $html,
-                1
-            );
-        }
-
-        return str_replace('</head>', $links . '</head>', $html);
+        // Custom headers may omit the slot: retain charset first, then preloads.
+        return preg_replace_callback('#(<head\b[^>]*>)(.*?)(</head>)#is', static function (array $head) use ($links): string {
+            $content = $head[2];
+            if (preg_match('#<meta\b[^>]*\bcharset\s*=[^>]*>#i', $content, $charset, PREG_OFFSET_CAPTURE)) {
+                $offset = $charset[0][1] + strlen($charset[0][0]);
+                $content = substr($content, 0, $offset) . "\n" . $links . substr($content, $offset);
+            } else {
+                $content = "\n" . $links . $content;
+            }
+            return $head[1] . $content . $head[3];
+        }, $html, 1) ?? $html;
     }
 
     private static function buildPreloadImageLinksHtml(): string
@@ -306,6 +353,12 @@ final class ThemeAssets
 
     private static function buildHeroCriticalCss(): string
     {
+        return implode('', array_column(self::buildHeroCriticalChunks(), 'css'));
+    }
+
+    /** @return array<string, array{file: string, css: string}> */
+    private static function buildHeroCriticalChunks(): array
+    {
         $chunks = [];
 
         foreach (array_keys(self::$heroCriticalQueue) as $modulePath) {
@@ -325,11 +378,11 @@ final class ThemeAssets
                 continue;
             }
 
-            $chunks[] = $css;
+            $chunks[$modulePath] = ['file' => $file, 'css' => $css];
             self::$renderedHeroCriticalModules[$modulePath] = true;
         }
 
-        return implode('', $chunks);
+        return $chunks;
     }
 
     /**

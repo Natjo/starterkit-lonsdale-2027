@@ -80,9 +80,9 @@ Les cards, strates et heroes récupèrent leurs arguments avec :
 $args = get_template_args();
 ```
 
-Les éléments `common` constituent l’exception : ils sont appelés uniquement
-avec leur nom (`common('footer')`) et récupèrent eux-mêmes leurs données
-globales depuis WordPress (menus, options du site ou options ACF).
+Les éléments `common` constituent l’exception : ils reçoivent leur nom et
+un réglage facultatif de présentation (`common('footer', ['classes' => '…'])`).
+Ils récupèrent eux-mêmes leurs données globales depuis WordPress (menus, options du site ou options ACF).
 
 ## PHP et HTML
 

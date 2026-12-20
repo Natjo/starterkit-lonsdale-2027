@@ -64,7 +64,7 @@ for (const [family, prefix] of [['components',''], ['cards','card-'], ['strates'
         const module = prefix + slug;
         const manifestPath = path.join(source, 'assets', family, module, `${module}.json`);
         const manifest = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, 'utf8')) : {};
-        catalogue[family][slug] = { version: typeof manifest.version === 'string' ? manifest.version.trim() : '', name: manifest.name || slug, defaults: manifest.defaults || {}, headerConfiguration: manifest.headerConfiguration || null, footerConfiguration: manifest.footerConfiguration || null };
+        catalogue[family][slug] = { version: typeof manifest.version === 'string' ? manifest.version.trim() : '', name: manifest.name || slug, defaults: manifest.defaults || {}, fields: Array.isArray(manifest.fields) ? manifest.fields : [], headerConfiguration: manifest.headerConfiguration || null, footerConfiguration: manifest.footerConfiguration || null };
         if (family === 'cards') {
             const columns = manifest.designSystem?.columns;
             catalogue[family][slug].designSystem = { columns: Number.isInteger(columns) && columns >= 1 && columns <= 3 ? columns : 3 };

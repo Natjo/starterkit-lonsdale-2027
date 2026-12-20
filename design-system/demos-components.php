@@ -670,6 +670,21 @@
             </aside>
         </section><?php endif; ?>
 
+        <?php if (isset($design_system_sections['popover'])) : ?><section class="design-system-section design-system-section--component" id="component-popover">
+            <div class="design-system-demo">
+                <h2 class="design-system-section-title"><code>popover</code></h2>
+                <p class="design-system-note"><?= esc_html(theme_design_system_version('popover', 'components')) ?></p>
+                <div class="design-system-preview">
+                    <?php component('popover', [
+                        'label' => 'En savoir plus',
+                        'content' => '<p>Un complément d’information ouvert au clic, accessible au clavier.</p><p><a href="#component-popover">Exemple de lien dans le cadre</a></p>',
+                        'close_label' => 'Fermer les informations',
+                    ]); ?>
+                </div>
+            </div>
+            <aside class="design-system-readme"><?= theme_design_system_readme('popover') ?></aside>
+        </section><?php endif; ?>
+
         <?php if (isset($design_system_sections['tooltip'])) : ?><section class="design-system-section design-system-section--component" id="component-tooltip">
             <div class="design-system-demo">
                 <h2 class="design-system-section-title"><code>tooltip</code></h2>

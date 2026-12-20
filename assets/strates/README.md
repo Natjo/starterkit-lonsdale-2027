@@ -447,3 +447,55 @@ l’élément affichée dans Forge et ses Design systems. Le suivi commence à
 `"1.0.0"` ; incrémenter cette valeur lors des prochaines évolutions.
 Elle est indépendante de `schemaVersion`, qui décrit le format du manifeste.
 Sans version déclarée, l’élément reste compatible et affiche « Version non renseignée ».
+
+### Choisir les options disponibles dans Forge
+
+Le panneau **Options** de chaque définition de strate permet de conserver
+uniquement les groupes utiles à sa contribution : conteneur, marges et fond.
+Seul le premier niveau est sélectionnable ; les enfants sont activés ou retirés
+avec leur groupe (haut/bas pour les marges, couleur et paddings pour le fond). Forge lit le groupe canonique ACF `options`, puis adapte
+la copie de la strate sans modifier le groupe source partagé du starter.
+La sélection est portée par ses champs ACF : le même schéma sert à la contribution
+Forge et au BO du site généré, y compris avec les groupes de strates par clones.
+Aucune option n’est retirée automatiquement des strates existantes.
+
+### Ajouter un composant avec Forge
+
+Le bloc **Components** de Forge permet d’ajouter un composant à une strate et
+à ses dépendances. Forge insère son appel avant le `</section>` racine dans le
+PHP du site généré, sans modifier le starter d’origine. Les marqueurs et les
+références `forgeAddedComponents` / `forgeComponentCalls` du manifeste empêchent
+les doublons et protègent les appels modifiés manuellement. Une section racine
+unique et fermée est nécessaire ; les templates ambigus restent à adapter à la main.
+
+Les champs éditoriaux du composant s’ajoutent séparément avec son modèle ACF.
+Le payload généré suit ce modèle, ou transmet `$args` en l’absence de modèle.
+Les composants déjà présents dans le template restent inchangés.
+
+### Strates sans contribution ACF
+
+Dans Forge, désactiver **Disponible dans ACF** conserve les fichiers PHP et les
+assets de la strate, mais l’exclut des layouts ACF et des choix de contribution.
+La propriété facultative `"acf": false` de son manifeste définit le même choix
+pour le catalogue. En son absence, ACF reste activé.
+
+Une strate sans ACF se rend normalement avec `strate('nom', $args)` depuis un
+template PHP. Les composants et leurs dépendances restent installés ; aucune
+page ni aucun layout éditorial ne sont créés pour cette strate. Son mode ne peut
+pas être désactivé tant qu’une page contribuée ou un groupe de strates l’utilise.
+
+### Modifier un ID dans Forge avant création
+
+En Build, l’ID peut être saisi à la création ou modifié dans la définition d’une
+strate. Add/Save refusent les ID vides, mal formés, déjà utilisés ou réservés par
+un autre renommage du projet. Le nom reste indépendant d’un ID saisi manuellement.
+
+Save met à jour les références dans les pages et les groupes. À la génération,
+Forge conserve la source du catalogue, produit les fichiers/classes sous le
+nouvel ID et réécrit les appels PHP littéraux `strate('ancien-id', ...)` ainsi que
+les dépendances `strates` des manifestes générés. Les contenus contribués sont
+conservés. Les appels dynamiques restent à adapter dans le PHP. Les anciens ID
+sont suivis dans `previousSlugs` du blueprint pour cette génération.
+
+En Manage, l’ID installé reste verrouillé : le renommage doit aussi migrer les
+métadonnées et contributions WordPress et n’est pas réalisé par cette édition.

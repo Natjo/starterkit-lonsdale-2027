@@ -69,5 +69,5 @@ export default function initExample(root) {
 }
 ```
 
-Les modules `textAppear` et `scrollDriver/textAnimated` appliquent déjà ce
+Les modules `textAppear` et `textAnimated` appliquent déjà ce
 nettoyage dans leur cycle de vie.

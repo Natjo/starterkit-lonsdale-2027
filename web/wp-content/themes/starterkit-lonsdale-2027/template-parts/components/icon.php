@@ -29,7 +29,12 @@ $attributes = component_attributes($params['attributes'] ?? [], [
     'aria-hidden',
     'focusable',
 ]);
-$sprite_url = rtrim(THEME_ASSETS, '/') . '/img/icons.svg#' . $name;
+$sprite_url = rtrim(THEME_ASSETS, '/') . '/img/icons.svg';
+$sprite_file = get_template_directory() . '/assets/img/icons.svg';
+if (is_file($sprite_file)) {
+    $sprite_url = add_query_arg('ver', (string) filemtime($sprite_file), $sprite_url);
+}
+$sprite_url .= '#' . $name;
 ?>
 <svg class="<?= $classes ?>" width="<?= esc_attr($width) ?>" height="<?= esc_attr($height) ?>"<?= $label !== '' ? ' role="img" aria-label="' . esc_attr($label) . '"' : ' aria-hidden="true"' ?> focusable="false"<?= $attributes ?>>
     <use href="<?= esc_url($sprite_url) ?>"></use>

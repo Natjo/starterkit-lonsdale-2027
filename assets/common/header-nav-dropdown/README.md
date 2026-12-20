@@ -9,7 +9,7 @@ Au build Forge, la variante choisie est renommée en `header-nav`.
 common('header-nav-dropdown');
 ```
 
-Un seul header par page. Ce common ne reçoit aucun argument.
+Un seul header par page. Ce common accepte le réglage facultatif `classes`.
 Le CSS critique et le JS global sont importés dans `assets/app.scss` et
 `assets/app.js`. Le JS cible `#header-nav-dropdown`.
 
@@ -115,3 +115,12 @@ adapte sa hauteur sans calcul JavaScript. Le petit espace sous le parent reste
 traversable au survol. La navigation clavier et Échap restent disponibles.
 
 Les panneaux passent au-dessus du séparateur inférieur du header.
+
+### Classes à l’appel
+
+```php
+common('header-nav-dropdown', ['classes' => 'ma-classe']);
+```
+
+`classes` accepte aussi un tableau. Les classes de la racine sont conservées,
+nettoyées et dédupliquées. Ce réglage ne remplace pas les données WordPress.

@@ -1,32 +1,34 @@
 <?php
-/** Project-only examples derived from present templates, manifests and local ACF JSON. */
+/** Shared starter/project examples from the same ACF and manifest defaults as Forge. */
 $project_catalogue = json_decode((string) file_get_contents(__DIR__ . '/docs/catalogue.json'), true);
 $project_catalogue = is_array($project_catalogue) ? $project_catalogue : [];
-function theme_design_system_project_defaults(array $fields, string $image, int $depth = 0): array
+/** Same initial values as Forge: configured defaults and nested groups only. */
+function theme_design_system_project_defaults(array $fields, string $image = '', int $depth = 0): array
 {
-    if ($depth > 8) return [];
+    if ($depth > 12) return [];
     $values = [];
     foreach ($fields as $field) {
         $name = $field['name'] ?? '';
         if (!is_string($name) || $name === '' || in_array($field['type'] ?? '', ['tab', 'message', 'accordion'], true)) continue;
-        $type = $field['type'] ?? '';
-        $default = $field['default_value'] ?? null;
-        $values[$name] = match ($type) {
-            'group' => theme_design_system_project_defaults($field['sub_fields'] ?? [], $image, $depth + 1),
-            'repeater' => array_fill(0, min(3, max(1, (int) ($field['min'] ?? 1))), theme_design_system_project_defaults($field['sub_fields'] ?? [], $image, $depth + 1)),
-            'image' => $image,
-            'gallery' => [$image, $image],
-            'wysiwyg' => is_string($default) && $default !== '' ? $default : '<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>',
-            'textarea', 'text' => is_scalar($default) && (string) $default !== '' ? $default : ($name === 'title' ? 'Un exemple éditorial' : 'Lorem ipsum dolor sit amet'),
-            'link' => ['url' => '#main-content', 'title' => 'Découvrir'],
-            'number', 'range' => is_numeric($default) ? $default : 42,
-            'select', 'radio', 'button_group' => $default ?? array_key_first($field['choices'] ?? []) ?? '',
-            'true_false' => (bool) $default,
-            'date_picker' => '20261110',
-            default => $default ?? '',
-        };
+        $default = $field['default_value'] ?? $field['default'] ?? null;
+        if ($default !== null && $default !== '') {
+            $values[$name] = $default;
+        } elseif (($field['type'] ?? '') === 'group') {
+            $children = theme_design_system_project_defaults($field['sub_fields'] ?? $field['children'] ?? [], '', $depth + 1);
+            if ($children !== []) $values[$name] = $children;
+        }
     }
     return $values;
+}
+/** Overlay maps, but replace complete repeater/gallery lists (including empty ones). */
+function theme_design_system_merge_defaults(array $base, array $values): array
+{
+    foreach ($values as $key => $value) {
+        $base[$key] = is_array($value) && !array_is_list($value) && is_array($base[$key] ?? null)
+            ? theme_design_system_merge_defaults($base[$key], $value)
+            : $value;
+    }
+    return $base;
 }
 function theme_design_system_project_acf(string $family, string $slug, string $image): array
 {
@@ -40,9 +42,12 @@ function theme_design_system_project_acf(string $family, string $slug, string $i
     }
     foreach ($groups as $group) {
         $key = str_replace('_', '-', (string) ($group['key'] ?? ''));
-        if (($family === 'cards' && $key === 'group-card-' . $slug) || ($family === 'heros' && $key === 'group-hero-' . $slug)) {
+        if (($family === 'cards' && $key === 'group-card-' . $slug) || ($family === 'heros' && (($group['fields'][0]['name'] ?? '') === 'hero-' . $slug || $key === 'group-hero-' . $slug))) {
             $fields = $group['fields'][0]['sub_fields'] ?? $group['fields'] ?? [];
             return theme_design_system_project_defaults($fields, $image);
+        }
+        if ($family === 'strates' && ($group['key'] ?? '') === 'group_forge_strate_definition_' . $slug) {
+            return theme_design_system_project_defaults($group['fields'] ?? []);
         }
         if ($family === 'strates') {
             foreach ($group['fields'] ?? [] as $field) {
@@ -56,6 +61,11 @@ function theme_design_system_project_acf(string $family, string $slug, string $i
 }
 function theme_design_system_project_urls(mixed $value): mixed
 {
+    if (is_array($value) && array_key_exists('__forgeStarterMediaPath', $value)) {
+        $path = $value['__forgeStarterMediaPath'];
+        if (!is_string($path) || !str_starts_with($path, 'assets/img/') || str_contains($path, '..') || str_contains($path, '\\') || preg_match('/[\x00-\x1f\x7f?#]/', $path)) return '';
+        return rtrim(THEME_ASSETS, '/') . '/' . substr($path, strlen('assets/'));
+    }
     if (is_array($value)) return array_map('theme_design_system_project_urls', $value);
     if (is_string($value) && str_starts_with($value, 'img/')) return THEME_ASSETS . $value;
     return $value;
@@ -68,11 +78,12 @@ foreach (['components', 'cards', 'strates', 'heros'] as $family_name) {
         $prefix = match ($family_name) { 'cards' => 'card-', 'strates' => 'strate-', 'heros' => 'hero-', default => '' };
         if (!is_file(get_template_directory() . '/template-parts/' . $family_name . '/' . $prefix . $slug . '.php')) continue;
         $defaults = is_array($definition['defaults'] ?? null) ? $definition['defaults'] : [];
-        $project_examples[$family_name][$slug] = array_replace_recursive(
-            $catalogue[$family_name][$slug] ?? $base,
+        $values = theme_design_system_merge_defaults(
             theme_design_system_project_acf($family_name, $slug, $image_desktop),
-            theme_design_system_project_urls($defaults)
+            theme_design_system_project_defaults($definition['fields'] ?? [])
         );
+        $values = theme_design_system_merge_defaults($values, $defaults);
+        $project_examples[$family_name][$slug] = theme_design_system_project_urls($family_name === 'components' ? array_replace($base, $values) : $values);
     }
 }
 $catalogue = array_replace($catalogue, $project_examples);

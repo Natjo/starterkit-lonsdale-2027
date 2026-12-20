@@ -112,3 +112,12 @@ Il crée un profil temporaire et le supprime après fermeture du navigateur.
 
 Le panneau contrôlé est `level1` (ID, `aria-controls`, `inert`, état ouvert).
 La div intérieure `wrapper-sub-menu` entoure la liste.
+
+### Classes à l’appel
+
+```php
+common('header-nav-subnav', ['classes' => 'ma-classe']);
+```
+
+`classes` accepte aussi un tableau. Les classes de la racine sont conservées,
+nettoyées et dédupliquées. Ce réglage ne remplace pas les données WordPress.

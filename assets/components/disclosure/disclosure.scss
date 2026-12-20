@@ -1,0 +1,63 @@
+.disclosure {
+    display: grid;
+    gap: 2rem;
+    min-width: 0;
+
+    > .disclosure__trigger {
+        margin-top: 1rem;
+        justify-self: start; 
+    }
+
+    > .disclosure__panel {
+        background:#fff;
+        min-width: 0;
+
+        > .rte {
+            padding: 6rem;
+        }
+
+        > .disclosure__close {
+            display: flex;
+            width: fit-content;
+            margin: 0 auto 6rem;
+            background-color: var(--color-2);
+            border-color: var(--color-2);
+            color: #fff;
+            transition: background-color 0.3s ease, color 0.3s ease;
+
+            path {
+                stroke: currentColor;
+            }
+
+            &:hover,
+            &:focus-visible {
+                background-color: #fff;
+                color: var(--color-2);
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                transition: none;
+            }
+        }
+    }
+
+    > [hidden] {
+        display: none;
+    }
+}
+
+@media (scripting: none) {
+    .disclosure {
+        > .disclosure__trigger {
+            display: none;
+        }
+
+        .disclosure__close {
+            display: none;
+        }
+
+        > .disclosure__panel[hidden] {
+            display: block;
+        }
+    }
+}

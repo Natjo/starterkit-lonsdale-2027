@@ -30,7 +30,7 @@ $items = array_values(array_filter(array_map('theme_post_card_item', $items)));
 if ($items === []) return;
 ?>
 
-<section class="related" aria-labelledby="related-title">
+<section class="<?= component_classes('related', $args['classes'] ?? '') ?>" aria-labelledby="related-title">
     <div class="related-content">
         <header class="related-header">
             <?php component('title', [

@@ -1,0 +1,79 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Masonry contracts</title>
+<style>
+#masonry-fixture { position: fixed; top: 100px; left: 20px; width: 600px; z-index: 20000; }
+html { font-size: 10px; }
+#masonry-fixture .list-masonry > * { background: #ddd; }
+</style>
+<div id="masonry-fixture">
+    <div class="list-masonry" style="--masonry-height: 17px">
+        <div style="height: 100px">A</div>
+        <div style="height: 200px">B</div>
+        <div style="height: 80px">C</div>
+        <div class="full" style="height: 60px">Full</div>
+        <div style="height: 40px">D</div>
+    </div>
+</div>
+<pre id="masonry-results">Running</pre>
+<script type="module">
+import initMasonry from '../masonry.js';
+
+const host = document.getElementById('masonry-fixture');
+const root = host.querySelector('.list-masonry');
+const cards = [...root.children];
+const wait = (ms = 200) => new Promise(resolve => setTimeout(resolve, ms));
+const checks = [];
+const assert = (condition, name) => {
+    if (!condition) throw new Error(name);
+    checks.push(name);
+};
+const number = (element, name) => Number.parseFloat(element.style.getPropertyValue(name));
+let lifecycle;
+try {
+    assert(matchMedia('(min-width: 768px)').matches, 'Run desktop contracts at a viewport of at least 768px');
+    lifecycle = initMasonry(root);
+    await wait();
+    assert(number(cards[0], '--masonry-x') === 0 && number(cards[1], '--masonry-x') === 310, 'First two cards start in separate columns');
+    assert(number(cards[2], '--masonry-x') === 0 && number(cards[2], '--masonry-y') === 120, 'Third card uses the shortest column');
+    assert(number(cards[3], '--masonry-width') === 600 && number(cards[3], '--masonry-y') === 220, 'Full card clears both columns');
+    assert(number(cards[4], '--masonry-y') === 300 && number(root, '--masonry-height') === 340, 'Columns restart below the full card');
+    assert([...root.children].every((element, index) => element === cards[index]), 'DOM order is preserved');
+    cards[0].style.height = '150px';
+    await wait();
+    assert(number(cards[2], '--masonry-y') === 170, 'Content height changes update placement');
+    lifecycle.pause();
+    const pausedHeight = number(root, '--masonry-height');
+    cards[0].style.height = '190px';
+    await wait();
+    assert(number(root, '--masonry-height') === pausedHeight, 'Paused layout does not recalculate');
+    lifecycle.resume();
+    await wait();
+    assert(number(cards[2], '--masonry-y') === 210, 'Resume refreshes stale measurements');
+    host.style.transform = 'translateX(-10000px)';
+    await wait();
+    const outsideHeight = number(root, '--masonry-height');
+    cards[0].style.height = '230px';
+    await wait();
+    assert(number(root, '--masonry-height') === outsideHeight, 'Offscreen layout suspends size observations');
+    host.style.transform = '';
+    await wait();
+    assert(number(cards[2], '--masonry-x') === 310 && number(cards[2], '--masonry-y') === 220, 'Returning near the viewport updates the shortest column');
+    host.style.width = '500px';
+    await wait();
+    assert(number(cards[0], '--masonry-width') === 240 && number(cards[3], '--masonry-width') === 500, 'Resize updates normal and full widths');
+    lifecycle.destroy();
+    assert(!root.classList.contains('is-masonry-ready') && root.style.getPropertyValue('--masonry-height') === '17px', 'Destroy restores initial root state');
+    assert(cards.every(card => !card.style.getPropertyValue('--masonry-x') && !card.style.getPropertyValue('--masonry-width')), 'Destroy removes generated card styles');
+    cards[0].style.height = '110px';
+    await wait();
+    assert(root.style.getPropertyValue('--masonry-height') === '17px', 'Destroy disconnects size observations');
+    document.body.dataset.masonryResult = 'ok';
+    document.getElementById('masonry-results').textContent = `OK (${checks.length})\n${checks.join('\n')}`;
+} catch (error) {
+    lifecycle?.destroy();
+    document.body.dataset.masonryResult = 'failed';
+    document.getElementById('masonry-results').textContent = error.stack;
+    throw error;
+}
+</script>

@@ -1,0 +1,178 @@
+.popover {
+    display: inline-block;
+
+    .popover-content {
+        inset: auto;
+        box-sizing: border-box;
+        width: max-content;
+        max-width: min(36rem, calc(100vw - 3.2rem));
+        max-height: min(40rem, calc(100vh - 3.2rem));
+        min-width: min(300px, calc(100vw - 3.2rem));
+        min-height: 300px;
+
+        margin: 0;
+        padding: 1.6rem;
+        border: 1px solid var(--popover-border, var(--color-border));
+        border-radius: .4rem;
+        box-shadow: 0px 18px 42px -14px rgb(32 32 29 / 28%);
+        background: var(--popover-background, var(--color-3));
+        color: var(--popover-color, var(--color-text));
+        font-size: 1.4rem;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+        opacity: 0;
+        transform: translateY(var(--popover-offset, .4rem));
+        transition:
+            opacity .2s ease,
+            transform .2s ease,
+            overlay .2s ease allow-discrete,
+            display .2s ease allow-discrete;
+
+        /* `display` uniquement à l'ouverture : la feuille du navigateur masque
+           le popover fermé avec `display: none`, qu'une règle auteur
+           écraserait. */
+        &:popover-open {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: start;
+            column-gap: .8rem;
+            overflow-x: hidden;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            opacity: 1;
+            transform: none;
+
+            @starting-style {
+                opacity: 0;
+                transform: translateY(var(--popover-offset, .4rem));
+            }
+        }
+
+        &.is-height-limited {
+            min-height: 0;
+        }
+    }
+
+    .popover-body {
+        grid-column: 1;
+        grid-row: 1;
+        min-height: 0;
+
+        > :first-child {
+            margin-top: 0;
+        }
+
+        > :last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    /* Après la description dans le DOM (lue en premier), affiché en haut à
+       droite et collant pour rester accessible quand le cadre défile. */
+    .popover-close {
+        grid-column: 2;
+        grid-row: 1;
+        position: sticky;
+        top: 0;
+        display: grid;
+        place-items: center;
+        width: 3.2rem;
+        height: 3.2rem;
+        margin: -.8rem -.8rem 0 0;
+        padding: 0;
+        border: 0;
+        border-radius: .4rem;
+        background: transparent;
+        color: inherit;
+        cursor: pointer;
+
+        &::before,
+        &::after {
+            content: "";
+            grid-area: 1 / 1;
+            width: 1.6rem;
+            height: .2rem;
+            border-radius: .1rem;
+            background-color: currentColor;
+            rotate: 45deg;
+        }
+
+        &::after {
+            rotate: -45deg;
+        }
+
+        &:hover {
+            background-color: color-mix(in srgb, currentColor 8%, transparent);
+        }
+
+        &:focus-visible {
+            outline-offset: -2px;
+        }
+    }
+
+    &.popover-bottom .popover-content,
+    .popover-content[data-side="bottom"] {
+        --popover-offset: -.4rem;
+    }
+
+    .popover-content[data-side="top"] {
+        --popover-offset: .4rem;
+    }
+}
+
+// Le côté (au-dessus ou en dessous du bouton) est choisi par `popover.js` et
+// posé dans `data-side`. Le CSS colle le cadre au bouton.
+@supports (anchor-name: --popover) {
+    .popover .popover-content {
+        max-height: min(40rem, calc(100vh - var(--header-height, 0px) - 3.2rem));
+        margin: .8rem 1.6rem;
+        position-try-fallbacks: flip-inline;
+        left: 0;
+        right: 0;
+        justify-self: center;
+    }
+
+    .popover.popover-align-center {
+        --popover-area-x: center;
+    }
+
+    .popover.popover-align-left {
+        --popover-area-x: span-right;
+
+        .popover-content {
+            margin-left: 0;
+            justify-self: start;
+        }
+    }
+
+    .popover.popover-align-right {
+        --popover-area-x: span-left;
+
+        .popover-content {
+            margin-right: 0;
+            justify-self: end;
+        }
+    }
+
+    .popover.popover-top .popover-content:not([data-side]),
+    .popover .popover-content[data-side="top"] {
+        position-area: top var(--popover-area-x, center);
+        top: var(--header-height, 0px);
+        bottom: auto;
+        align-self: end;
+    }
+
+    .popover.popover-bottom .popover-content:not([data-side]),
+    .popover .popover-content[data-side="bottom"] {
+        position-area: bottom var(--popover-area-x, center);
+        top: auto;
+        bottom: auto;
+        align-self: start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .popover .popover-content {
+        transition: none;
+    }
+}

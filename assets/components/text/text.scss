@@ -17,7 +17,7 @@
 
     h4,
     h5 {
-        font-size: 1.6rem;
+       // font-size: 1.6rem;
         font-weight: 700;
     }
 
@@ -54,8 +54,6 @@
 
     ul {
         list-style: inside disc;
-
-
     }
 
     ol {
@@ -82,18 +80,18 @@
                 display: inline-block;
                 width: 1em;
                 height: 1em;
-                margin-left: .4rem;
+                margin-left: 0.4rem;
                 background-color: currentColor;
-                mask: url("data:image/svg+xml, %3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20width%3D%2224px%22%20height%3D%2224px%22%3E%3Cpath%20d%3D%22M%205%203%20C%203.9069372%203%203%203.9069372%203%205%20L%203%2019%20C%203%2020.093063%203.9069372%2021%205%2021%20L%2019%2021%20C%2020.093063%2021%2021%2020.093063%2021%2019%20L%2021%2012%20L%2019%2012%20L%2019%2019%20L%205%2019%20L%205%205%20L%2012%205%20L%2012%203%20L%205%203%20z%20M%2014%203%20L%2014%205%20L%2017.585938%205%20L%208.2929688%2014.292969%20L%209.7070312%2015.707031%20L%2019%206.4140625%20L%2019%2010%20L%2021%2010%20L%2021%203%20L%2014%203%20z%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+                mask: url("data:image/svg+xml, %3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20width%3D%2224px%22%20height%3D%2224px%22%3E%3Cpath%20d%3D%22M%205%203%20C%203.9069372%203%203%203.9069372%203%205%20L%203%2019%20C%203%2020.093063%203.9069372%2021%205%2021%20L%2019%2021%20C%2020.093063%2021%2021%2020.093063%2021%2019%20L%2021%2012%20L%2019%2012%20L%2019%2019%20L%205%2019%20L%205%205%20L%2012%205%20L%2012%203%20L%205%203%20z%20M%2014%203%20L%2014%205%20L%2017.585938%205%20L%208.2929688%2014.292969%20L%209.7070312%2015.707031%20L%2019%206.4140625%20L%2019%2010%20L%2021%2010%20L%2021%203%20L%2014%203%20z%22%2F%3E%3C%2Fsvg%3E")
+                    center / contain no-repeat;
             }
         }
     }
 
-
     blockquote {
         max-width: 80rem;
         padding-left: 2rem;
-        border-left: .3rem solid var(--color-2);
+        border-left: 0.3rem solid var(--color-2);
 
         p {
             font-size: 2.2rem;
@@ -136,9 +134,10 @@
 
 .intro {
     font-size: 1.8rem;
-    line-height: 1.4;
+    font-weight: 500;
+    letter-spacing: -0.048rem;
 
     @media #{$breakpoint-lg-up} {
-        font-size: 2rem;
+        font-size: 2.4rem;
     }
 }

@@ -1,8 +1,9 @@
 # Composant `link`
 
-Utilise le même contrat et le même rendu que `btn`, avec la classe racine
-`link` et ses styles propres. Le rendu PHP est partagé dans
-`template-parts/utils/action.php` ; aucun style `btn` n’est ajouté.
+Utilise le même contrat que `btn`, avec la classe racine `link` et ses styles
+propres. Le rendu et la normalisation des liens sont contenus dans `link.php`,
+sans fichier partagé ni appel à `theme_link()` ou `theme_string()`.
+Aucun style `btn` n’est ajouté.
 
 ## Lien
 
@@ -47,7 +48,7 @@ component('link', [
 | `element` | `'button'\|'a'\|'span'` | selon le mode | `span` pour un élément neutre ; sinon `a` avec `link`, `button` sans `link` |
 | `classes` | `string\|array` | `''` | Classes supplémentaires |
 | `svg` | `bool\|string` | `false` | SVG inline prioritaire sur `icon` |
-| `icon` | `array associatif` | absent | Payload du composant `icon` |
+| `icon` | `string\|array associatif` | absent | Nom du symbole ou payload du composant `icon` |
 | `attributes` | `array` | `[]` | Attributs HTML supplémentaires |
 
 ## Règles de rendu
@@ -72,9 +73,9 @@ Pour un lien avec `aria-disabled="true"`, `href` et `target` sont retirés.
 
 `svg => true` affiche une flèche inline de 24 × 24 avec la classe `.link-svg`,
 `currentColor`, `aria-hidden="true"` et `focusable="false"`. `icon` est alors
-ignoré. Sinon, l’icône associative est rendue via `component('icon', ...)`.
+ignoré. Sinon, l’icône est rendue via `component('icon', ...)`.
 
-Sans `icon` associatif ni `svg` actif, le libellé est rendu directement dans
+Sans `icon` valide ni `svg` actif, le libellé est rendu directement dans
 l’élément racine, sans `span` intérieur. Avec une icône ou un SVG, le libellé
 non vide est enveloppé dans un `span`. Sans texte visible, aucun `span` intérieur n’est rendu. Cette règle s’applique aux racines `a`, `button`
 et `span`, pour `link` comme pour `btn`.
@@ -153,12 +154,31 @@ soulignement visibles avec `currentColor`.
 
 ## Dépendances
 
-- `theme_link()` pour normaliser les liens ;
 - `component('icon', [...])` pour l’icône optionnelle ;
-- `component_classes()` et `component_attributes()` ;
+- `component_args()`, `component_bool()`, `component_classes()` et `component_attributes()` ;
 - `assets/components/link/link.scss` pour les styles.
 
 Voir aussi le [contrat de btn](../btn/README.md).
 
 Les icônes de ce composant utilisent `16 × 16` par défaut. Les dimensions
 `icon.width` et `icon.height` explicitement fournies restent prioritaires.
+
+Le composant conserve les helpers génériques de l’API composants ci-dessus et
+les fonctions d’échappement WordPress. Il n’exige aucun helper métier de
+normalisation des chaînes ou liens. Contrat de portabilité :
+`php web/wp-content/themes/starterkit-lonsdale-2027/tests/actions-standalone-contract.php`.
+
+## Raccourci pour une icône
+
+Une chaîne non vide est équivalente à `['name' => 'shares']`, avec les
+dimensions par défaut de 16 × 16. Le format tableau reste disponible pour
+personnaliser les dimensions et les autres options. Une chaîne vide est ignorée.
+
+```php
+component('link', [
+    'icon' => 'shares',
+    'attributes' => ['aria-label' => 'Partager'],
+]);
+```
+
+Le `aria-label` reste obligatoire sans texte visible.

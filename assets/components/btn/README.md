@@ -4,8 +4,8 @@ Génère un `<button>`, un lien `<a>` ou un élément neutre `<span>` avec la
 classe `btn`. Le composant fonctionne uniquement avec `component('btn', [...])`
 et un payload associatif.
 
-Le rendu PHP est partagé avec `link` dans `template-parts/utils/action.php`.
-Chaque composant conserve sa classe racine, sa classe SVG et ses styles.
+Le rendu et la normalisation des liens sont contenus dans `btn.php`, sans
+fichier de rendu partagé ni appel à `theme_link()` ou `theme_string()`.
 
 ## Variantes visuelles
 
@@ -75,7 +75,7 @@ supportés.
 | `element` | `'button'\|'a'\|'span'` | selon le mode | `span` pour un élément neutre ; sinon `a` avec `link`, `button` sans `link` |
 | `classes` | `string\|array` | `''` | Classes supplémentaires |
 | `svg` | `bool\|string` | `false` | Affiche la flèche SVG inline du bouton à la place de `icon` |
-| `icon` | `array associatif` | absent | Payload de `component('icon', [...])` |
+| `icon` | `string\|array associatif` | absent | Nom du symbole ou payload de `component('icon', [...])` |
 | `attributes` | `array` | `[]` | Attributs HTML supplémentaires |
 
 La présence de `link` sélectionne toujours le mode lien. Un `link` sans URL sûre
@@ -193,7 +193,7 @@ component('btn', [
 ```
 
 `svg` affiche une flèche décorative de 24 × 24, définie directement dans le
-rendu partagé `template-parts/utils/action.php`, avec la classe `.btn-svg`
+template `template-parts/components/btn.php`, avec la classe `.btn-svg`
 et la couleur `currentColor`.
 Elle porte `aria-hidden="true"` et `focusable="false"`.
 Cette option fonctionne pour les racines `button`, `a` et `span`.
@@ -215,7 +215,7 @@ component('btn', [
 ]);
 ```
 
-L’icône utilise exclusivement un payload associatif :
+L’icône accepte un nom de symbole en chaîne (`'icon' => 'shares'`) ou un payload associatif :
 
 ```php
 'icon' => [
@@ -230,7 +230,7 @@ accompagne déjà le texte visible et reste donc décorative par défaut.
 
 ## Libellé
 
-Sans `icon` associatif ni `svg` actif, le libellé est rendu directement dans
+Sans `icon` valide ni `svg` actif, le libellé est rendu directement dans
 l’élément racine, sans `span` intérieur. Avec une icône ou un SVG, le libellé
 non vide est enveloppé dans un `span`. Sans texte visible, aucun `span` intérieur n’est rendu. Cette règle s’applique aux racines `button`,
 `a` et `span`, comme pour le composant `link`.
@@ -312,10 +312,29 @@ les interactions à la souris.
 
 ## Dépendances
 
-- `theme_link()` pour normaliser et sécuriser les liens ;
 - `component('icon', [...])` pour l’icône optionnelle ;
-- `component_classes()` et `component_attributes()` ;
+- `component_args()`, `component_bool()`, `component_classes()` et `component_attributes()` ;
 - `assets/components/btn/btn.scss` pour les styles.
 
 Les icônes de ce composant utilisent `16 × 16` par défaut. Les dimensions
 `icon.width` et `icon.height` explicitement fournies restent prioritaires.
+
+Le composant conserve les helpers génériques de l’API composants ci-dessus et
+les fonctions d’échappement WordPress. Il n’exige aucun helper métier de
+normalisation des chaînes ou liens. Contrat de portabilité :
+`php web/wp-content/themes/starterkit-lonsdale-2027/tests/actions-standalone-contract.php`.
+
+## Raccourci pour une icône
+
+Une chaîne non vide est équivalente à `['name' => 'shares']`, avec les
+dimensions par défaut de 16 × 16. Le format tableau reste disponible pour
+personnaliser les dimensions et les autres options. Une chaîne vide est ignorée.
+
+```php
+component('btn', [
+    'icon' => 'shares',
+    'attributes' => ['aria-label' => 'Partager'],
+]);
+```
+
+Le `aria-label` reste obligatoire sans texte visible.

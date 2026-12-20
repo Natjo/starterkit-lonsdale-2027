@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "type": "module",
+  "name": "masonry",
+  "slug": "masonry",
+  "assets": {
+    "css": {
+      "loading": "normal"
+    },
+    "js": {
+      "loading": "eager"
+    }
+  },
+  "dependencies": {
+    "components": [],
+    "cards": [],
+    "strates": [],
+    "heroes": [],
+    "common": [],
+    "modules": [],
+    "vendors": []
+  }
+}

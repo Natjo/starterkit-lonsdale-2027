@@ -49,8 +49,10 @@ de source maps, même si `NODE_ENV` est absent ou si elles sont chargées dans
 un même processus.
 
 En dev, la minification JS se limite à une passe et les fichiers possèdent des
-source maps. Le CSS reste non minifié pour conserver un code lisible et des
-correspondances plus précises avec les sources SCSS dans l’inspecteur. En prod,
+source maps. Le CSS est également minifié avec Lightning CSS ; les source maps
+sont conservées pour retrouver les SCSS dans l’inspecteur, y compris pour le
+critical CSS inline local. Relancer le watcher après une modification de la
+configuration Rspack. En prod,
 JS et CSS sont minifiés ; `console.warn` et `console.error` restent disponibles,
 mais `log`, `info`, `debug` et `debugger` sont retirés.
 

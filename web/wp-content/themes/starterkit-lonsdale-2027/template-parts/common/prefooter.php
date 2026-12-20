@@ -1,4 +1,5 @@
 <?php
+$common_classes = $args['classes'] ?? '';
 $args = function_exists('get_field') ? get_field('prefooter', 'option') : [];
 $args = is_array($args) ? $args : [];
 
@@ -15,7 +16,7 @@ if (
 }
 ?>
 
-<section class="prefooter" aria-label="Pré-pied de page">
+<section class="<?= component_classes('prefooter', $common_classes) ?>" aria-label="Pré-pied de page">
     <div class="prefooter-content">
         <div class="prefooter-intro">
             <?php component('title', [

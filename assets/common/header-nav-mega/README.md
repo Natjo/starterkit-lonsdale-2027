@@ -9,7 +9,7 @@ Au build, la variante sélectionnée est renommée en `header-nav`.
 common('header-nav-mega');
 ```
 
-Un seul header par page, sans arguments. La home du starter utilise cette
+Un seul header par page, avec le réglage facultatif `classes`. La home du starter utilise cette
 variante. Le CSS critique et le JS global sont importés dans `assets/app.scss`
 et `assets/app.js`. Le JS cible `#header-nav-mega` et les sous-menus du
 walker spécifique `Theme_Mega_Nav_Walker` dans `.level1` ;
@@ -94,3 +94,12 @@ Au survol desktop, le panneau reste ouvert pendant le passage du lien à la zone
 du header puis au panneau. Il se ferme à la sortie de l’ensemble du header et
 de ses descendants, sauf lorsqu’un élément intérieur conserve le focus clavier.
 Ce comportement est également utilisé par le choix Mega à trois niveaux.
+
+### Classes à l’appel
+
+```php
+common('header-nav-mega', ['classes' => 'ma-classe']);
+```
+
+`classes` accepte aussi un tableau. Les classes de la racine sont conservées,
+nettoyées et dédupliquées. Ce réglage ne remplace pas les données WordPress.

@@ -1,9 +1,20 @@
 # Composant `icon`
 
 Génère une icône SVG depuis le sprite du thème. Le composant fonctionne
-uniquement avec `component('icon', [...])` et un payload associatif.
+avec un payload associatif ou un nom d’icône seul.
 
 ## Utilisation
+
+Sans options :
+
+```php
+component('icon', 'mail');
+```
+
+Ce raccourci équivaut à `component('icon', ['name' => 'mail'])`. Le renderer
+normalise la chaîne en tableau avant de transmettre les données au template.
+
+Avec options :
 
 ```php
 component('icon', [
@@ -56,6 +67,8 @@ THEME_ASSETS/img/icons.svg#{name}
 
 - `name` est nettoyé avec `sanitize_html_class()`.
 - Un nom vide ou invalide ne produit aucun SVG.
+- L’URL du sprite porte une version issue de sa date de modification pour
+  renouveler le cache navigateur lorsque le fichier compilé change.
 - Les dimensions invalides reprennent `24`; les valeurs inférieures à `1`
   deviennent `1`.
 - Les classes `icon` et `icon-{name}` sont toujours ajoutées.

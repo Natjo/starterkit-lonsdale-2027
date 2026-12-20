@@ -6,7 +6,7 @@ Affiche le parcours de la page courante avec le composant `breadcrumb`.
 common('breadcrumb');
 ```
 
-Le common ne reçoit aucun argument. Il récupère le parcours WordPress avec
+Le common accepte seulement le réglage de présentation `classes`. Il récupère le parcours WordPress avec
 `theme_get_breadcrumb_items()` : pages et parents, articles, CPT avec archive,
 taxonomies, archives, recherche et 404. Il ne produit rien si le parcours
 contient moins de deux éléments valides, notamment sur l’accueil.
@@ -24,3 +24,12 @@ le JSON-LD de Yoast avec ce parcours ; sans Yoast, le thème produit son propre
 Le manifeste déclare la dépendance au composant `breadcrumb` pour Forge.
 Ajouter l’appel dans les templates souhaités et déclarer `breadcrumb` dans
 leurs dépendances `common`.
+
+### Classes à l’appel
+
+```php
+common('breadcrumb', ['classes' => 'ma-classe']);
+```
+
+`classes` accepte aussi un tableau. Les classes de la racine sont conservées,
+nettoyées et dédupliquées. Ce réglage ne remplace pas les données WordPress.

@@ -2,6 +2,14 @@
 /** PHP rendering contracts for the simple header variants, without a database. */
 declare(strict_types=1);
 class Walker_Nav_Menu {}
+require_once dirname(__DIR__) . '/inc/front/components.php';
+function sanitize_class_list(mixed $value): string {
+    $tokens = preg_split('/\s+/', trim((string) $value), -1, PREG_SPLIT_NO_EMPTY) ?: [];
+    return implode(' ', array_unique(array_filter(array_map(static fn(string $token): string => preg_replace('/[^a-zA-Z0-9_-]/', '', $token), $tokens))));
+}
+function get_template_directory(): string { return dirname(__DIR__); }
+function wp_date(string $format): string { return date($format); }
+
 $menus = ['menu-header' => 1, 'menu-header-cta' => 2, 'menu-secondary' => 3, 'menu-header-utility' => 4, 'menu-header-tools' => 5];
 $action_items = [];
 $menu_calls = [];
@@ -22,7 +30,7 @@ function wp_nav_menu(array $args): void {
 }
 function component(string $name, array $params): void { $GLOBALS['component_calls'][] = [$name, $params]; }
 function check(bool $value, string $message): void { if (!$value) throw new RuntimeException($message); }
-function render_header(string $name): string {
+function render_header(string $name, array $args = []): string {
     $GLOBALS['menu_calls'] = $GLOBALS['component_calls'] = [];
     ob_start();
     require dirname(__DIR__) . '/template-parts/common/' . $name . '.php';
@@ -65,3 +73,18 @@ unset($menus['menu-secondary']);
 render_header('header-nav-centered');
 check(count($menu_calls) === 1, 'Centered header handles an unassigned secondary menu');
 echo "Header variant contracts passed.\n";
+
+foreach (['header-nav','header-nav-cta','header-nav-centered','header-nav-minimal','header-nav-search','header-nav-topbar','header-nav-commerce','header-nav-subnav','header-nav-dropdown','header-nav-mega'] as $name) {
+    $html = render_header($name, ['classes' => ['custom', 'featured', 'custom']]);
+    check(preg_match('/<header[^>]* class="custom featured"/', $html) === 1, "$name applies clean custom classes to its root");
+}
+$GLOBALS['theme_header_preview'] = ['navigation' => 'simple'];
+$html = render_header('header-nav', ['classes' => 'custom featured']);
+check(str_contains($html, 'header-navigation-simple custom featured'), 'Configurable header preserves its base classes');
+unset($GLOBALS['theme_header_preview']);
+$args = ['classes' => ['custom','featured','custom']];
+ob_start();
+require dirname(__DIR__) . '/template-parts/common/footer.php';
+$html = ob_get_clean();
+check(str_contains($html, 'class="footer-type-simple custom featured"'), 'Footer preserves its type and adds caller classes');
+echo "Common classes: every header variant, configurable header and footer verified.\n";

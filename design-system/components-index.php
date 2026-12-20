@@ -19,6 +19,7 @@ return [
     'breadcrumb' => 'Breadcrumb',
     'picto' => 'Picto',
     'picture' => 'Picture',
+    'popover' => 'Popover',
     'select-lang' => 'Select language',
     'search' => 'Search',
     'select' => 'Select',

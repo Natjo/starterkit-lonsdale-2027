@@ -7,7 +7,7 @@
 @import "vendors/lenis/lenis" critical;
 
 // modules
-@import "modules/scrollDriver/textAnimated/textAnimated";
+@import "modules/textAnimated/textAnimated";
 @import "modules/textAppear/textAppear";
 
 // common
@@ -43,6 +43,7 @@
 @import "components/badge/badge";
 @import "components/dialog/dialog";
 @import "components/tooltip/tooltip";
+@import "components/popover/popover" split;
 @import "components/header/header" critical;
 @import "components/picto/picto";
 @import "components/tag/tag";

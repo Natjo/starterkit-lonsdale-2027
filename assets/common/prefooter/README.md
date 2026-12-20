@@ -29,3 +29,12 @@ si le titre, le texte et la liste des réseaux sont vides.
 
 - Composants `title`, `text` et `socials` ;
 - `assets/common/prefooter/prefooter.scss`, intégré à `app.css`.
+
+### Classes à l’appel
+
+```php
+common('prefooter', ['classes' => 'ma-classe']);
+```
+
+`classes` accepte aussi un tableau. Les classes de la racine sont conservées,
+nettoyées et dédupliquées. Ce réglage ne remplace pas les données WordPress.

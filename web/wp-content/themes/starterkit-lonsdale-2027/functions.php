@@ -108,7 +108,7 @@ add_action('wp_enqueue_scripts', function () {
         THEME_ASSETS . 'js/app.js',
         [],
         file_exists($app_js) ? filemtime($app_js) : null,
-        true
+        ['strategy' => 'defer', 'in_footer' => false]
     );
 
     wp_localize_script('app-js', 'ParamsData', [
@@ -143,18 +143,17 @@ add_action('wp_head', function () {
         return;
     }
 
-    $heroCss = ThemeAssets::getHeroCriticalCssForHead();
-
-    if ($heroCss !== '') {
-        $css .= $heroCss;
-    }
+    $mapped = ThemeAssets::usesInlineSourceMaps();
+    $css = ThemeAssets::prepareInlineCss($critical_css, $css);
+    if (!$mapped) $css .= ThemeAssets::getHeroCriticalCssForHead();
 
     Theme_CSP::registerInline('style', $css);
     printf(
         '<style id="critical-css">%s</style>' . "\n",
         $css
     );
-}, 1);
+    if ($mapped) echo ThemeAssets::getHeroCriticalStyleTagsForHead();
+}, 20);
 
 add_action('template_redirect', function () {
     if (is_admin() || wp_doing_ajax() || wp_is_json_request() || !is_singular()) {
@@ -170,9 +169,12 @@ add_action('wp_head', function () {
         return;
     }
 
-    ThemeAssets::renderOnceStyles();
     ThemeAssets::renderSplitLinks();
-}, 5);
+}, 7);
+
+add_action('wp_head', function () {
+    if (!is_admin()) ThemeAssets::renderOnceStyles();
+}, 21);
 
 add_action('admin_print_styles', function () {
     $admin_path = THEME_DIR . 'assets/css/admin.css';
@@ -181,13 +183,6 @@ add_action('admin_print_styles', function () {
 
     wp_enqueue_style('admin_css', $admin_url, [], $version);
 });
-
-add_filter('script_loader_tag', function ($tag, $handle) {
-    if ($handle === 'app-js') {
-        return str_replace(' src=', ' defer src=', $tag);
-    }
-    return $tag;
-}, 10, 2);
 
 if (ENV_LOCAL) {
     add_action('phpmailer_init', function ($phpmailer) {

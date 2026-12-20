@@ -1,13 +1,16 @@
 <?php
 declare(strict_types=1);
+if (in_array('--mapped', $argv, true)) define('ENV_LOCAL', true);
 
 define('WP_CONTENT_DIR', sys_get_temp_dir() . '/theme-csp-contract-' . bin2hex(random_bytes(6)));
 define('THEME_DIR', dirname(__DIR__) . '/');
+define('THEME_ASSETS', 'https://example.test/assets/');
 mkdir(WP_CONTENT_DIR);
 $hooks = [];
 function add_filter($name, $callback, $priority = 10, $args = 1) { global $hooks; $hooks[$name] = $callback; }
 function apply_filters($name, $value) { return $value; }
 function is_admin() { return false; }
+function esc_attr(mixed $value): string { return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
 function wp_doing_ajax() { return false; }
 function wp_is_json_request() { return false; }
 require dirname(__DIR__) . '/inc/config/csp.php';
@@ -42,6 +45,12 @@ try {
     $processed = ThemeAssets::processBufferedHtml('<head><style id="critical-css">' . $css . '</style></head>');
     preg_match('#<style id="critical-css">(.*?)</style>#s', $processed, $match);
     check(Theme_CSP::isTrustedInline('style', $match[1]), 'Final concatenated critical CSS must be registered.');
+    if (defined('ENV_LOCAL') && ENV_LOCAL && ThemeAssets::usesInlineSourceMaps()) {
+        preg_match_all('#<style[^>]*>(.*?)</style>#s', $processed, $styles);
+        foreach ($styles[1] as $style) check(Theme_CSP::isTrustedInline('style', $style), 'Every development stylesheet and map comment must have a trusted hash.');
+        check(str_contains($processed, 'critical-heros-hero-page-hero-page'), 'Development hero must have a separate mapped block.');
+    }
+
     Theme_CSP::finalize('<script>alert(1)</script>');
     check(!Theme_CSP::isTrustedInline('script', 'alert(1)'), 'No HTML scan may authorize injected code.');
     $html = '<style>' . $css . '</style><script>' . $script . '</script>';

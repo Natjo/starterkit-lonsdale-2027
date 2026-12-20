@@ -13,8 +13,8 @@ common('prefooter-newsletter');
 
 Variante de `prefooter` (`variantOf` dans le manifeste), sélectionnable dans
 Forge. À la création, elle remplace le common canonique `prefooter`.
-Dans le starter, l’appel direct ci-dessus permet de l’afficher. Elle ne reçoit
-aucun payload.
+Dans le starter, l’appel direct ci-dessus permet de l’afficher. Elle accepte
+le réglage de présentation facultatif `classes`.
 
 ## Données WordPress
 
@@ -52,3 +52,12 @@ courante.
 - `assets/common/prefooter-newsletter/prefooter-newsletter.scss`, chargé à la
   demande dans le starter (`split`). Le manifeste déclare un CSS normal pour
   le site généré, où cette variante devient le préfooter global.
+
+### Classes à l’appel
+
+```php
+common('prefooter-newsletter', ['classes' => 'ma-classe']);
+```
+
+`classes` accepte aussi un tableau. Les classes de la racine sont conservées,
+nettoyées et dédupliquées. Ce réglage ne remplace pas les données WordPress.

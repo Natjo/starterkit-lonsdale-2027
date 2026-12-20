@@ -10,7 +10,7 @@ Les sous-menus ne sont pas rendus, sur desktop comme sur mobile.
 <?php common('header-nav'); ?>
 ```
 
-Le common ne reçoit aucun argument. Il récupère directement ses données
+Le common accepte seulement le réglage de présentation `classes`. Il récupère directement ses données
 globales dans WordPress.
 Son manifeste déclare `dependencies.menus: ["menu-header"]` : Forge ajoute
 automatiquement ce menu et l'affecte à son emplacement à l'installation.
@@ -320,3 +320,12 @@ PHP `navigation-mega-columns.php` utilise `depth => 3`.
 
 Dans Mega, les titres du niveau 2 sont des liens WordPress cliquables, présentés
 comme des titres de colonnes. Ils conservent leur URL configurée dans le menu.
+
+### Classes à l’appel
+
+```php
+common('header-nav', ['classes' => 'ma-classe']);
+```
+
+`classes` accepte aussi un tableau. Les classes de la racine sont conservées,
+nettoyées et dédupliquées. Ce réglage ne remplace pas les données WordPress.

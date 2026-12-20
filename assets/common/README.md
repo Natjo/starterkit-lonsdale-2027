@@ -8,7 +8,7 @@ n'est pas une section éditoriale ACF.
 
 | Type | Usage | Appel |
 | --- | --- | --- |
-| `common` | Zone globale du thème : navigation, footer, bandeau global | `common('nom')` |
+| `common` | Zone globale du thème : navigation, footer, bandeau global | `common('nom', ['classes' => '…'])` |
 | `component` | Brique d'interface réutilisable dans plusieurs contextes | `component('nom', [...])` |
 | `strate` | Section de page, généralement alimentée par ACF | `strate('nom', [...])` |
 
@@ -87,10 +87,20 @@ métier restent explicites dans son PHP et doivent exister dans le projet.
 
 ```php
 <?php common('example'); ?>
+<?php common('example', ['classes' => 'ma-classe']); ?>
 ```
 
-Un common ne reçoit aucun tableau d'arguments. Il connaît sa responsabilité
-globale et récupère directement les données correspondantes dans WordPress :
+Le second tableau facultatif accepte uniquement `classes` (chaîne ou tableau
+de classes), ajouté à la racine sans remplacer les classes existantes. Les
+classes sont nettoyées et dédupliquées par `component_classes()`. Les tableaux
+positionnels sont refusés ; les autres clés sont ignorées. Le common reçoit
+ce réglage dans `$args['classes']`, transmis par le troisième paramètre natif
+de `get_template_part()`, sans query var partagée. Il ne lit pas
+`get_template_args()`. Un nouveau common applique explicitement ce réglage
+sur sa racine : `component_classes('example', $args['classes'] ?? '')`.
+
+Il connaît sa responsabilité globale et récupère directement ses contenus
+dans WordPress :
 
 ```php
 <?php
@@ -106,7 +116,8 @@ if (has_nav_menu($location)) {
 ```
 
 Il peut utiliser les menus WordPress, les options du site ou une page d'options
-ACF. Il ne doit utiliser ni `$params`, ni `$args`, ni `get_template_args()`.
+ACF. Seul `$args['classes']` contient la présentation fournie à l’appel ;
+les contenus ne viennent pas de `$params` ou de `get_template_args()`.
 
 ## Options ACF
 
@@ -213,7 +224,7 @@ peine de lancer son initialisation deux fois.
 
 - Utiliser `common()` pour afficher l'élément ; ne pas appeler directement son
   `get_template_part()` depuis les templates de page.
-- Appeler le common uniquement avec son nom, sans payload.
+- Appeler le common avec son nom et éventuellement `classes`, sans payload éditorial.
 - Récupérer ses données globales depuis WordPress dans son template : menus,
   options du site ou options ACF.
 - Échapper les valeurs au moment de leur sortie selon leur contexte HTML.

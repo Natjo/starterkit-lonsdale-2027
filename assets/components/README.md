@@ -65,15 +65,17 @@ Son second argument facultatif permet aussi d'appliquer des valeurs par défaut.
 Les normalisations courantes sont centralisées :
 
 ```php
-$label = theme_string($args['label'] ?? '');
+$label = component_string($args['label'] ?? '');
 $disabled = component_bool($args['disabled'] ?? false);
 $items = component_list($args['items'] ?? null);
 $options = component_options($args['options'] ?? null);
 $id = component_id($args['id'] ?? '', 'example-');
 ```
 
-- `theme_string()` accepte une valeur scalaire ou `Stringable`, la convertit
-  et retire les espaces aux extrémités ;
+- `component_string()` accepte une valeur scalaire ou `Stringable`, la convertit
+  et retire les espaces aux extrémités ; le second argument fournit le repli
+  pour une valeur non scalaire (vide par défaut). Ce helper ne fait aucun
+  échappement HTML ;
 - `component_bool()` reconnaît les représentations booléennes usuelles et permet
   de fournir une valeur de repli ;
 - `component_list()` conserve uniquement un tableau positionnel valide ;
@@ -140,7 +142,7 @@ $args = normalize_args($params, [
     'attributes' => [],
 ]);
 
-$title = theme_string($args['title']);
+$title = component_string($args['title']);
 
 if ($title === '') return;
 

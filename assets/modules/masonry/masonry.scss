@@ -1,0 +1,31 @@
+/** masonry grid */
+.list-masonry {
+    column-gap: 2rem;
+
+    @media #{$breakpoint-md-up} {
+        column-count: 2;
+    }
+
+    > * {
+        break-inside: avoid;
+        margin-bottom: 2rem;
+    }
+
+    .full {
+        column-span: all;
+    }
+
+    &.is-masonry-ready {
+        position: relative;
+        column-count: auto;
+        height: var(--masonry-height);
+
+        > * {
+            position: absolute;
+            width: var(--masonry-width);
+            left: var(--masonry-x);
+            top: var(--masonry-y);
+            margin: 0;
+        }
+    }
+}

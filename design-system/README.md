@@ -29,6 +29,16 @@ de la card peut définir `"designSystem": { "columns": 2 }` pour sa valeur initi
 Le nombre d’exemples visibles suit le nombre de colonnes sélectionné.
 Les exemples restent fictifs et ne créent aucun contenu WordPress.
 
+Les strates, heroes et la première card utilisent les mêmes valeurs initiales
+que Forge : `default_value` des champs ACF, `default` des champs du manifeste
+pour les cards, puis `defaults` du manifeste en priorité. Les listes sont
+remplacées intégralement, sans conserver d’anciens éléments de démonstration.
+Les marqueurs `__forgeStarterMediaPath` deviennent des URLs vers les mêmes
+placeholders compilés ; Forge les importe dans la médiathèque à la création.
+Les autres cards ne varient que le texte pour comparer les longueurs, sans
+changer d’image. Le DS ne lit pas les contributions enregistrées des pages.
+Relancer `make docs` puis publier pour mettre à jour le DS starter en ligne.
+
 Pour définir les marges initiales d’un exemple de strate, ajouter à son manifeste :
 
 ```json

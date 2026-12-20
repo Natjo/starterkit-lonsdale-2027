@@ -34,8 +34,8 @@ Le module partagé gère le découpage avec `splitText`, la progression avec
 `ScrollDriver` et la restauration du DOM au nettoyage. Ne pas ajouter une
 seconde hydratation sur le titre.
 
-Le manifeste déclare explicitement les modules `scrollDriver` et `splitText` :
-les deux doivent être conservés par Forge lorsqu’un site utilise cette strate.
+Le manifeste déclare le module `textAnimated`, dont le manifeste conserve
+transitivement `scrollDriver` et `splitText` dans les sites générés par Forge.
 Son `defaults` est vide, car le template de démonstration ignore tout payload.
 
 ## Fichiers
@@ -44,5 +44,5 @@ Son `defaults` est vide, car le template de démonstration ignore tout payload.
 template-parts/strates/strate-text-animated.php
 assets/strates/strate-text-animated/strate-text-animated.scss
 assets/strates/strate-text-animated/strate-text-animated.js
-assets/modules/scrollDriver/textAnimated/textAnimated.js
+assets/modules/textAnimated/textAnimated.js
 ```

@@ -1,14 +1,18 @@
 {
   "schemaVersion": 1,
-  "version": "2.0.0",
+  "version": "2.0.2",
   "type": "component",
   "name": "btn",
   "slug": "btn",
   "assets": {
-    "css": { "loading": "critical" }
+    "css": {
+      "loading": "critical"
+    }
   },
   "dependencies": {
-    "components": ["icon"],
+    "components": [
+      "icon"
+    ],
     "cards": [],
     "strates": [],
     "heroes": [],

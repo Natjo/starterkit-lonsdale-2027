@@ -1,6 +1,7 @@
 # Footer configurable
 
-`common('footer')` affiche le pied de page sans argument. Le starter utilise
+`common('footer')` affiche le pied de page ; un second tableau facultatif
+permet d’ajouter `classes` à sa racine. Le starter utilise
 Simple avec copyright par défaut. Forge propose deux types en Build et affiche
 leurs réglages en lecture seule en Manage.
 
@@ -64,3 +65,12 @@ La recherche utilise le formulaire natif WordPress. L’activer dans Forge activ
 aussi la recherche du site. Les deux formulaires gardent leurs labels accessibles,
 et le design system assure l’unicité des IDs lors des remplacements partiels.
 Les composants ne sont pas modifiés.
+
+### Classes à l’appel
+
+```php
+common('footer', ['classes' => 'ma-classe']);
+```
+
+`classes` accepte aussi un tableau. Les classes de la racine sont conservées,
+nettoyées et dédupliquées. Ce réglage ne remplace pas les données WordPress.

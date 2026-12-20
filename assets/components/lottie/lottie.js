@@ -14,6 +14,51 @@ const toBoolean = (value, fallback) => {
 
 const toSource = (value) => (typeof value === "string" ? value.trim() : "");
 
+const toRenderer = (value) => (value === "canvas" ? "canvas" : "svg");
+
+/**
+ * Chaque renderer a sa propre build : seule celle demandée par la page est
+ * téléchargée, dans un chunk séparé.
+ */
+const players = new Map();
+
+const toPlayer = (renderer) => ({ default: lottie }) => {
+    if (typeof lottie?.loadAnimation !== "function") {
+        throw new Error(`Invalid ${renderer} player`);
+    }
+
+    return { lottie, renderer };
+};
+
+const importPlayer = (renderer) => (renderer === "canvas"
+    ? import("@assets/vendors/lottie-canvas.js")
+    : import("@assets/vendors/lottie.js")
+).then(toPlayer(renderer));
+
+/**
+ * Un module dont l'évaluation a échoué reste en cache avec des exports vides :
+ * seul le premier import rejette. Le résultat est donc partagé par renderer,
+ * repli SVG compris, pour que toutes les animations reçoivent le même player.
+ */
+const loadPlayer = (renderer) => {
+    if (!players.has(renderer)) {
+        const player = renderer === "canvas"
+            ? importPlayer("canvas").catch((error) => {
+                console.warn("[Lottie] Canvas player unavailable, falling back to SVG", error);
+                return loadPlayer("svg");
+            })
+            : importPlayer("svg");
+
+        player.catch(() => players.delete(renderer));
+        players.set(renderer, player);
+    }
+
+    return players.get(renderer);
+};
+
+// Au-delà de 2, la surface du canvas croît bien plus vite que le gain de netteté.
+const MAX_CANVAS_DPR = 2;
+
 /**
  * Un Lottie n'a pas d'équivalent des `<source>` d'un `<picture>` : le JSON est
  * chargé par le script, une seule URL est donc retenue par largeur d'écran.
@@ -70,6 +115,8 @@ export default function initLottie(root, options = {}) {
         options.progressiveLoad ?? root.dataset.lottieProgressiveLoad,
         true,
     );
+    const subframe = toBoolean(options.subframe ?? root.dataset.lottieSubframe, false);
+    const renderer = toRenderer(options.renderer ?? root.dataset.lottieRenderer);
     const respectReducedMotion = toBoolean(
         options.respectReducedMotion ?? root.dataset.lottieReducedMotion,
         true,
@@ -77,6 +124,7 @@ export default function initLottie(root, options = {}) {
     const controller = new AbortController();
 
     let animation = null;
+    let resizeObserver = null;
     let destroyed = false;
     let loadedSource = "";
     let paused = !autoplay || (respectReducedMotion && reducedMotion.matches);
@@ -103,6 +151,8 @@ export default function initLottie(root, options = {}) {
         destroy: () => {
             destroyed = true;
             controller.abort();
+            resizeObserver?.disconnect();
+            resizeObserver = null;
             animation?.destroy();
             animation = null;
             instances.delete(root);
@@ -116,43 +166,47 @@ export default function initLottie(root, options = {}) {
 
         if (destroyed || !next || next === loadedSource) return;
 
-        delete root.dataset.lottieError;
         loadedSource = next;
         animation?.destroy();
         animation = null;
 
-        Promise.all([
-            import("@assets/vendors/lottie/lottie_light.min.js"),
-            fetch(next, { signal: controller.signal }).then((response) => {
-                if (!response.ok) {
-                    throw new Error(`Animation request failed (${response.status})`);
-                }
-
-                return response.json();
-            }),
-        ])
-            .then(([{ default: lottie }, animationData]) => {
+        loadPlayer(renderer)
+            .then(({ lottie, renderer: activeRenderer }) => {
                 // Le player peut arriver après un changement de largeur ou un
                 // démontage : ne monter que la source encore attendue.
                 if (destroyed || loadedSource !== next) return;
 
                 animation = lottie.loadAnimation({
                     container: root,
-                    renderer: "svg",
+                    renderer: activeRenderer,
                     loop,
                     autoplay: !paused,
-                    animationData,
-                    rendererSettings: { progressiveLoad },
+                    path: next,
+                    rendererSettings: activeRenderer === "canvas"
+                        ? { dpr: Math.min(window.devicePixelRatio || 1, MAX_CANVAS_DPR) }
+                        : { progressiveLoad },
                 });
 
+                animation.setSubframe(subframe);
+
+                // Un SVG suit la taille de son conteneur ; un canvas doit être
+                // redimensionné explicitement pour rester net. Le contexte 2D
+                // n'existe qu'après le chargement du JSON : `resize()` plante avant.
+                if (activeRenderer === "canvas" && "ResizeObserver" in window) {
+                    const current = animation;
+                    current.addEventListener("DOMLoaded", () => {
+                        if (destroyed || animation !== current) return;
+
+                        resizeObserver ??= new ResizeObserver(() => {
+                            if (animation?.isLoaded) animation.resize();
+                        });
+                        resizeObserver.observe(root);
+                    });
+                }
                 if (paused) animation.pause();
             })
             .catch((error) => {
-                if (error?.name === "AbortError") return;
                 if (loadedSource === next) loadedSource = "";
-                root.dataset.lottieError = error instanceof Error
-                    ? error.message
-                    : "load-failed";
                 console.error("[Lottie] Failed to load animation", error);
             });
     };
@@ -177,7 +231,8 @@ export default function initLottie(root, options = {}) {
 const warmUp = () => {
     // Seule la source retenue pour la largeur courante est mise en cache :
     // préparer les deux annulerait l'économie du choix responsive.
-    const sources = [...document.querySelectorAll(SELECTOR)]
+    const elements = [...document.querySelectorAll(SELECTOR)];
+    const sources = elements
         .map(datasetSource)
         .filter(Boolean);
 
@@ -185,7 +240,8 @@ const warmUp = () => {
 
     // Échecs sans conséquence : l'initialisation réelle refera le travail et
     // signalera l'erreur si elle persiste.
-    import("@assets/vendors/lottie/lottie_light.min.js").catch(() => {});
+    new Set(elements.map((element) => toRenderer(element.dataset.lottieRenderer)))
+        .forEach((renderer) => loadPlayer(renderer).catch(() => {}));
     [...new Set(sources)].forEach((source) => {
         fetch(source, { cache: "force-cache" }).catch(() => {});
     });

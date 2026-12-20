@@ -1,4 +1,4 @@
-import textAnimated from "@modules/scrollDriver/textAnimated/textAnimated";
+import textAnimated from "@modules/textAnimated/textAnimated";
 
 export default function initStrateTextAnimated(root) {
     const animation = textAnimated(root);

@@ -57,7 +57,7 @@ $design_system_news = [
 ];
 $catalogue = require __DIR__ . '/catalogue.php';
 $is_project_design_system = is_file(__DIR__ . '/project.json');
-if ($is_project_design_system) require __DIR__ . '/catalogue-project.php';
+require __DIR__ . '/catalogue-project.php';
 if ($design_system_family === 'modules') {
     $modules_path = __DIR__ . '/docs/catalogue.json';
     $module_catalogue = is_readable($modules_path) ? json_decode(file_get_contents($modules_path), true) : [];

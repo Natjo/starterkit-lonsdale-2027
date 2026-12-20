@@ -13,3 +13,14 @@ valeur à jour lors des prochaines évolutions du module.
 Cette version est indépendante de `schemaVersion`, qui décrit le format du
 manifeste, et de la version éventuelle d’un vendor utilisé par le module.
 Un module sans `version` reste compatible et est affiché comme non versionné.
+
+## Modules optionnels
+
+- [`reveal`](reveal/README.md) : apparitions explicites, par lignes/caractères,
+  avec `initReveal(root)` et une dépendance à `splitText`.
+- [`masonry`](masonry/README.md) : placement en deux colonnes, avec
+  `initMasonry(root)` et son SCSS co-localisé.
+
+Ces modules sont disponibles au catalogue mais ne sont pas appelés ou importés
+globalement dans le starter. Leur consommateur assure l’initialisation et la
+compilation du SCSS, puis retourne/détruit le lifecycle approprié.

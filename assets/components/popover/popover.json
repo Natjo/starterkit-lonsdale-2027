@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "type": "component",
+  "name": "popover",
+  "slug": "popover",
+  "assets": {
+    "css": {
+      "loading": "split"
+    },
+    "js": {
+      "loading": "eager"
+    }
+  },
+  "defaults": {
+    "label": "En savoir plus",
+    "content": "<p>Un complément d’information ouvert au clic, accessible au clavier.</p>",
+    "close_label": "Fermer les informations"
+  },
+  "dependencies": {
+    "components": [
+      "btn",
+      "text"
+    ],
+    "cards": [],
+    "strates": [],
+    "heroes": [],
+    "common": [],
+    "modules": [],
+    "vendors": []
+  }
+}

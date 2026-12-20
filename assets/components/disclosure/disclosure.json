@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "type": "component",
+  "name": "disclosure",
+  "slug": "disclosure",
+  "assets": {
+    "css": {
+      "loading": "normal"
+    },
+    "js": {
+      "loading": "visible"
+    }
+  },
+  "dependencies": {
+    "components": [
+      "btn",
+      "btn-close",
+      "text"
+    ],
+    "cards": [],
+    "strates": [],
+    "heroes": [],
+    "common": [],
+    "modules": []
+  },
+  "defaults": {
+    "label": "Voir le contenu",
+    "label_open": "Masquer le contenu",
+    "content": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>",
+    "close_label": "Fermer le contenu"
+  }
+}

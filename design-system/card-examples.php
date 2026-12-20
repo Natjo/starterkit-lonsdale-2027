@@ -10,11 +10,13 @@ if ($name === 'team') {
         $index = array_search($person, array_column($examples, 'author'), true);
         $examples[$index]['title'] = $person;
         $examples[$index]['text'] = '<p>' . $role . '</p>';
-        $examples[$index]['image'] = rtrim(THEME_ASSETS, '/') . '/img/placeholders/card-team-' . ($index + 1) . '.png';
     }
 }
-return array_map(static function (array $example) use ($payload): array {
+$card_examples = array_map(static function (array $example) use ($payload): array {
     $result = array_replace($payload, $example);
-    if (is_array($payload['link'] ?? null)) $result['link'] = array_replace($payload['link'], ['title' => $example['title']]);
+    if (is_array($payload['link'] ?? null)) $result['link'] = array_replace($payload['link'], ['title' => $example['title'] ?? $payload['link']['title'] ?? '']);
     return $result;
 }, $examples);
+// Keep the first card identical to the creation payload, including its link label.
+$card_examples[0] = $payload;
+return $card_examples;

@@ -7,7 +7,7 @@ $site_name = get_bloginfo('name');
 $has_menu = has_nav_menu($location);
 ?>
 
-<header id="header-nav-minimal" role="banner">
+<header id="header-nav-minimal" class="<?= component_classes($args['classes'] ?? '') ?>" role="banner">
     <a class="header-nav-logo" href="<?= esc_url(home_url('/')) ?>" aria-label="<?= esc_attr($site_name) ?>">
         <?php component('icon', ['name' => 'logo', 'width' => 54, 'height' => 55]); ?>
         <span class="sr-only"><?= esc_html($site_name) ?></span>

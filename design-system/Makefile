@@ -25,6 +25,7 @@ publish: docs
 	python3 publish.py --url "$(URL)"
 
 test:
+	python3 test-defaults.py
 	python3 test-routes.py
 	python3 test-local-tls.py
 	python3 test-publish.py

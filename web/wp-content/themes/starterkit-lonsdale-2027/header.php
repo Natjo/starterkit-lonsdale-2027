@@ -8,14 +8,15 @@
     <meta name="format-detection" content="telephone=no" />
     <meta name="msapplication-tap-highlight" content="no">
 
+    <?php ThemeAssets::renderImagePreloadSlot(); ?>
+    <?php fontPreload(['SequelSansLight', 'SequelSansBook', 'SequelSansHeavy']); ?>
+
+    <?php wp_head(); ?>
+
     <link rel="icon" type="image/svg+xml" href="<?= THEME_ASSETS ?>favicon/favicon.svg">
     <link rel="icon" type="image/png" sizes="96x96" href="<?= THEME_ASSETS ?>favicon/favicon-96x96.png">
     <link rel="shortcut icon" href="<?= THEME_ASSETS ?>favicon/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="<?= THEME_ASSETS ?>favicon/apple-touch-icon.png">
-
-    <?php fontPreload(['SequelSansLight', 'SequelSansBook', 'SequelSansHeavy']); ?>
-
-    <?php wp_head(); ?>
 
     <?php if (defined('LSD_GTM_ID') && LSD_GTM_ID !== '') : ?>
         <script>

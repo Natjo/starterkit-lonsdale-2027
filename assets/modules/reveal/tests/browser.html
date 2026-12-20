@@ -1,0 +1,136 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Reveal contracts</title>
+<script type="importmap">
+{
+    "imports": {
+        "@modules/splitText/splitText": "../../splitText/splitText.js"
+    }
+}
+</script>
+<style>
+#root { width: 320px; }
+</style>
+<main id="root" class="reveal-pending">
+    <section data-reveal-group data-reveal-stagger="0">
+        <p data-reveal="up">Premier</p>
+        <p data-reveal="up">Second</p>
+    </section>
+    <h2 data-reveal="title-line">Titre conservant son HTML <em>inline</em></h2>
+    <h2 data-reveal="chars-up">Un titre volontairement assez long pour plafonner le décalage des caractères</h2>
+    <p data-reveal="fade">Contenu simple</p>
+</main>
+<pre id="result">Running</pre>
+<script type="module">
+const checks = [];
+const assert = (condition, label) => {
+    if (!condition) throw new Error(label);
+    checks.push(label);
+};
+const wait = (duration = 80) => new Promise((resolve) => setTimeout(resolve, duration));
+
+class MockIntersectionObserver {
+    static instances = [];
+
+    constructor(callback, options) {
+        this.callback = callback;
+        this.options = options;
+        this.targets = new Set();
+        MockIntersectionObserver.instances.push(this);
+    }
+
+    observe(target) {
+        this.targets.add(target);
+    }
+
+    unobserve(target) {
+        this.targets.delete(target);
+    }
+
+    disconnect() {
+        this.targets.clear();
+    }
+
+    revealAt(intersectionRatio) {
+        this.callback([...this.targets].map((target) => ({
+            target,
+            isIntersecting: true,
+            intersectionRatio,
+        })));
+    }
+
+    revealAll() {
+        this.revealAt(1);
+    }
+}
+
+window.IntersectionObserver = MockIntersectionObserver;
+
+try {
+    const { initReveal } = await import('../reveal.js');
+    const root = document.querySelector('#root');
+    const group = root.querySelector('[data-reveal-group]');
+    const groupedElements = [...group.querySelectorAll(':scope > [data-reveal]')];
+    const title = root.querySelector('[data-reveal="title-line"]');
+    const charsTitle = root.querySelector('[data-reveal="chars-up"]');
+    const initialTitle = title.textContent;
+    const initialCharsTitle = charsTitle.textContent;
+    const lifecycle = initReveal(root);
+
+    window.dispatchEvent(new Event('pageshow'));
+    await wait();
+
+    const observer = MockIntersectionObserver.instances.at(-1);
+    assert(observer.options.threshold === 0.15, 'Observer keeps the documented 15% threshold');
+    assert(observer.options.rootMargin === '0px 0px -10% 0px', 'Observer keeps the bottom margin');
+    assert(observer.targets.has(group), 'A reveal group is observed as one target');
+    assert(groupedElements.every((element) => !observer.targets.has(element)),
+        'Grouped children are not observed separately');
+    assert(groupedElements.every((element) => element.style.getPropertyValue('--reveal-delay') === '0ms'),
+        'A zero group stagger is preserved');
+
+    const titleChars = [...title.querySelectorAll('.reveal-title-char')];
+    const chars = [...charsTitle.querySelectorAll('.reveal-char')];
+    const delays = chars.map((char) => Number.parseFloat(
+        char.style.getPropertyValue('--reveal-char-delay'),
+    ));
+    assert(titleChars.length > 0 && title.getAttribute('aria-label') === initialTitle.trim(),
+        'title-line uses splitText without losing its accessible name');
+    assert(chars.length > 0 && Math.max(...delays) === 600,
+        'chars-up caps its total stagger at 600ms');
+
+    observer.revealAt(0.1);
+    assert(groupedElements.every((element) => !element.classList.contains('is-revealed')),
+        'An intersection below 15% remains hidden');
+    observer.revealAll();
+    assert(groupedElements.every((element) => element.classList.contains('is-revealed')),
+        'Intersecting a group reveals every child');
+
+    lifecycle.replay();
+    assert(groupedElements.every((element) => !element.classList.contains('is-revealed')),
+        'Replay immediately restores the initial state');
+    await wait();
+    MockIntersectionObserver.instances.at(-1).revealAll();
+    assert(groupedElements.every((element) => element.classList.contains('is-revealed')),
+        'Replay observes and reveals elements again');
+
+    lifecycle.destroy();
+    assert(title.textContent === initialTitle && !title.hasAttribute('aria-label'),
+        'Destroy restores title-line markup and accessibility attributes');
+    assert(charsTitle.textContent === initialCharsTitle && !charsTitle.hasAttribute('aria-label'),
+        'Destroy restores chars-up markup and accessibility attributes');
+    assert(groupedElements.every((element) => (
+        !element.style.getPropertyValue('--reveal-delay')
+        && !element.hasAttribute('data-reveal-generated-delay')
+    )), 'Destroy removes generated group delays');
+    assert(!root.classList.contains('is-reveal-ready') && !root.hasAttribute('data-reveal-mode'),
+        'Destroy restores root state');
+
+    document.body.dataset.result = 'ok';
+} catch (error) {
+    document.body.dataset.result = 'failed';
+    checks.push(error.stack);
+}
+
+document.querySelector('#result').textContent = checks.join('\n');
+</script>

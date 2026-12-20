@@ -9,7 +9,7 @@ prefooter.
 common('related');
 ```
 
-Le common est appelé dans `single-news.php`. Il ne reçoit aucun payload et
+Le common est appelé dans `single-news.php`. Il accepte le réglage facultatif `classes` et
 n’utilise aucun champ ACF propre.
 
 ## Contenu
@@ -67,3 +67,12 @@ breakpoint `md`.
 - `component('list', [...])` ;
 - `card('news', ...)`, appelée par le composant `list` ;
 - `assets/common/related/related.scss`, intégré à `app.css`.
+
+### Classes à l’appel
+
+```php
+common('related', ['classes' => 'ma-classe']);
+```
+
+`classes` accepte aussi un tableau. Les classes de la racine sont conservées,
+nettoyées et dédupliquées. Ce réglage ne remplace pas les données WordPress.

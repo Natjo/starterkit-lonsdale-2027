@@ -13,6 +13,12 @@
  * composants qui les utilisent.
  */
 
+/** Normalise les chaînes des cards, strates, common et helpers du thème. */
+function theme_string(mixed $value, string $default = ''): string
+{
+    return component_string($value, $default);
+}
+
 function normalize_args(mixed $args, array $defaults = []): array
 {
     return array_replace($defaults, is_array($args) ? $args : []);
@@ -576,13 +582,19 @@ function component(string $name, array $args = []): void
     }
 }
 
-function common(string $name): void
+/**
+ * Renders a global element; only presentation classes are supplied by the caller.
+ * Content and configuration remain loaded by the common from WordPress.
+ * @param array{classes?: mixed} $params
+ */
+function common(string $name, array $params = []): void
 {
     $name = trim($name);
     if ($name === '' || str_contains($name, '/') || str_contains($name, '..')) return;
+    if ($params !== [] && array_is_list($params)) return;
 
     theme_queue_module_assets("common/{$name}/{$name}");
-    get_template_part("template-parts/common/{$name}");
+    get_template_part("template-parts/common/{$name}", null, ['classes' => $params['classes'] ?? '']);
 }
 
 /**

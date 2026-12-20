@@ -1,0 +1,81 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Disclosure portability contracts</title>
+<div id="disclosure-fixtures"></div>
+<pre id="disclosure-results">Running</pre>
+<script type="module">
+import initDisclosure from '../disclosure.js';
+
+const fixtures = document.getElementById('disclosure-fixtures');
+const results = document.getElementById('disclosure-results');
+const checks = [];
+const assert = (condition, name) => {
+    if (!condition) throw new Error(name);
+    checks.push(name);
+};
+let index = 0;
+const create = (markup, parent = fixtures) => {
+    const root = document.createElement('div');
+    const id = `disclosure-test-${++index}`;
+    root.dataset.label = 'Voir la transcription';
+    root.dataset.labelOpen = 'Masquer la transcription';
+    root.innerHTML = `<button type="button" class="disclosure__trigger" aria-controls="${id}" aria-expanded="false">${markup}<svg data-decor aria-hidden="true"><path d="M0 0L1 1" /></svg></button><div class="disclosure__panel" id="${id}" hidden><p>Texte <strong>éditorial</strong></p><a href="#test">Lien</a></div>`;
+    parent.append(root);
+    return root;
+};
+try {
+    const layouts = [
+        ['direct span', '<span>Voir la transcription</span>'],
+        ['wrapped span', '<div><span>Voir la transcription</span></div>'],
+        ['custom wrappers', '<span aria-hidden="true">Décor</span><section><em data-btn-label>Voir la transcription</em></section>'],
+    ];
+    const instances = layouts.map(([name, markup]) => {
+        const root = create(markup);
+        const button = root.querySelector('button');
+        const panel = root.querySelector('.disclosure__panel');
+        const decoration = button.querySelector('[data-decor]');
+        const destroy = initDisclosure(root);
+        assert(typeof destroy === 'function' && panel.hidden, `${name}: initializes closed`);
+        button.focus();
+        button.click();
+        assert(!panel.hidden && button.getAttribute('aria-expanded') === 'true', `${name}: opens`);
+        assert(button.textContent.includes('Masquer la transcription'), `${name}: updates label`);
+        assert(button.querySelector('[data-decor]') === decoration && panel.querySelector('strong'), `${name}: preserves decoration and editorial HTML`);
+        assert(document.activeElement === button, `${name}: preserves focus`);
+        button.click();
+        assert(panel.inert && button.getAttribute('aria-expanded') === 'false', `${name}: closes`);
+        return { root, button, panel, destroy };
+    });
+    instances[0].button.click();
+    assert(instances.slice(1).every(item => item.panel.inert), 'Instances remain independent');
+
+    const outer = instances[0];
+    const nested = create('<div><span data-btn-label>Voir la transcription</span></div>', outer.panel);
+    const destroyNested = initDisclosure(nested);
+    nested.querySelector('button').click();
+    assert(!nested.querySelector('.disclosure__panel').hidden && !outer.panel.hidden, 'Nested toggle leaves its parent open');
+    destroyNested();
+
+    const invalid = create('<div><span data-btn-label>Voir la transcription</span></div>');
+    invalid.querySelector('button').setAttribute('aria-controls', 'missing-panel');
+    assert(initDisclosure(invalid) === undefined, 'Mismatched panel IDs are ignored');
+
+    instances.forEach(({ button, panel, destroy }) => {
+        destroy();
+        assert(!panel.hidden && button.hidden, 'Cleanup makes content accessible');
+        button.click();
+        assert(!panel.hidden, 'Cleanup removes the click handler');
+        const destroyAgain = initDisclosure(button.parentElement);
+        assert(!button.hidden, 'Reinitialization restores the trigger without video playback');
+        button.click();
+        assert(panel.inert, 'Reinitialized trigger closes the panel');
+        destroyAgain();
+    });
+    document.body.dataset.disclosureResult = 'ok';
+    results.textContent = `OK (${checks.length})\n${checks.join('\n')}`;
+} catch (error) {
+    document.body.dataset.disclosureResult = 'failed';
+    results.textContent = error.stack;
+    throw error;
+}
+</script>

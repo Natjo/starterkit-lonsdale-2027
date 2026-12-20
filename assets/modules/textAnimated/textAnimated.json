@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "type": "module",
+  "name": "textAnimated",
+  "slug": "textAnimated",
+  "assets": {
+    "css": {
+      "loading": "normal"
+    },
+    "js": {
+      "loading": "eager"
+    }
+  },
+  "dependencies": {
+    "components": [],
+    "cards": [],
+    "strates": [],
+    "heroes": [],
+    "common": [],
+    "modules": [
+      "scrollDriver",
+      "splitText"
+    ]
+  }
+}

@@ -248,3 +248,25 @@ test('the starter build does not publish Forge design-system documentation', { t
     assert.ok(!fs.existsSync(path.join(root, 'output/design-system')));
     verifyInventory(path.join(root, 'output'));
 });
+
+
+test('development minifies every CSS output and preserves original SCSS source maps', { timeout: 15000 }, async t => {
+    const { root, configs } = project(t, true);
+    put(root, 'assets/app.scss', '@import "styles/example" critical; @import "styles/other"; @import "components/test/test" split; @import "pages/demo/demo" once;');
+    put(root, 'assets/components/test/test.scss', '.test { color: red; padding: 0px 0px 0px 0px; }');
+    put(root, 'assets/pages/demo/demo.scss', '.demo { color: blue; padding: 0px; }');
+    const development = require(path.join(root, 'rspack/rspack.dev'));
+    for (const config of configs) config.optimization = development.find(item => item.name === config.name).optimization;
+    const compiler = rspack(configs);
+    const stats = await new Promise((resolve, reject) => compiler.run((error, stats) => compiler.close(closeError => error || closeError ? reject(error || closeError) : resolve(stats))));
+    assert.equal(stats.hasErrors(), false, stats.toString({ all: false, errors: true }));
+    for (const name of ['critical', 'app', 'admin', 'admin-rte', 'components/test/test', 'once/pages/demo/demo']) {
+        const css = fs.readFileSync(path.join(root, 'output/css', name + '.css'), 'utf8');
+        const body = css.replace(/\/\*[#@] sourceMappingURL=.*?\*\//gs, '').trim();
+        assert.ok(!body.includes('\n') && !body.includes(' {') && !body.includes(': '), name + ' must be minified');
+        assert.match(css, /sourceMappingURL=/);
+        const map = JSON.parse(fs.readFileSync(path.join(root, 'output/css', name + '.css.map'), 'utf8'));
+        assert.ok(map.sources.some(source => source.endsWith('.scss')), name + ' retains SCSS sources');
+        assert.ok(map.sourcesContent.some(content => typeof content === 'string' && content.includes('color')), name + ' retains source contents');
+    }
+});
