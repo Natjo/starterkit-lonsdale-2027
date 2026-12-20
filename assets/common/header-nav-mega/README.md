@@ -18,7 +18,7 @@ le menu principal est `.nav-menu`. Les autres headers restent inchangés.
 ## Données et dépendances
 
 Menu WordPress `menu-header`, nom et URL du site, composants `icon` et
-`search`. La recherche est omise si `THEME_ENABLE_SEARCH` est désactivée.
+`search`. La recherche dépend de la configuration du header, indépendamment de `THEME_ENABLE_SEARCH`.
 Le manifeste déclare ces composants et le menu, ajouté automatiquement
 par Forge. Les classes techniques et IDs WordPress des items sont retirés ;
 chaque wrapper principal reçoit un ID unique utilisé par `aria-controls`.

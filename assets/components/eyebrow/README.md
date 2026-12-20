@@ -80,3 +80,15 @@ component('eyebrow', [
 - `component_classes()` pour les classes ;
 - `component_attributes()` pour les attributs ;
 - `wp_kses_post()` pour le contenu éditorial.
+
+## Modèle de champs ACF pour Forge
+
+Le manifeste propose le champ **Surtitre** (`eyebrow`) dans
+« Ajouter les champs d’un composant ». C’est un modèle éditorial copié et
+modifiable ; il ne crée pas de groupe ACF global et n’active pas le rendu PHP.
+
+```php
+component('eyebrow', ['eyebrow' => $args['eyebrow'] ?? '']);
+```
+
+Le champ utilise un WYSIWYG Light pour le texte et le gras inline.

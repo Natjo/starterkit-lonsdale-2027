@@ -131,3 +131,15 @@ component('text', [
 L'option entoure tout le contenu d'un unique `<p>` ; elle ne remplace pas
 `wpautop()`, ne découpe pas les retours à la ligne et ne corrige pas des
 paragraphes imbriqués. Le contenu reste nettoyé par `wp_kses_post()`.
+
+## Modèle de champs ACF pour Forge
+
+Le manifeste propose le champ **Texte** (`text`) dans
+« Ajouter les champs d’un composant ». C’est un modèle éditorial copié et
+modifiable ; il ne crée pas de groupe ACF global et n’active pas le rendu PHP.
+
+```php
+component('text', ['text' => $args['text'] ?? '']);
+```
+
+Le champ utilise un WYSIWYG Full avec paragraphes.

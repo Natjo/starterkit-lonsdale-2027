@@ -73,3 +73,15 @@ Produit :
 - `component_classes()` ;
 - `component_attributes()` ;
 - `wp_kses_post()`.
+
+## Modèle de champs ACF pour Forge
+
+Le manifeste propose le champ **Titre** (`title`) dans
+« Ajouter les champs d’un composant ». C’est un modèle éditorial copié et
+modifiable ; il ne crée pas de groupe ACF global et n’active pas le rendu PHP.
+
+```php
+component('title', ['title' => $args['title'] ?? '']);
+```
+
+Le champ utilise un WYSIWYG Light pour le texte et le gras inline.

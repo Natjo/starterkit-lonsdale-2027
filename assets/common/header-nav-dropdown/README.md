@@ -23,7 +23,7 @@ retire les classes techniques et IDs WordPress des éléments de menu.
 Les classes personnalisées et les états actifs sont conservés. Le `ul`
 principal utilise `.nav-menu` sans ID ; les panneaux `.level1` reçoivent
 les IDs nécessaires aux boutons `aria-controls`.
-La recherche est omise lorsque `THEME_ENABLE_SEARCH` est désactivée.
+La recherche dépend de la variante/configuration du header, indépendamment de `THEME_ENABLE_SEARCH`.
 Le common ne lit pas de champs ACF et ne dépend d'aucun module ou vendor.
 
 ## Interactions

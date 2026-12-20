@@ -1,18 +1,37 @@
 {
   "schemaVersion": 1,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "component",
   "name": "eyebrow",
   "slug": "eyebrow",
   "assets": {
-    "css": { "loading": "normal" }
+    "css": {
+      "loading": "normal"
+    }
   },
   "dependencies": {
-    "components": ["icon"],
+    "components": [
+      "icon"
+    ],
     "cards": [],
     "strates": [],
     "heroes": [],
     "common": [],
     "modules": []
+  },
+  "acf": {
+    "fields": [
+      {
+        "key": "field_component_eyebrow_content",
+        "label": "Surtitre",
+        "name": "eyebrow",
+        "type": "wysiwyg",
+        "required": 0,
+        "tabs": "all",
+        "toolbar": "light",
+        "media_upload": 0,
+        "default_value": "Lorem ipsum dolor sit amet"
+      }
+    ]
   }
 }

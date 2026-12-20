@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "component",
   "name": "text",
   "slug": "text",
@@ -17,5 +17,20 @@
     "common": [],
     "modules": []
   },
-  "activation": "always"
+  "activation": "always",
+  "acf": {
+    "fields": [
+      {
+        "key": "field_component_text_content",
+        "label": "Texte",
+        "name": "text",
+        "type": "wysiwyg",
+        "required": 0,
+        "tabs": "all",
+        "toolbar": "full",
+        "media_upload": 0,
+        "default_value": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>"
+      }
+    ]
+  }
 }

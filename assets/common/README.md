@@ -267,7 +267,8 @@ Sur mobile, les liens passent dans un panneau avec gestion du focus et Échap.
 Le minimaliste utilise ce panneau sur desktop aussi. Les variantes restent des
 fichiers PHP/SCSS/JS lisibles, sans options combinatoires `sticky`, `topbar`, etc.
 Le positionnement fixe, les couleurs et les espacements s'adaptent dans le SCSS
-local. La recherche des variantes existantes suit `THEME_ENABLE_SEARCH`.
+local. La recherche dépend de la variante ou de la configuration du header.
+`THEME_ENABLE_SEARCH` contrôle uniquement l’accès aux URL de recherche.
 
 Les huit modèles sont couverts : classique, CTA, commerce, recherche, double
 navigation, mega menu, minimaliste et logo centré. Subnav et dropdown restent des

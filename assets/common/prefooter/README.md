@@ -10,7 +10,8 @@ La version avec formulaire est la variante
 common('prefooter');
 ```
 
-Appelé dans `front-page.php` dans le starter, sans payload.
+À appeler explicitement dans les templates souhaités, sans payload éditorial.
+Il n’est pas affiché par défaut sur la page d’accueil.
 
 ## Données WordPress
 

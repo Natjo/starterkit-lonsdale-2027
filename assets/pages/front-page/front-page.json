@@ -18,7 +18,7 @@
     "cards": [],
     "strates": [],
     "heroes": ["homepage"],
-    "common": ["header-nav", "prefooter"],
+    "common": ["header-nav"],
     "modules": []
   }
 }

@@ -8,7 +8,7 @@ common('header-nav-commerce');
 
 Logo, recherche et liens de compte/panier, puis navigation des catégories sur
 desktop. Sur mobile, ces éléments rejoignent le même panneau. La recherche suit
-`THEME_ENABLE_SEARCH` ; activer Recherche dans Forge pour la proposer.
+la variante choisie. `THEME_ENABLE_SEARCH` contrôle uniquement les URL de résultats.
 
 Les liens Compte/Panier viennent du menu WordPress, avec leurs vrais libellés et URL.
 Cette base de présentation ne dépend pas de WooCommerce et ne fournit ni panier,

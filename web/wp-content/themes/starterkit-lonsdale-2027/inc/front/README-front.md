@@ -588,3 +588,10 @@ L’inspecteur peut ainsi retrouver les SCSS d’origine avec les source maps CS
 activées dans les DevTools. Les styles restent inline, sans requête CSS de plus.
 La CSP enregistre les octets exacts, commentaires de debug compris.
 En production ou sans maps compilées, la concaténation initiale est conservée.
+
+### Activation de la recherche globale
+
+`THEME_ENABLE_SEARCH` contrôle uniquement l’accès aux URL de recherche WordPress
+et le chargement de leur configuration. Désactivée, une requête de recherche
+redirige vers l’accueil. Les formulaires des headers et footers dépendent de
+leur variante/configuration et ne sont pas masqués par cette constante.

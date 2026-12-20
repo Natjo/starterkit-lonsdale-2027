@@ -10,9 +10,9 @@ common("header-nav");
         <article <?php post_class('news-content'); ?>>
             <?php get_template_part('template-parts/utils/dispatch-strates'); ?>
         </article>
-
-        <?php common('related'); ?>
     <?php endwhile; ?>
+    
+    <?php common('related'); ?>
 </main>
 
 <?php get_footer();

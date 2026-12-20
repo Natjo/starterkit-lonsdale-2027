@@ -8,8 +8,4 @@ common("header-nav");
 
     <?php get_template_part('template-parts/utils/dispatch-strates'); ?>
 </main>
-
-
-<?php
-common('prefooter');
-get_footer();
+<?php get_footer();

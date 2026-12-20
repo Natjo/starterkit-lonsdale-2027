@@ -8,8 +8,8 @@ common('header-nav-search');
 
 Le logo est à gauche ; le formulaire de recherche occupe la largeur principale,
 avec les liens en dessous sur desktop. Sur mobile, le formulaire et les liens sont
-dans le panneau. La recherche suit `THEME_ENABLE_SEARCH` : activer Recherche dans
-Forge pour utiliser cette variante. Sans recherche active, seul le menu reste visible.
+dans le panneau. Cette variante affiche toujours son formulaire.
+`THEME_ENABLE_SEARCH` contrôle uniquement l’accès aux URL de résultats.
 
 Menus WordPress : `menu-header`, premier niveau.
 Le common accepte seulement le réglage de présentation `classes`. Il utilise le nom du site, son URL et le

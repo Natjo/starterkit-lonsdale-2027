@@ -280,7 +280,7 @@ Sans version déclarée, l’élément reste compatible et affiche « Version no
 
 Le manifeste existant d’un composant peut déclarer une section facultative
 `acf.fields`, au format des champs ACF JSON (`key`, `label`, `name`, `type`,
-`sub_fields` et réglages standards). Picture, Quote et Header en fournissent un exemple.
+`sub_fields` et réglages standards). Picture, Quote, Header, Tag, Badge, Eyebrow, Text et Title en fournissent un exemple.
 Ce sont des modèles éditoriaux ; ils ne créent aucun groupe dans WordPress et
 ne changent pas le rendu PHP du composant.
 

@@ -1,6 +1,7 @@
 <?php
 /** PHP rendering contracts for the simple header variants, without a database. */
 declare(strict_types=1);
+define('THEME_ENABLE_SEARCH', false);
 class Walker_Nav_Menu {}
 require_once dirname(__DIR__) . '/inc/front/components.php';
 function sanitize_class_list(mixed $value): string {
@@ -88,3 +89,11 @@ require dirname(__DIR__) . '/template-parts/common/footer.php';
 $html = ob_get_clean();
 check(str_contains($html, 'class="footer-type-simple custom featured"'), 'Footer preserves its type and adds caller classes');
 echo "Common classes: every header variant, configurable header and footer verified.\n";
+
+$GLOBALS['theme_header_preview'] = ['navigation' => 'simple', 'search' => true];
+render_header('header-nav');
+check(in_array('search', array_column($component_calls, 0), true), 'Header search remains visible when search URLs are disabled');
+$GLOBALS['theme_header_preview']['search'] = false;
+render_header('header-nav');
+check(!in_array('search', array_column($component_calls, 0), true), 'Header configuration alone controls search visibility');
+unset($GLOBALS['theme_header_preview']);

@@ -67,3 +67,15 @@ component('link', [
 - `component_attributes()` pour les attributs ;
 - `esc_html()` pour sécuriser le contenu ;
 - `assets/components/tag/tag.scss` pour les styles.
+
+## Modèle de champs ACF pour Forge
+
+Le manifeste propose le champ **Tag** (`tag`) dans
+« Ajouter les champs d’un composant ». C’est un modèle éditorial copié et
+modifiable ; il ne crée pas de groupe ACF global et n’active pas le rendu PHP.
+
+```php
+component('tag', ['name' => $args['tag'] ?? '']);
+```
+
+Le champ utilise un texte simple, sans HTML.
