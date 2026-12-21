@@ -19,5 +19,9 @@
     "heroes": [],
     "common": [],
     "modules": []
+  },
+  "placement": {
+    "scope": "page",
+    "position": "bottom"
   }
 }

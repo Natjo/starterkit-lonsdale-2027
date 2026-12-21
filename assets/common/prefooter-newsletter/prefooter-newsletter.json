@@ -21,5 +21,9 @@
     "common": [],
     "modules": []
   },
-  "variantOf": "prefooter"
+  "variantOf": "prefooter",
+  "placement": {
+    "scope": "page",
+    "position": "bottom"
+  }
 }

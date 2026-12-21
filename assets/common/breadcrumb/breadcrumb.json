@@ -4,11 +4,17 @@
   "name": "breadcrumb",
   "slug": "breadcrumb",
   "dependencies": {
-    "components": ["breadcrumb"],
+    "components": [
+      "breadcrumb"
+    ],
     "cards": [],
     "strates": [],
     "heroes": [],
     "common": [],
     "modules": []
+  },
+  "placement": {
+    "scope": "page",
+    "position": "top"
   }
 }

@@ -4,14 +4,24 @@
   "name": "related",
   "slug": "related",
   "assets": {
-    "css": { "loading": "normal" }
+    "css": {
+      "loading": "normal"
+    }
   },
   "dependencies": {
-    "components": ["title","text","list"],
+    "components": [
+      "title",
+      "text",
+      "list"
+    ],
     "cards": [],
     "strates": [],
     "heroes": [],
     "common": [],
     "modules": []
+  },
+  "placement": {
+    "scope": "page",
+    "position": "bottom"
   }
 }

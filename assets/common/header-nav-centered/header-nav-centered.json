@@ -26,5 +26,8 @@
     "common": [],
     "modules": [],
     "vendors": []
+  },
+  "placement": {
+    "scope": "site"
   }
 }

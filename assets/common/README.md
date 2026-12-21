@@ -293,3 +293,13 @@ en Build et affichés en lecture seule en Manage. Columns utilise un seul menu
 WordPress organisé en trois groupes maximum : titres au premier niveau, liens au
 second. Les options disponibles dépendent du type sélectionné. Forge assemble
 uniquement les fragments PHP et les styles retenus ; le design system reste interactif.
+
+## Placement dans les pages générées
+
+Le manifeste distingue les éléments du site des common sélectionnables dans un
+Single généré par Forge. Header et footer utilisent `"placement": {"scope":"site"}`.
+Un common de page utilise `"placement": {"scope":"page","position":"top"}` ou
+`"bottom"`. Forge présente une liste de checkboxes, avec les common Top avant
+les Bottom. Le manifeste impose la zone ; le Single conserve les éléments
+sélectionnés dans l’ordre du catalogue, indépendamment de l’ordre des clics. Un manifeste sans cette déclaration
+n’est pas proposé dans le sélecteur. Les appels PHP ordinaires restent inchangés.

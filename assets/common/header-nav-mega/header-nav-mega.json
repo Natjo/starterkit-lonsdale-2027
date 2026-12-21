@@ -13,13 +13,21 @@
     }
   },
   "dependencies": {
-    "menus": ["menu-header"],
-    "components": ["icon", "search"],
+    "menus": [
+      "menu-header"
+    ],
+    "components": [
+      "icon",
+      "search"
+    ],
     "cards": [],
     "strates": [],
     "heroes": [],
     "common": [],
     "modules": [],
     "vendors": []
+  },
+  "placement": {
+    "scope": "site"
   }
 }

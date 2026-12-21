@@ -5,12 +5,28 @@
   "slug": "header-nav-subnav",
   "variantOf": "header-nav",
   "assets": {
-    "css": { "loading": "critical" },
-    "js": { "loading": "eager" }
+    "css": {
+      "loading": "critical"
+    },
+    "js": {
+      "loading": "eager"
+    }
   },
   "dependencies": {
-    "menus": ["menu-header"],
-    "components": ["icon", "search"],
-    "cards": [], "strates": [], "heroes": [], "common": [], "modules": []
+    "menus": [
+      "menu-header"
+    ],
+    "components": [
+      "icon",
+      "search"
+    ],
+    "cards": [],
+    "strates": [],
+    "heroes": [],
+    "common": [],
+    "modules": []
+  },
+  "placement": {
+    "scope": "site"
   }
 }
