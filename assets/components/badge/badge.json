@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.1.0",
+  "version": "1.1.1",
   "type": "component",
   "name": "badge",
   "slug": "badge",
@@ -20,12 +20,22 @@
   "acf": {
     "fields": [
       {
-        "key": "field_component_badge_content",
+        "key": "field_component_badge_group",
         "label": "Badge",
         "name": "badge",
-        "type": "text",
+        "type": "group",
+        "layout": "block",
         "required": 0,
-        "default_value": "Nouveau"
+        "sub_fields": [
+          {
+            "key": "field_component_badge_name",
+            "label": "Texte",
+            "name": "name",
+            "type": "text",
+            "required": 0,
+            "default_value": "Nouveau"
+          }
+        ]
       }
     ]
   }

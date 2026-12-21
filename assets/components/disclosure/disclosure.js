@@ -2,7 +2,8 @@ export default function initDisclosure(root) {
     const button = root.querySelector(':scope > .disclosure__trigger');
     const panel = root.querySelector(':scope > .disclosure__panel');
     const label = button?.querySelector('[data-btn-label]')
-        ?? button?.querySelector(':scope > div > span, :scope > span');
+        ?? button?.querySelector(':scope > div > span, :scope > span')
+        ?? [...(button?.childNodes ?? [])].find(node => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
     const labelClosed = root.dataset.label;
     const labelOpen = root.dataset.labelOpen;
 

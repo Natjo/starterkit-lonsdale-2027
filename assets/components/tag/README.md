@@ -70,12 +70,13 @@ component('link', [
 
 ## Modèle de champs ACF pour Forge
 
-Le manifeste propose le champ **Tag** (`tag`) dans
+Le manifeste propose le groupe **Tag** (`tag`), contenant le champ texte `name`, dans
 « Ajouter les champs d’un composant ». C’est un modèle éditorial copié et
-modifiable ; il ne crée pas de groupe ACF global et n’active pas le rendu PHP.
+modifiable ; il ne crée pas de groupe ACF global. Dans une strate Forge, son
+insertion ajoute aussi la dépendance au composant.
 
 ```php
-component('tag', ['name' => $args['tag'] ?? '']);
+component('tag', $args['tag'] ?? []);
 ```
 
 Le champ utilise un texte simple, sans HTML.

@@ -136,7 +136,8 @@ paragraphes imbriqués. Le contenu reste nettoyé par `wp_kses_post()`.
 
 Le manifeste propose le champ **Texte** (`text`) dans
 « Ajouter les champs d’un composant ». C’est un modèle éditorial copié et
-modifiable ; il ne crée pas de groupe ACF global et n’active pas le rendu PHP.
+modifiable ; il ne crée pas de groupe ACF global. Dans une strate Forge, son
+insertion ajoute aussi la dépendance au composant.
 
 ```php
 component('text', ['text' => $args['text'] ?? '']);

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.1.0",
+  "version": "1.1.1",
   "type": "hero",
   "name": "homepage",
   "slug": "homepage",
@@ -35,7 +35,8 @@
       "link",
       "picture",
       "text",
-      "title"
+      "title",
+      "btn"
     ],
     "cards": [],
     "strates": [],

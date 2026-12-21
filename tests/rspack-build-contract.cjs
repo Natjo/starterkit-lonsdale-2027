@@ -270,3 +270,134 @@ test('development minifies every CSS output and preserves original SCSS source m
         assert.ok(map.sourcesContent.some(content => typeof content === 'string' && content.includes('color')), name + ' retains source contents');
     }
 });
+
+test('native CSS watch rebuilds nested partials in every output and recovers after a missing import', { timeout: 35000 }, async t => {
+    const { root, configs } = project(t, true);
+    put(root, 'assets/app.scss', '@import "styles/example" critical; @import "styles/other"; @import "styles/shared" shared; @import "heros/hero-test/hero-test" critical; @import "components/test/test" split; @import "pages/demo/demo" once;');
+    const consumers = {
+        'styles/example.scss': '.critical', 'styles/other.scss': '.normal',
+        'styles/shared.scss': '.shared', 'heros/hero-test/hero-test.scss': '.hero',
+        'components/test/test.scss': '.split', 'pages/demo/demo.scss': '.once',
+        'styles/utils/admin.scss': '.admin', 'styles/utils/admin-rte.scss': '.rte',
+    };
+    put(root, 'assets/styles/_watch-token.scss', '$watch-token: 11;');
+    for (const [file, selector] of Object.entries(consumers)) put(root, 'assets/' + file, '@import "styles/watch-token"; ' + selector + ' { --watch-token: #{$watch-token}; }');
+    const outputs = ['critical', 'app', 'heros/hero-test/hero-test', 'components/test/test', 'once/pages/demo/demo', 'admin', 'admin-rte'];
+    const file = path.join(root, 'assets/styles/_watch-token.scss');
+    const output = path.join(root, 'output');
+    const compiler = rspack(configs);
+    let watching;
+    t.after(async () => { if (watching) await new Promise(resolve => watching.close(() => compiler.close(resolve))); });
+    let timer;
+    try {
+        await new Promise((resolve, reject) => {
+            timer = setTimeout(() => reject(new Error('CSS native watch timeout at phase ' + phase)), 30000);
+            let phase = 0;
+            const change = action => setTimeout(action, 120);
+            // No polling: exercise the native watcher, including atomic saves.
+            watching = compiler.watch({ aggregateTimeout: 40, ignored: /node_modules/ }, (error, stats) => {
+                try {
+                    if (process.env.CSS_WATCH_DEBUG) console.log('watch phase', phase, 'errors', stats?.hasErrors(), outputs.map(name => { try { return fs.readFileSync(path.join(output, 'css/' + name + '.css'),'utf8').match(/--watch-token:\s*(\d+)/)?.[1]; } catch { return 'missing'; } }));
+                    if (error) throw error;
+                    if (stats.hasErrors()) {
+                        if (phase === 3 || phase === 5) return;
+                        assert.ok(phase === 2 || phase === 4, stats.toString({ all: false, errors: true }));
+                        assert.ok(fs.existsSync(path.join(output, 'css/components/test/test.css')));
+                        if (phase === 2) { phase = 3; change(() => fs.writeFileSync(file, '$watch-token: 33;')); }
+                        else { phase = 5; change(() => put(root, 'assets/styles/_watch-created.scss', '$watch-token: 55;')); }
+                        return;
+                    }
+                    if (phase === 2 || phase === 4) return;
+                    const token = phase === 0 ? 11 : phase === 1 ? 22 : phase === 3 ? 33 : 55;
+                    if (outputs.some(name => !fs.existsSync(path.join(output, 'css/' + name + '.css')) || !new RegExp('--watch-token:\\s*' + token).test(fs.readFileSync(path.join(output, 'css/' + name + '.css'), 'utf8')))) return;
+                    for (const name of outputs) {
+                        const css = fs.readFileSync(path.join(output, 'css/' + name + '.css'), 'utf8');
+                        assert.match(css, new RegExp('--watch-token:\\s*' + token), name);
+                        const map = JSON.parse(fs.readFileSync(path.join(output, 'css/' + name + '.css.map'), 'utf8'));
+                        assert.ok(map.sources.some(source => source.endsWith('.scss')), name + ' keeps source maps');
+                    }
+                    verifyInventory(output);
+                    if (phase === 0) {
+                        phase = 1;
+                        change(() => { fs.writeFileSync(file + '.tmp', '$watch-token: 22;'); fs.renameSync(file + '.tmp', file); });
+                    } else if (phase === 1) {
+                        phase = 2;
+                        change(() => fs.unlinkSync(file));
+                    } else if (phase === 3) {
+                        phase = 4; change(() => fs.writeFileSync(file, '$watch-token: 44; @import "styles/watch-created";'));
+                    } else if (phase === 5) { clearTimeout(timer); resolve(); }
+                } catch (failure) { clearTimeout(timer); reject(failure); }
+            });
+        });
+    } finally { clearTimeout(timer); }
+});
+
+test('watch switches a stylesheet between once, split, normal, shared and critical without stale CSS', { timeout: 35000 }, async t => {
+    const { root, configs } = project(t, true);
+    const module = 'heros/hero-test/hero-test';
+    put(root, 'assets/' + module + '.scss', '.mode-probe { --mode-probe: 777; }');
+    const states = [
+        { flag: 'once', app: false, critical: false, once: true, split: false },
+        { flag: 'split', app: false, critical: false, once: false, split: true },
+        { flag: '', app: true, critical: false, once: false, split: false },
+        { flag: 'shared', app: true, critical: true, once: false, split: false },
+        { flag: 'critical', app: false, critical: false, once: false, split: true },
+        { flag: null, app: false, critical: false, once: false, split: false },
+    ];
+    const index = path.join(root, 'assets/app.scss');
+    const source = state => '@import "styles/example" critical; @import "styles/other";\n' + (state.flag === null ? '' : `@import "${module}" ${state.flag};`);
+    fs.writeFileSync(index, source(states[0]));
+    const output = path.join(root, 'output');
+    const compiler = rspack(configs);
+    let watching;
+    t.after(async () => { if (watching) await new Promise(resolve => watching.close(() => compiler.close(resolve))); });
+    let timer;
+    try {
+        await new Promise((resolve, reject) => {
+            timer = setTimeout(() => reject(new Error('CSS mode transition watch timeout')), 30000);
+            let phase = 0;
+            watching = compiler.watch({ poll: 50, aggregateTimeout: 25, ignored: /node_modules/ }, (error, stats) => {
+                try {
+                    if (error || stats.hasErrors()) throw error || new Error(stats.toString({ all: false, errors: true }));
+                    const state = states[phase];
+                    const once = fs.existsSync(path.join(output, 'css/once/' + module + '.css'));
+                    const split = fs.existsSync(path.join(output, 'css/' + module + '.css'));
+                    const probe = name => fs.existsSync(path.join(output, 'css/' + name + '.css')) && fs.readFileSync(path.join(output, 'css/' + name + '.css'), 'utf8').includes('--mode-probe');
+                    if (once !== state.once || split !== state.split || probe('app') !== state.app || probe('critical') !== state.critical) return;
+                    verifyInventory(output);
+                    if (++phase === states.length) { clearTimeout(timer); resolve(); }
+                    else setTimeout(() => fs.writeFileSync(index, source(states[phase])), 120);
+                } catch (failure) { clearTimeout(timer); reject(failure); }
+            });
+        });
+    } finally { clearTimeout(timer); }
+});
+
+test('persistent cache rechecks edited SCSS and its source maps after a compiler restart', { timeout: 25000 }, async t => {
+    const { root } = project(t, true);
+    put(root, 'assets/styles/_cached.scss', '$cached: 41;');
+    put(root, 'assets/styles/other.scss', '@import "styles/cached"; .cached { --cached: #{$cached}; }');
+    const compile = async () => {
+        const configs = require(path.join(root, 'rspack/rspack.base')).createRspackConfigs({ development: true });
+        for (const config of configs) {
+            config.context = root;
+            config.mode = 'development';
+            config.devtool = 'source-map';
+            config.output.path = path.join(root, 'output');
+            config.optimization.minimize = false;
+            config.cache.storage.directory = path.join(root, '.cache');
+            config.infrastructureLogging = { level: 'none' };
+            config.resolveLoader = { modules: [path.join(repo, 'node_modules')] };
+        }
+        const compiler = rspack(configs);
+        const stats = await new Promise((resolve, reject) => compiler.run((error, stats) => compiler.close(closeError => error || closeError ? reject(error || closeError) : resolve(stats))));
+        assert.equal(stats.hasErrors(), false, stats.toString({ all: false, errors: true }));
+        verifyInventory(path.join(root, 'output'));
+        return fs.readFileSync(path.join(root, 'output/css/app.css'), 'utf8');
+    };
+    assert.match(await compile(), /--cached:\s*41/);
+    put(root, 'assets/styles/_cached.scss', '$cached: 420;');
+    assert.match(await compile(), /--cached:\s*420/);
+    const map = JSON.parse(fs.readFileSync(path.join(root, 'output/css/app.css.map'), 'utf8'));
+    assert.ok(map.sourcesContent.some(source => source?.includes('--cached')));
+});

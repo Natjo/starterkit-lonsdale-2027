@@ -46,6 +46,11 @@ function home_url(string $path = ''): string
     return 'https://example.test' . $path;
 }
 
+function get_template_directory(): string
+{
+    return dirname(__DIR__);
+}
+
 function get_template_directory_uri(): string
 {
     return 'https://example.test/theme';
@@ -923,7 +928,7 @@ $assert_contains('Lottie rend sa source mobile', 'data-lottie-src-mobile="/mobil
 $assert_contains('Lottie rend son breakpoint', 'data-lottie-breakpoint="1024"', $lottie);
 $assert_contains('Lottie normalise la lecture automatique', 'data-lottie-autoplay="true"', $lottie);
 $assert_contains('Lottie normalise la boucle', 'data-lottie-loop="true"', $lottie);
-$assert_contains('Lottie réserve son ratio', 'style="--lottie-aspect-ratio:1920 / 1080"', $lottie);
+$assert_contains('Lottie réserve son ratio', 'style="--lottie-aspect-ratio: 1920 / 1080"', $lottie);
 $assert_contains('Lottie rend son nom accessible', 'role="img" aria-label="Animation &lt;test&gt;"', $lottie);
 $assert_contains('Lottie porte son hydratation', 'data-module="components/lottie"', $lottie);
 $assert_contains('Lottie conserve les attributs sûrs', 'id="lottie-test"', $lottie);
@@ -1111,7 +1116,7 @@ $assert_contains('Icon utilise son payload procédural strict', '<svg class="ico
 $assert_contains('Icon conserve les attributs sûrs', 'data-animation="rotate"', $icon);
 $assert_not_contains('Icon protège ses attributs structurels', 'class="duplicate"', $icon);
 $assert_not_contains('Une icône informative ne peut pas être masquée', 'aria-hidden="true"', $icon);
-$assert_contains('Icon référence le symbole du sprite', 'icons.svg#star', $icon);
+$assert_contains('Icon référence le symbole du sprite', 'icons.svg?ver=' . filemtime(dirname(__DIR__) . '/assets/img/icons.svg') . '#star', $icon);
 
 $decorative_icon = $render('icon', ['name' => 'chat']);
 $assert_contains('Icon est décorative sans label', 'aria-hidden="true" focusable="false"', $decorative_icon);
@@ -1396,7 +1401,7 @@ $page_card = $render_card('page', [
 $assert_contains('Card page rend son type', '<p class="eyebrow card-type">Page</p>', $page_card);
 $assert_contains('Card page rend son titre', '<h3 class="title title-3">À propos</h3>', $page_card);
 $assert_contains('Card page rend son texte', '<p>Présentation de la page.</p>', $page_card);
-$assert_contains('Card page sécurise une cible externe', 'target="_blank" rel="noopener noreferrer"', $page_card);
+$assert_html('Card page sécurise une cible externe', '//a[@target="_blank" and @rel="noopener noreferrer"]', $page_card);
 $assert_same('Card page ne rend rien sans titre', '', $render_card('page', ['type' => 'Page']));
 
 $expertise_card = $render_card('expertise', [
@@ -1767,16 +1772,16 @@ $video = $render('video', [
         'default' => true,
     ]],
 ]);
-$assert_contains('La vidéo accepte les chemins relatifs et les sources multiples', '<source src="videos/demo.webm" type="video/webm">', $video);
-$assert_contains('La vidéo détecte le MP4', '<source src="/videos/demo.mp4" type="video/mp4">', $video);
-$assert_contains('Une extension inconnue ne reçoit pas un faux type MIME', '<source src="/videos/demo.unknown">', $video);
+$assert_html('La vidéo accepte les chemins relatifs et les sources multiples', '//source[@src="videos/demo.webm" and @type="video/webm"]', $video);
+$assert_html('La vidéo détecte le MP4', '//source[@src="/videos/demo.mp4" and @type="video/mp4"]', $video);
+$assert_html('Une extension inconnue ne reçoit pas un faux type MIME', '//source[@src="/videos/demo.unknown" and not(@type)]', $video);
 $assert_contains('La chaîne false ne déclenche pas l’autoplay', 'data-autoplay="false"', $video);
 $assert_not_contains('La chaîne false ne produit pas l’attribut autoplay', ' autoplay', $video);
 $assert_contains('La chaîne true active la boucle', ' loop', $video);
 $assert_contains('La vidéo conserve ses attributs libres', 'data-track="video"', $video);
 $assert_contains('La vidéo protège ses attributs structurels', 'class="video video-featured" data-type="video"', $video);
 $assert_not_contains('La vidéo refuse une classe injectée par les attributs', 'class="duplicate"', $video);
-$assert_contains('La vidéo normalise une piste de sous-titres', '<track src="/videos/demo-fr.vtt" kind="subtitles" srclang="frscript" label="Français" default>', $video);
+$assert_html('La vidéo normalise une piste de sous-titres', '//track[@src="/videos/demo-fr.vtt" and @kind="subtitles" and @srclang="frscript" and @label="Français" and @default]', $video);
 
 $facade_video = $render('video', [
     'url' => 'https://youtu.be/dQw4w9WgXcQ',
@@ -2290,7 +2295,7 @@ $assert_contains('Quote rend son image facultative', '<img class="quote-image" s
 $assert_contains('Quote rend un blockquote', '<blockquote class="quote-content">', $quote_component);
 $assert_not_contains('Quote échappe son auteur', '<dangereux>', $quote_component);
 $assert_not_contains('Quote refuse une URL dangereuse', '<a href=', $quote_component);
-$assert_contains('Quote conserve ses classes et attributs', '<figure class="quote featured" id="quote-test">', $quote_component);
+$assert_html('Quote conserve ses classes et attributs', '//figure[@class="quote featured" and @id="quote-test"]', $quote_component);
 $assert_not_contains('Quote protège sa classe structurelle', 'class="duplicate"', $quote_component);
 
 $linked_quote = $render('quote', [
@@ -2890,8 +2895,8 @@ $assert_contains('Filters rend la borne numérique minimale', 'name="budget[min]
 $assert_contains('Filters rend la borne numérique maximale', 'name="budget[max]"', $filters);
 $assert_contains('Filters échappe les champs cachés', 'type="hidden" name="context" value="&lt;project&gt;"', $filters);
 $assert_contains('Filters affiche le nombre de résultats', '<strong>12</strong>', $filters);
-$assert_contains('Filters rend son bouton de validation', '<span>Appliquer</span>', $filters);
-$assert_contains('Filters rend son lien de réinitialisation', '<span>Effacer</span>', $filters);
+$assert_html('Filters rend son bouton de validation', '//button[@type="submit" and normalize-space()="Appliquer"]', $filters);
+$assert_html('Filters rend son lien de réinitialisation', '//a[normalize-space()="Effacer"]', $filters);
 $assert_not_contains('Filters ignore les noms de champs invalides', 'Invalide', $filters);
 $assert_not_contains('Filters protège sa méthode', 'method="post"', $filters);
 $assert_not_contains('Filters protège sa classe', 'class="duplicate"', $filters);
@@ -3261,7 +3266,7 @@ $post_types_by_id[201] = 'project';
 $project_pushes = $render_strate('pushes', [
     'items' => [201],
 ]);
-$assert_contains('La strate pushes accepte un autre CPT', 'class="card-project"', $project_pushes);
+$assert_html('La strate pushes accepte un autre CPT', '//*[contains(concat(" ",normalize-space(@class)," ")," card-project ")]', $project_pushes);
 $assert_contains('La card Project reçoit le titre normalisé', 'Titre WordPress 201', $project_pushes);
 
 $post_types_by_id[202] = 'project';

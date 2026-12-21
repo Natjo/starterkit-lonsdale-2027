@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.1.0",
+  "version": "1.1.1",
   "type": "component",
   "name": "quote",
   "slug": "quote",
@@ -11,7 +11,8 @@
   },
   "dependencies": {
     "components": [
-      "image"
+      "image",
+      "icon"
     ],
     "cards": [],
     "strates": [],

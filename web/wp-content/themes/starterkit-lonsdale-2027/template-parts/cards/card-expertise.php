@@ -19,7 +19,7 @@ if ($title === '') return;
 
     <?php component('btn', [
         'link' => [
-            'url' => $args['link']['url'],
+            'url' => $args['link']['url'] ?? '',
             'title' => 'See more',
         ],
         'classes' => 'btn-solid',

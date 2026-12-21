@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "card",
   "name": "Expertise",
   "slug": "expertise",
@@ -12,7 +12,8 @@
   "dependencies": {
     "components": [
       "text",
-      "title"
+      "title",
+      "btn"
     ],
     "cards": [],
     "strates": [],

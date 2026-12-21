@@ -1,15 +1,23 @@
 {
   "schemaVersion": 1,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "component",
   "name": "video",
   "slug": "video",
   "assets": {
-    "css": { "loading": "normal" },
-    "js": { "loading": "eager" }
+    "css": {
+      "loading": "normal"
+    },
+    "js": {
+      "loading": "eager"
+    }
   },
   "dependencies": {
-    "components": ["image","icon"],
+    "components": [
+      "image",
+      "icon",
+      "btn"
+    ],
     "cards": [],
     "strates": [],
     "heroes": [],

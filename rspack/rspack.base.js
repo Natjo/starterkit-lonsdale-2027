@@ -1,5 +1,6 @@
 const config = require("./rspack.config");
 const path = require("path");
+const fs = require("node:fs");
 const rspack = require("@rspack/core");
 const {
     APP_SCSS,
@@ -19,6 +20,29 @@ const { getThemeAssetsDirectory } = require("./output-safety");
 const { ChunkCleanupCoordinator, PruneChunksPlugin } = require("./prune-chunks");
 const assetsRoot = path.resolve(__dirname, "../assets");
 const copyIgnoredFiles = ["**/.DS_Store", "**/.gitkeep"];
+
+// A failed Sass compilation can drop the partial that caused the failure from
+// its dependency list. Keep the last working CSS graph until recovery, including
+// missing files, so every affected compiler wakes up when the file returns.
+class WatchCssRecoveryPlugin {
+    apply(compiler) {
+        let previous = new Set();
+        compiler.hooks.afterCompile.tap("WatchCssRecoveryPlugin", compilation => {
+            if (compilation.errors.length) {
+                // A brand new missing import is not part of the last good graph.
+                // Watch source creation while failed; drop this broad watch after
+                // the next successful compilation restores precise dependencies.
+                compilation.contextDependencies.add(assetsRoot);
+                for (const file of previous) {
+                    if (fs.existsSync(file)) compilation.fileDependencies.add(file);
+                    else compilation.missingDependencies.add(file);
+                }
+            } else {
+                previous = new Set([...compilation.fileDependencies].filter(file => /\.(?:scss|sass|css)$/i.test(file)));
+            }
+        });
+    }
+}
 
 class WatchDynamicEntriesPlugin {
     apply(compiler) {
@@ -254,6 +278,7 @@ function createRspackConfig({
             ],
         },
         plugins: [
+            ...(isDev ? [new WatchCssRecoveryPlugin()] : []),
             new rspack.CssExtractRspackPlugin({
                 filename: "css/[name].css",
             }),

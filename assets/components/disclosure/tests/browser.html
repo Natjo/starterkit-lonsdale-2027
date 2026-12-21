@@ -25,6 +25,7 @@ const create = (markup, parent = fixtures) => {
 };
 try {
     const layouts = [
+        ['plain text', 'Voir la transcription'],
         ['direct span', '<span>Voir la transcription</span>'],
         ['wrapped span', '<div><span>Voir la transcription</span></div>'],
         ['custom wrappers', '<span aria-hidden="true">Décor</span><section><em data-btn-label>Voir la transcription</em></section>'],

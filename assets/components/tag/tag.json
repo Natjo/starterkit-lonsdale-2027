@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.1.0",
+  "version": "1.1.1",
   "type": "component",
   "name": "tag",
   "slug": "tag",
@@ -20,12 +20,22 @@
   "acf": {
     "fields": [
       {
-        "key": "field_component_tag_content",
+        "key": "field_component_tag_group",
         "label": "Tag",
         "name": "tag",
-        "type": "text",
+        "type": "group",
+        "layout": "block",
         "required": 0,
-        "default_value": "Actualités"
+        "sub_fields": [
+          {
+            "key": "field_component_tag_name",
+            "label": "Texte",
+            "name": "name",
+            "type": "text",
+            "required": 0,
+            "default_value": "Actualités"
+          }
+        ]
       }
     ]
   }

@@ -4,21 +4,14 @@ Affiche ou masque un contenu éditorial dans le flux de la page, avec un bouton
 et un panneau animé. Son API est `component('disclosure', [...])`. Il ne lit
 aucun champ ACF et ne contient aucun libellé traduit implicitement.
 
-## État d’intégration au starter
+## Intégration au starter
 
-Le PHP utilise désormais le helper `component_string()` du starter.
-Le composant importé nécessite encore une adaptation avant utilisation :
+Le composant utilise `btn` et `text`. Le déclencheur accepte le texte direct
+rendu par `btn` sans icône, ainsi que son libellé dans un span avec icône.
+Le contrôleur conserve les icônes et les éléments décoratifs lors du changement
+de libellé. Les helpers génériques des composants doivent être chargés.
 
-- Le JS attend un nœud de libellé dans `btn` (`data-btn-label` ou un `span`).
-  Or le `btn` actuel rend le texte directement sans wrapper s’il n’a pas
-  d’icône/SVG : dans ce cas, le disclosure ne s’initialise pas. Le cas avec
-  `btn.icon` possède un span et correspond au sélecteur actuel.
-
-Le README et le manifeste décrivent le code présent ; ils ne constituent pas
-une validation fonctionnelle de ces dépendances. Aucun appel n’est ajouté aux
-pages et aucun import global n’est créé par cette documentation.
-
-## Utilisation prévue après adaptation
+## Utilisation
 
 ```php
 component('disclosure', [
@@ -85,8 +78,8 @@ sur un navigateur dont JavaScript reste activé.
 padding éditorial de 6rem et les styles de fermeture basés sur `--color-2`.
 Le manifeste conserve `assets.css.loading: normal` : si ce CSS est importé
 normalement, il rejoint `app.css`. Les fichiers sources doivent être compilés
-avant de pouvoir être chargés ; il n’existe actuellement aucun import
-`components/disclosure/disclosure` dans `assets/app.scss` du starter.
+avant de pouvoir être chargés. Le starter importe
+`components/disclosure/disclosure` dans `assets/app.scss`.
 
 Le JS est déclaré `visible`, en accord avec le contexte d’hydratation du PHP.
 Ne pas l’importer directement dans `app.js` en plus de `data-module`.
@@ -98,7 +91,7 @@ réservés sur la racine. Le composant génère les attributs du bouton et du pa
 
 ## Dépendances et manifeste
 
-`disclosure.json`, version `1.0.1`, déclare `btn` et `text`, les assets
+`disclosure.json`, version `1.0.2`, déclare `btn` et `text`, les assets
 et les données de démonstration `defaults`. Ces valeurs n’activent pas le
 composant globalement.
 

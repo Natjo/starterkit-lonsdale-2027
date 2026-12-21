@@ -55,7 +55,6 @@ if (!str_contains($initialHeroCss, '.hero-homepage')) {
 }
 
 $heroQueue = new ReflectionProperty(ThemeAssets::class, 'heroCriticalQueue');
-$heroQueue->setAccessible(true);
 $queuedHeroes = $heroQueue->getValue();
 $queuedHeroes['strates/strate-intro/strate-intro'] = true;
 $heroQueue->setValue(null, $queuedHeroes);

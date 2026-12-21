@@ -56,6 +56,29 @@ configuration Rspack. En prod,
 JS et CSS sont minifiés ; `console.warn` et `console.error` restent disponibles,
 mais `log`, `info`, `debug` et `debugger` sont retirés.
 
+## CSS en watch
+
+Le watch suit les feuilles importées et leurs dépendances Sass (`@import` ou
+`@use`). Un SCSS isolé ne produit pas de CSS : il doit être référencé dans
+`assets/app.scss` ou dans une entrée JavaScript. Déclarer un asset dans un
+manifeste ne remplace pas cet import dans le starter ; Forge génère les imports
+correspondant aux éléments sélectionnés lors de la création du site.
+
+Les modifications de l’index, notamment les changements `once` / `split` /
+normal / `shared` / hero `critical`, sont prises en compte sans redémarrage.
+Après réussite globale, les anciennes sorties CSS et leurs maps sont retirées.
+Les partials partagés réactualisent aussi les CSS admin et admin-rte concernés.
+
+Pendant une erreur Sass, le builder conserve le dernier graphe CSS fonctionnel
+et surveille temporairement la création de fichiers dans `assets/`. Corriger
+une erreur, recréer un partial supprimé ou créer un nouvel import manquant
+relance ainsi tous les compilateurs concernés. Une compilation réussie rétablit
+la surveillance précise ; le nettoyage reste suspendu pendant l’échec.
+
+Le watch compile sur disque ; il n’injecte pas les styles dans le navigateur.
+Rafraîchir la page pour voir le résultat. Une modification de la configuration
+Rspack ou d’un plugin du builder demande de relancer le watcher.
+
 ## Verrou et commandes
 
 Chaque compilation acquiert `assets/.rspack-build.lock/` avant son démarrage.

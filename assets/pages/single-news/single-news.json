@@ -18,9 +18,7 @@
     "heroes": [
       "post"
     ],
-    "customFields": [
-      "news"
-    ],
+    "customFields": [],
     "common": [
       "header-nav",
       "related"

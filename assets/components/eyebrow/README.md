@@ -10,7 +10,7 @@ payload associatif.
 component('eyebrow', [
     'eyebrow' => 'Notre <strong>expertise</strong>',
     'element' => 'div',
-    'icon' => 'star',
+    'icon' => 'blank',
     'icon_width' => 15,
     'icon_height' => 15,
     'classes' => 'text-appear',
@@ -70,7 +70,7 @@ component('eyebrow', [
 component('eyebrow', [
     'eyebrow' => 'Nouveauté',
     'element' => 'span',
-    'icon' => 'star',
+    'icon' => 'blank',
 ]);
 ```
 
@@ -85,7 +85,8 @@ component('eyebrow', [
 
 Le manifeste propose le champ **Surtitre** (`eyebrow`) dans
 « Ajouter les champs d’un composant ». C’est un modèle éditorial copié et
-modifiable ; il ne crée pas de groupe ACF global et n’active pas le rendu PHP.
+modifiable ; il ne crée pas de groupe ACF global. Dans une strate Forge, son
+insertion ajoute aussi la dépendance au composant.
 
 ```php
 component('eyebrow', ['eyebrow' => $args['eyebrow'] ?? '']);

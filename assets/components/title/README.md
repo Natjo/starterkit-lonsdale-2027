@@ -78,7 +78,8 @@ Produit :
 
 Le manifeste propose le champ **Titre** (`title`) dans
 « Ajouter les champs d’un composant ». C’est un modèle éditorial copié et
-modifiable ; il ne crée pas de groupe ACF global et n’active pas le rendu PHP.
+modifiable ; il ne crée pas de groupe ACF global. Dans une strate Forge, son
+insertion ajoute aussi la dépendance au composant.
 
 ```php
 component('title', ['title' => $args['title'] ?? '']);

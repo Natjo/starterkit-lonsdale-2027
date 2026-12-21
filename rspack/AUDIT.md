@@ -1,3 +1,64 @@
+# Audit CSS et watch — 20 décembre 2026
+
+## Défaut reproduit et corrigé
+
+Après suppression puis recréation d’un partial partagé, les compilateurs
+critical, split et admin pouvaient perdre leur dépendance au fichier. Le
+compilateur app se reconstruisait via sa surveillance des médias, tandis que
+les autres sorties gardaient leur ancien CSS. Le problème existait aussi lors
+de la création d’un nouvel import Sass initialement absent.
+
+Le plugin `WatchCssRecoveryPlugin`, actif uniquement en développement,
+conserve les dépendances CSS de la dernière compilation réussie pendant un
+échec. Il surveille temporairement `assets/` pour détecter les nouveaux fichiers.
+Le prochain succès retire cette surveillance élargie. Les règles de nettoyage
+coordonné et le comportement de production sont conservés.
+
+## Vérification
+
+**22 tests réussis sur l’hôte et dans l’image Node Docker existante.** Les tests
+utilisent des projets temporaires ; aucune sortie compilée du thème réel n’a
+été modifiée. Aucun watcher existant ni site WordPress n’a été arrêté.
+
+Trois contrats ajoutés :
+
+- Watch natif sans polling : partial partagé par app, critical, shared,
+  hero critical, split, once, admin et admin-rte ; sauvegarde atomique,
+  suppression/recréation, nouvel import absent puis créé ; CSS, maps et
+  inventaire contrôlés après récupération.
+- Changements successifs de l’index : once → split → normal → shared → hero
+  critical → suppression, sans CSS résiduel ni redémarrage.
+- Cache persistant : fermeture des compilateurs, modification d’un partial,
+  réouverture ; sortie CSS et source maps actualisées.
+
+Les contrats existants couvrent également minification CSS dev, séparation des
+modes, imports initialement absents du bundle split, erreurs multi-compilateurs,
+verrou partagé, inventaire et préservation des fichiers manuels.
+
+Commandes :
+
+```sh
+node --test tests/prune-chunks-contract.cjs tests/rspack-build-contract.cjs
+
+docker compose -f .docker/docker-compose.yml run --rm --no-deps \
+  -v "$PWD/tests:/usr/app/tests:ro" nodejs \
+  node --test tests/prune-chunks-contract.cjs tests/rspack-build-contract.cjs
+```
+
+## Limites
+
+Le test natif sur l’hôte a nécessité une exécution hors sandbox : dans le
+sandbox, Watchpack signalait EMFILE. Les tests Docker utilisent des fichiers
+temporaires du conteneur ; la propagation d’une sauvegarde de l’éditeur hôte
+à travers le montage Docker réel n’a pas été mesurée.
+
+Le watch n’est pas un serveur HMR : le navigateur doit être rafraîchi.
+Un SCSS non importé reste volontairement non compilé. Aucun build de production
+complet du projet réel n’a été lancé pendant cet audit. Relancer le watcher
+pour charger le nouveau plugin du builder.
+
+---
+
 # Audit du builder — 5 novembre 2026
 
 ## Correctifs appliqués après audit
