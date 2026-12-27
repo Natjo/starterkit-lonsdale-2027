@@ -60,3 +60,7 @@ Sans URL ou libellé valide, aucun lien n’est affiché. Le manifeste fournit
 lien existant ou volontairement supprimé.
 
 - Dépendance : `component('link', [...])`.
+
+Le titre reçoit explicitement `title` et les éventuels `attributes` du payload.
+Son niveau `h1` et ses classes `title-1 hero-title` sont imposés par le hero ;
+les autres données du hero ne sont pas transmises au composant `title`.

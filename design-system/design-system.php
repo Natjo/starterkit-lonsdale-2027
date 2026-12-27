@@ -22,9 +22,8 @@ $design_system_options = [
 ];
 $design_system_news = [
     [
-        'source' => 'Lonsdale',
-        'date' => '20 juillet 2026',
-        'datetime' => '2026-07-20',
+        'image' => $image_desktop,
+        'date' => '2026-07-20',
         'title' => 'Une actualité présentée dans une carte',
         'text' => '<p>Un contenu factice pour vérifier le composant dans une liste.</p>',
         'link' => [
@@ -33,9 +32,8 @@ $design_system_news = [
         ],
     ],
     [
-        'source' => 'Design system',
-        'date' => '18 juillet 2026',
-        'datetime' => '2026-07-18',
+        'image' => $image_desktop,
+        'date' => '2026-07-18',
         'title' => 'Un deuxième exemple de contenu',
         'text' => '<p>La répétition permet de contrôler la grille et les espacements.</p>',
         'link' => [
@@ -44,9 +42,8 @@ $design_system_news = [
         ],
     ],
     [
-        'source' => 'Design system',
-        'date' => '18 juillet 2026',
-        'datetime' => '2026-07-18',
+        'image' => $image_desktop,
+        'date' => '2026-07-18',
         'title' => 'Un deuxième exemple de contenu',
         'text' => '<p>La répétition permet de contrôler la grille et les espacements.</p>',
         'link' => [

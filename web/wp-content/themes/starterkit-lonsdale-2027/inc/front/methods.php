@@ -94,6 +94,41 @@ function theme_get_fields(mixed $post_id = null, bool $format_value = true): arr
     return $cache[$key];
 }
 
+
+/**
+ * Read the flexible sections stored in an ACF field or a registered group alias.
+ *
+ * @param string $group Field name/key, or group ID resolved by theme_strate_group_field.
+ *                     Defaults to the historical `strates` field.
+ * @return array<int, mixed> Layout values; empty when the field is absent or invalid.
+ */
+function theme_get_strates(string $group = 'strates'): array
+{
+    $group = trim($group);
+    if ($group === '' || !preg_match('/^[a-zA-Z0-9_-]+$/D', $group)) return [];
+
+    $fields = theme_get_fields();
+    $strates = $fields[$group] ?? null;
+    if ($strates === null && function_exists('get_field')) {
+        $field = apply_filters('theme_strate_group_field', $group);
+        if (is_string($field) && $field !== '' && preg_match('/^[a-zA-Z0-9_-]+$/D', $field)) {
+            $queried_id = (int) get_queried_object_id();
+            $strates = get_field($field, $queried_id > 0 ? $queried_id : false);
+        }
+    }
+    return is_array($strates) && array_is_list($strates) ? $strates : [];
+}
+
+/** Render the named flexible field or group through the strate() renderer. */
+function dispatch_strates(string $group = 'strates'): void
+{
+    foreach (theme_get_strates($group) as $strate) {
+        if (!is_array($strate) || array_is_list($strate)) continue;
+        $layout = theme_string($strate['acf_fc_layout'] ?? '');
+        if ($layout !== '') strate($layout, $strate);
+    }
+}
+
 /**
  * Construit le payload d'`anchor-nav` depuis une liste de strates ACF.
  *
@@ -254,7 +289,8 @@ function theme_post_card_item(int $post_id): ?array
         return $value;
     };
 
-    foreach (['title', 'text'] as $name) {
+    $item['suptitle'] = $item['type'];
+    foreach (['suptitle', 'title', 'text'] as $name) {
         foreach ([$card[$name] ?? null, $business_value($name)] as $value) {
             if ((is_scalar($value) || $value instanceof Stringable) && trim((string) $value) !== '') {
                 $item[$name] = trim((string) $value);
@@ -286,7 +322,7 @@ function theme_post_card_item(int $post_id): ?array
     // Conserver les variantes responsive tout en fournissant l’image simple
     // attendue par les cards qui n’utilisent pas encore le groupe images.
     $item['images'] = [];
-    foreach ([$card['images'] ?? null, ['desktop' => $card['image'] ?? null],
+    foreach ([['desktop' => $card['image'] ?? null], $card['images'] ?? null,
         $business_value('images'), ['desktop' => $business_value('image')],
         ['desktop' => $item['image']]] as $candidate) {
         if (!is_array($candidate)) continue;
@@ -303,6 +339,15 @@ function theme_post_card_item(int $post_id): ?array
 
     if ($item['title'] === '') return null;
     $item['link']['title'] = $item['title'];
+    foreach ([$card['link'] ?? null, $business_value('link')] as $candidate) {
+        $link = theme_link($candidate);
+        if ($link['url'] !== '') {
+            $item['link'] = $link;
+            if ($item['link']['title'] === '') $item['link']['title'] = $item['title'];
+            break;
+        }
+    }
+
 
     $filtered = apply_filters('theme_post_card_item', $item, $post_id, $post_type);
     return is_array($filtered) && !array_is_list($filtered) ? $filtered : $item;

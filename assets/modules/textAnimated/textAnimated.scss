@@ -1,14 +1,18 @@
 .text-animated {
     --softness: 6;
-    contain: paint;
 
-
-    &.viewed .char {
-        will-change: translate, scale, opacity;
+    // Match the unrevealed characters before the lazy JS splits the text.
+    &:not(:has(.char)) {
+        opacity: .25;
     }
 
-    span {
-        display: inline-block;
+    .word,
+    .char {
+        display: inline;
+    }
+
+    .word {
+        white-space: nowrap;
     }
 
     .char {
@@ -24,7 +28,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .text-animated.viewed .char {
-        will-change: auto;
+    .text-animated {
+        &, &:not(:has(.char)) { opacity: 1; }
+        .char { color: inherit; }
     }
+
 }

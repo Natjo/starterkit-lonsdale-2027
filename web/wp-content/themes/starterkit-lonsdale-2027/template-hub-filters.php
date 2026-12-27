@@ -42,7 +42,7 @@ common('header-nav');
         <?php hero('page', ['title' => $listing->archive_title()]); ?>
     <?php else : ?>
         <?php hero('page'); ?>
-        <?php get_template_part('template-parts/utils/dispatch-strates'); ?>
+        <?php dispatch_strates('strates'); ?>
     <?php endif; ?>
 
     <div class="main-content">

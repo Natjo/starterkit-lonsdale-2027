@@ -242,3 +242,49 @@ style.clear(root);
 
 Cela retire les variables suivies sur la racine et ses descendants concernés,
 puis invalide les caches pour permettre une future réinitialisation.
+
+## Inscription groupée synchrone
+
+```js
+const driver = ScrollDriver();
+const animations = driver.batch(() => elements.map(element =>
+    scrollAnimation(element, { range: [0, 100], update })
+));
+```
+
+`batch(register)` retourne le résultat du callback synchrone et accepte les
+batches imbriqués. À la sortie du batch externe, toutes les nouvelles sections
+sont mesurées avant l'application des callbacks initiaux. Le rendu est appliqué
+avant le retour de `batch`, sans RAF d'attente ni changement de comportement
+pour les inscriptions unitaires. Les suppressions ou remplacements pendant le
+batch sont pris en compte. Le callback ne doit pas être `async` : un batch ne
+regroupe que les opérations synchrones. Il ne constitue pas une transaction
+avec annulation si le callback lève une exception.
+
+## Coordonnées mesurées d'une section
+
+Les callbacks disposent de propriétés en lecture seule :
+
+- `event.scrollY` : position non arrondie utilisée pour cette mise à jour ;
+- `event.top` : position du haut mesurée dans le document ;
+- `event.height` : hauteur `clientHeight` mise en cache ;
+- `event.viewportHeight` : hauteur du viewport à la dernière mesure.
+
+Ces getters ne lisent pas le DOM. Ils permettent de calculer un seuil exact
+sans dépendre du pourcentage arrondi ni refaire de lecture de géométrie dans
+le callback. Après un changement de layout hors resize, appeler `refresh()`
+pour actualiser ces mesures, comme pour les plages d'animation.
+
+## Ordonnancement optimisé
+
+Le driver mémorise les nouvelles positions même sans section proche, mais ne
+planifie pas de RAF vide. Une position inchangée ne déclenche pas un nouveau
+RAF. Les entrées/sorties IO, `refresh`, `resize`, les inscriptions et reprises
+peuvent forcer les mises à jour même à position identique. La déduplication
+porte sur la position exacte, pas sur le pourcentage arrondi.
+
+Tests ciblés : `node --test tests/scroll-driver-contract.mjs`.
+
+Si l'inscription ou le callback initial synchrone de scrollAnimation lève une
+exception, le helper retire l'inscription avant de propager l'erreur. Le
+propriétaire reste responsable du rollback de ses propres mutations DOM.

@@ -8,7 +8,7 @@ pas de card dédiée.
 ```php
 card('page', [
     'post_id' => 123,
-    'type' => 'Page',
+    'suptitle' => 'Page',
     'title' => 'À propos',
     'text' => '<p>Présentation facultative.</p>',
     'link' => [
@@ -23,7 +23,7 @@ card('page', [
 | Clé | Type | Défaut | Rôle |
 | --- | --- | --- | --- |
 | `post_id` | `int` | aucun | Identifiant facultatif du contenu source |
-| `type` | `scalar\|Stringable` | `''` | Type de contenu affiché en surtitre |
+| `suptitle` | `scalar\|Stringable` | `''` | Type de contenu affiché en surtitre |
 | `title` | `scalar\|Stringable` | `''` | Titre obligatoire rendu en `h3` |
 | `text` | `scalar\|Stringable` | `''` | Résumé éditorial facultatif |
 | `link` | `array` | `[]` | URL, libellé et cible facultative |
@@ -44,12 +44,15 @@ aucun groupe ACF implicitement.
 
 ## Contribution ACF
 
-Le groupe **Card - page** s’affiche dans le BO des pages WordPress. Il contient
-`card.title` (titre facultatif) et `card.text` (description WYSIWYG Basic).
-Ces valeurs sont utilisées par le préparateur commun dans les recherches
-et les remontées de pages. Sans titre de card, le titre WordPress est conservé ;
-sans description, l’extrait sert de repli. Le lien reste le permalien de la page.
-Ce groupe est distinct des champs du hero et du contenu de la page.
+Le manifeste Forge et le groupe **Card - page** exposent les mêmes champs,
+dans cet ordre : `suptitle`, `title`, `text`, `link`. Ils sont regroupés sous
+`card` dans ACF. `suptitle` et `title` sont des textes, `text` est un WYSIWYG
+Basic et `link` retourne un tableau ACF.
+
+Le préparateur commun lit ces valeurs. Sans surtitre, le libellé du type de
+contenu sert de repli ; sans titre ou texte, le titre WordPress et l’extrait
+restent disponibles. Sans lien contribué, le permalien est utilisé.
+`type` n’est plus un argument éditorial de cette card.
 
 Les nouvelles contributions disposent de valeurs de démonstration ; voir le
 [contrat des valeurs par défaut](../README.md#contenu-de-démonstration).

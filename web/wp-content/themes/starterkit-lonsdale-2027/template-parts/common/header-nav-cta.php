@@ -18,7 +18,7 @@ foreach ($action_items as $item) {
 ?>
 
 <header id="header-nav-cta" class="<?= component_classes($args['classes'] ?? '') ?>" role="banner">
-    <a class="header-nav-logo" href="<?= esc_url(home_url('/')) ?>" aria-label="<?= esc_attr($site_name) ?>">
+    <a class="logo" href="<?= esc_url(home_url('/')) ?>" aria-label="<?= esc_attr($site_name) ?>">
         <?php component('icon', ['name' => 'logo', 'width' => 54, 'height' => 55]); ?>
         <span class="sr-only"><?= esc_html($site_name) ?></span>
     </a>
@@ -30,14 +30,16 @@ foreach ($action_items as $item) {
         <span class="sr-only"><?= esc_html($toggle_label) ?></span>
     </button>
 
-    <nav id="nav" aria-label="<?= esc_attr($nav_label) ?>">
+    <div id="nav">
         <?php if ($has_menu) : ?>
             <?php
             wp_nav_menu([
                 'theme_location' => $location,
-                'container' => false,
+                'container' => 'nav',
+                'container_class' => 'nav-main',
+                'container_aria_label' => $nav_label,
                 'depth' => 1,
-                'menu_class' => 'header-nav-menu',
+                'menu_class' => 'menu',
                 'items_wrap' => '<ul class="%2$s">%3$s</ul>',
                 'walker' => new Theme_Header_Nav_Walker(),
                 'fallback_cb' => false,
@@ -46,5 +48,5 @@ foreach ($action_items as $item) {
         <?php endif; ?>
 
         <?php if ($action !== null) component('btn', ['link' => $action, 'classes' => 'btn-solid header-nav-action']); ?>
-    </nav>
+    </div>
 </header>

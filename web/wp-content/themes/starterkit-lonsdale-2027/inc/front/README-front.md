@@ -595,3 +595,29 @@ En production ou sans maps compilées, la concaténation initiale est conservée
 et le chargement de leur configuration. Désactivée, une requête de recherche
 redirige vers l’accueil. Les formulaires des headers et footers dépendent de
 leur variante/configuration et ne sont pas masqués par cette constante.
+
+## Dispatch des strates
+
+```php
+dispatch_strates('strates');
+dispatch_strates('strates-homepage');
+```
+
+Le helper rend les layouts d’un champ flexible dans leur ordre, via `strate()`.
+Un champ absent, une valeur invalide ou un layout vide ne produit aucun HTML.
+Le nom peut être un nom/une clé de champ ACF. Le filtre
+`theme_strate_group_field` permet de résoudre un alias de groupe vers sa clé ACF ;
+Forge le déclare pour ses groupes clonés, qui conservent leur champ `strates`.
+Les templates utilisent directement ce helper. L’ancien utilitaire PHP reste un
+relais de compatibilité pour les templates qui l’incluent encore.
+
+`theme_get_strates('nom-du-groupe')` lit les mêmes layouts sans les rendre, par
+exemple pour `theme_get_strate_anchor_items(theme_get_strates('strates'))`.
+La lecture et le rendu partagent la résolution des alias et leur validation.
+
+### Date machine de la card News
+
+`datetime` est un argument PHP facultatif, fourni par le préparateur des posts
+ou par un payload explicite. Aucun champ ACF ni champ de manifeste Forge n’est
+ajouté pour cette valeur. Les cinq champs éditoriaux restent `date`, `title`,
+`text`, `image`, `link`. La card ne convertit pas sa date localement.

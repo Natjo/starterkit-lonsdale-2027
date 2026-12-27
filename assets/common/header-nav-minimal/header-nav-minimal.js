@@ -42,17 +42,17 @@ function Navigation(root) {
     };
     const setOpen = (open, animate = true) => {
         open = open && mobile.matches;
-        const changed = root.classList.contains('is-open') !== open;
+        const changed = root.classList.contains('open') !== open;
         if (!changed && animate) return;
         clearTimeout(transitionTimer);
         cancelAnimationFrame(focusFrame);
         focusFrame = 0;
-        root.classList.toggle('is-nav-animating', animate);
+        root.classList.toggle('animating', animate);
         if (animate) transitionTimer = window.setTimeout(() => {
-            root.classList.remove('is-nav-animating');
+            root.classList.remove('animating');
             transitionTimer = 0;
         }, 300);
-        root.classList.toggle('is-open', open);
+        root.classList.toggle('open', open);
         button.setAttribute('aria-expanded', String(open));
         nav.toggleAttribute('data-lenis-prevent', open);
         nav.inert = mobile.matches && !open;
@@ -61,10 +61,10 @@ function Navigation(root) {
             document.addEventListener('focusin', containFocus);
             focusFrame = requestAnimationFrame(() => {
                 focusFrame = 0;
-                if (!mobile.matches || !root.classList.contains('is-open')) return;
+                if (!mobile.matches || !root.classList.contains('open')) return;
                 focusFrame = requestAnimationFrame(() => {
                     focusFrame = 0;
-                    if (mobile.matches && root.classList.contains('is-open')) focusFirst();
+                    if (mobile.matches && root.classList.contains('open')) focusFirst();
                 });
             });
         } else {
@@ -76,14 +76,14 @@ function Navigation(root) {
             if (mobile.matches && nav.contains(document.activeElement)) button.focus({ preventScroll: true });
         }
     };
-    button.addEventListener('click', () => setOpen(!root.classList.contains('is-open')));
+    button.addEventListener('click', () => setOpen(!root.classList.contains('open')));
     button.addEventListener('keydown', (event) => {
         if (event.key !== 'Enter' || !mobile.matches) return;
         event.preventDefault();
-        if (!event.repeat) setOpen(!root.classList.contains('is-open'));
+        if (!event.repeat) setOpen(!root.classList.contains('open'));
     });
     nav.addEventListener('click', (event) => {
-        if (root.classList.contains('is-open') && event.target instanceof Element && event.target.closest('a')) setOpen(false);
+        if (root.classList.contains('open') && event.target instanceof Element && event.target.closest('a')) setOpen(false);
     });
     mobile.addEventListener('change', () => setOpen(false, false));
     setOpen(false, false);

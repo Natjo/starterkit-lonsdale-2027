@@ -21,9 +21,6 @@ wp_enqueue_style('forge-common-demo', $base . 'common-demo.css', [], (string) fi
 ob_start();
 require __DIR__ . '/common-page.php';
 $demo = ob_get_clean();
-ob_start();
-require __DIR__ . '/common-controls.php';
-$design_system_header_controls = ob_get_clean();
 get_header();
 ?>
 <main class="design-system design-system--common" id="main-content" data-forge-design-system>

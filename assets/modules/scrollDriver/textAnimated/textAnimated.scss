@@ -1,0 +1,36 @@
+.text-animated {
+    --softness: 6;
+
+    // Match the unrevealed characters before the lazy JS splits the text.
+    &:not(:has(.char)) {
+        opacity: .25;
+    }
+
+    .word,
+    .char {
+        display: inline;
+    }
+
+    .word {
+        white-space: nowrap;
+    }
+
+    .char {
+        --t: calc(var(--p) * (var(--denom) + var(--softness)));
+        --progress: clamp(0, calc((var(--t) - var(--i, 9999)) / var(--softness)), 1);
+    }
+
+    .char {
+        color: color-mix(in srgb,
+                transparent calc((1 - var(--progress)) * 75%),
+                currentColor calc(25% + var(--progress) * 75%));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .text-animated {
+        &, &:not(:has(.char)) { opacity: 1; }
+        .char { color: inherit; }
+    }
+
+}

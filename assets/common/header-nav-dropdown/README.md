@@ -10,7 +10,7 @@ common('header-nav-dropdown');
 ```
 
 Un seul header par page. Ce common accepte le réglage facultatif `classes`.
-Le CSS critique et le JS global sont importés dans `assets/app.scss` et
+Le CSS dédié (`split`) et le JS global sont importés dans `assets/app.scss` et
 `assets/app.js`. Le JS cible `#header-nav-dropdown`.
 
 ## Données et dépendances
@@ -43,7 +43,7 @@ ni listener de fin de transition. Le wrapper conserve son clipping.
 
 Le burger ouvre le panneau mobile avec `aria-expanded` et
 `data-lenis-prevent`. Un lien ou Échap le referme. La classe
-`is-nav-animating` limite la transition à une bascule volontaire.
+`animating` limite la transition à une bascule volontaire.
 À l'ouverture mobile, le focus va au premier élément interactif visible.
 Le déplacement attend deux frames de rendu pour la transition de visibilité,
 au clic comme avec Entrée, et est annulé si le panneau est refermé.
@@ -124,3 +124,32 @@ common('header-nav-dropdown', ['classes' => 'ma-classe']);
 
 `classes` accepte aussi un tableau. Les classes de la racine sont conservées,
 nettoyées et dédupliquées. Ce réglage ne remplace pas les données WordPress.
+
+### Classes communes du header
+
+La navigation utilise `.menu`, le lien du logo `.logo`. La racine reçoit
+`.open` lorsque le panneau est ouvert et `.hidden` lorsque le header est
+masqué au scroll. Ces classes restent limitées à la racine du header dans
+les styles et les scripts.
+
+### Styles autonomes
+
+La feuille SCSS contient aussi les styles de recherche, actions et menu
+secondaire proposés par le configurateur, ciblés uniquement sur ce header.
+Aucun fichier de styles partagé n’est requis pour l’aperçu.
+
+Les blocs de base `#nav` et `.btn-nav` sont définis hors de la racine du
+header, avec leurs breakpoints. Les états du panneau restent liés à la racine
+de la variante. Une seule feuille de header doit être active à la fois ;
+le design system désactive les feuilles des autres headers lors du changement
+d’aperçu. Le HTML et le périmètre des scripts restent identiques.
+
+### Panneau et repères de navigation
+
+`#nav` est un `<div>` qui contient les liens, les actions et la recherche
+lorsqu’ils sont présents. Le menu principal est rendu dans un `<nav class="nav-main">`
+avec le libellé « Navigation principale ». Le menu secondaire dispose d’un
+`<nav class="nav-secondary">` libellé « Navigation secondaire ». Les autres
+menus utilitaires conservent leurs repères et libellés propres. La recherche
+reste un formulaire avec le rôle `search`, en dehors des repères de navigation.
+Le focus mobile et `inert` sont gérés sur tout le panneau `#nav`.

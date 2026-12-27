@@ -69,10 +69,10 @@ ne fait pas partie des familles reconnues par l'hydrateur.
 | Étape | Comportement |
 | --- | --- |
 | Recherche | Sélectionne le premier `.text-animated` dans `root` |
-| Mouvement réduit | Quitte immédiatement, sans split ni listener |
+| Mouvement réduit | Attend le retour au mouvement normal, sans split |
 | Attente | Observe le titre avec `IntersectionObserver`, marge `100px` |
 | Initialisation | Déconnecte l'observer et appelle `splitText(title)` |
-| Scroll | Enregistre le titre dans le singleton `ScrollDriver` |
+| Scroll | Enregistre `trigger` ou, par défaut, le titre dans le singleton `ScrollDriver` |
 | Progression | Applique `stagger(title, progress)` entre `0` et `1` |
 | Nettoyage | Retire le titre du driver, efface les styles calculés et restaure le texte |
 
@@ -85,14 +85,14 @@ aux sections proches de l'écran et ajoute la classe `.viewed`.
 Le module utilise :
 
 ```js
-driver.add(title, [85, 40], callback);
+scrollAnimation(trigger ?? title, { range: [85, 40], update });
 ```
 
 - progression `0` lorsque le haut du titre atteint environ `85%` de la hauteur
   du viewport ;
 - progression `100` lorsque le bas du titre atteint environ `40%` du viewport.
 
-Cette plage est actuellement fixe et ne fait pas partie d'une option publique.
+Cette plage est la valeur par défaut ; l’option `range` permet de la remplacer.
 
 ## Variables CSS
 
@@ -119,16 +119,14 @@ lifecycle?.resume();
 lifecycle?.destroy();
 ```
 
-Le module retourne `undefined` lorsque :
+Le module retourne `undefined` lorsque la racine ne contient pas
+`.text-animated` ou que la cible `trigger` fournie n’est pas un élément DOM.
+Dans les autres cas, il retourne `{ pause, resume, destroy }`, même si le
+mouvement réduit est actif :
 
-- la racine ne contient pas `.text-animated` ;
-- `prefers-reduced-motion: reduce` est actif.
-
-Dans les autres cas, il retourne `{ pause, resume, destroy }` :
-
-1. `pause()` déconnecte l'observer initial ou retire le titre du driver ;
-2. `resume()` reprend l'observation ou réinscrit le titre sans doublon ;
-3. `destroy()` déconnecte l'observer, retire le titre du driver, laisse
+1. `pause()` déconnecte l'observer initial ou retire la cible du driver ;
+2. `resume()` reprend l'observation ou réinscrit la cible sans doublon ;
+3. `destroy()` déconnecte l'observer, retire la cible du driver, laisse
    `scrollAnimation()` effacer les variables puis appelle `restore()` pour
    remettre le DOM d'origine.
 
@@ -136,12 +134,12 @@ Ce lifecycle peut être transmis directement à `hydrate` par le module parent.
 
 ## Mouvement réduit
 
-Lorsque `prefers-reduced-motion: reduce` est actif, le JavaScript quitte avant
-de découper le texte. Le contenu original reste donc intact et aucun listener
-supplémentaire n'est activé par ce module.
-
-Le SCSS contient aussi un fallback qui retire `will-change` si une préférence
-de mouvement réduit est activée après l'initialisation.
+Lorsque `prefers-reduced-motion: reduce` est actif, le texte n’est pas découpé
+et aucune animation n’est inscrite dans le driver. Un listener de préférence
+reste actif jusqu’à `destroy()`. Passer en mouvement réduit restaure le DOM
+et les variables CSS initiales ; revenir au mouvement normal réinitialise
+l’animation, sauf si le lifecycle est en pause. Le SCSS garde le texte lisible
+en mouvement réduit.
 
 ## Performance
 
@@ -160,8 +158,7 @@ retourner son lifecycle dans un contexte hydraté ou dynamique.
 ## Limites actuelles
 
 - un seul `.text-animated` est pris en charge par racine ;
-- la plage `[85, 40]`, la douceur et les couleurs ne sont pas configurables par
-  l'API JavaScript ;
+- la douceur et les couleurs restent définies en CSS ;
 - sans `IntersectionObserver`, le découpage est initialisé immédiatement ;
 - la couleur de texte est héritée du contexte ;
 - le module ne se relance pas automatiquement lorsqu'un nouveau titre est
@@ -177,3 +174,39 @@ retourner son lifecycle dans un contexte hydraté ou dynamique.
 | Moteur | `ScrollDriver` + `stagger` | Double `requestAnimationFrame` |
 | Split différé | Toujours, avec observer | Option `whenVisible` |
 | Nettoyage | Retire la section du driver | Annule observer/RAF et restaure les blocs |
+
+## Options JavaScript (version 1.1.0)
+
+```js
+const lifecycle = textAnimated(root, {
+    trigger: root,
+    range: [90, 30],
+    onProgress(progress) {
+        // Valeur normalisée entre 0 et 1.
+    },
+});
+```
+
+| Option | Défaut | Rôle |
+| --- | --- | --- |
+| `trigger` | Titre `.text-animated` | Élément dont la position pilote la progression |
+| `range` | `[85, 40]` | Plage numérique ou preset pris en charge par `scrollAnimation` |
+| `onProgress` | Aucun | Callback facultatif appelé après la mise à jour des caractères |
+
+Le titre reste le premier descendant `.text-animated` de `root`, même avec un
+`trigger` différent. Le split différé observe toujours le titre. Éviter de
+partager la même cible de driver entre plusieurs animations : une nouvelle
+inscription remplace la précédente. Un callback `onProgress` qui lève une erreur
+est désactivé et signalé une seule fois ; l’animation et son nettoyage restent
+opérationnels. Les erreurs d’initialisation sont nettoyées et signalées.
+
+Le nettoyage efface les variables générées, puis restaure les valeurs et
+priorités inline initiales de `--p`, `--denom` et `--softness`, ainsi que le DOM
+inline et les attributs gérés par `splitText`. Une reprise après pause évite un
+second découpage. `destroy()` retire aussi le listener de préférence de mouvement.
+
+## Vérification
+
+```bash
+node tests/text-animated-browser-contract.mjs
+```

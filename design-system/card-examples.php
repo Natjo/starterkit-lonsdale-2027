@@ -12,8 +12,12 @@ if ($name === 'team') {
         $examples[$index]['text'] = '<p>' . $role . '</p>';
     }
 }
-$card_examples = array_map(static function (array $example) use ($payload): array {
+$card_examples = array_map(static function (array $example) use ($payload, $name): array {
     $result = array_replace($payload, $example);
+    if ($name === 'news') {
+        $result['date'] = $example['datetime'];
+        $result = array_intersect_key($result, array_flip(['date', 'title', 'text', 'image', 'link']));
+    }
     if (is_array($payload['link'] ?? null)) $result['link'] = array_replace($payload['link'], ['title' => $example['title'] ?? $payload['link']['title'] ?? '']);
     return $result;
 }, $examples);

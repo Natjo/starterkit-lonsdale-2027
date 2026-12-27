@@ -13,7 +13,6 @@ card('project', [
     'title' => 'Projet exemple',
     'text' => '<p>Présentation facultative.</p>',
     'image' => 123,
-    'image_size' => 'large',
     'link' => [
         'url' => '/projects/projet-exemple/',
         'title' => 'Voir le projet',
@@ -32,7 +31,6 @@ card('project', [
 | `title` | `scalar\|Stringable` | `''` | Titre obligatoire rendu en `h3` |
 | `text` | `scalar\|Stringable` | `''` | Résumé éditorial facultatif |
 | `image` | `ID\|URL` | aucun | Image principale rendue en mode `cover` |
-| `image_size` | `string\|array{int,int}` | `large` | Taille transmise à `picture` |
 | `link` | `array` | `[]` | URL, libellé et cible facultative |
 
 Une card sans titre ne produit aucun HTML. Une URL absente remplace le lien par
@@ -61,3 +59,9 @@ Les payloads explicites du template restent plats (`title`, `text`, `image`).
 
 Les nouvelles contributions disposent de valeurs de démonstration ; voir le
 [contrat des valeurs par défaut](../README.md#contenu-de-démonstration).
+
+La taille d’image est fixée à `large` dans la card ; `image_size` ne fait plus
+partie du payload ni des champs Forge. `datetime` reste un argument PHP
+facultatif, sans champ ACF ni entrée dans les champs du manifeste. Lors d’un
+appel par ID, le préparateur fournit la date machine du post ou de la date de
+card normalisée. Un payload explicite peut fournir sa propre valeur.

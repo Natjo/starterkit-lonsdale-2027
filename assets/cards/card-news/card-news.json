@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.1.0",
+  "version": "2.0.0",
   "type": "card",
   "name": "News",
   "slug": "news",
@@ -26,16 +26,14 @@
     {
       "name": "date",
       "label": "Date",
-      "type": "text",
+      "type": "date_picker",
       "required": false,
-      "default": "1 janvier 2026"
-    },
-    {
-      "name": "datetime",
-      "label": "Date machine",
-      "type": "text",
-      "required": false,
-      "default": "2026-01-01"
+      "default": "2026-01-01",
+      "settings": {
+        "return_format": "Y-m-d",
+        "display_format": "d/m/Y",
+        "first_day": 1
+      }
     },
     {
       "name": "title",
@@ -49,7 +47,13 @@
       "label": "Texte",
       "type": "wysiwyg",
       "required": false,
-      "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+      "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+      "settings": {
+        "tabs": "all",
+        "toolbar": "basic",
+        "media_upload": 0,
+        "delay": 0
+      }
     },
     {
       "name": "image",
@@ -59,44 +63,12 @@
       "default": {
         "__forgeStarterMediaPath": "assets/img/placeholders/content-column-1.jpg",
         "name": "content-column-1.jpg"
+      },
+      "settings": {
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
       }
-    },
-    {
-      "name": "images",
-      "label": "Images responsive",
-      "type": "group",
-      "required": false,
-      "children": [
-        {
-          "name": "desktop",
-          "label": "Desktop",
-          "type": "image",
-          "return_format": "id",
-          "required": false,
-          "default": {
-            "__forgeStarterMediaPath": "assets/img/placeholders/content-column-1.jpg",
-            "name": "content-column-1.jpg"
-          }
-        },
-        {
-          "name": "mobile",
-          "label": "Mobile",
-          "type": "image",
-          "return_format": "id",
-          "required": false,
-          "default": {
-            "__forgeStarterMediaPath": "assets/img/placeholders/hero-homepage-mobile.jpg",
-            "name": "hero-homepage-mobile.jpg"
-          }
-        }
-      ]
-    },
-    {
-      "name": "image_size",
-      "label": "Taille de l’image",
-      "type": "text",
-      "required": false,
-      "default": "full"
     },
     {
       "name": "link",
@@ -107,6 +79,9 @@
         "url": "/",
         "title": "En savoir plus",
         "target": ""
+      },
+      "settings": {
+        "return_format": "array"
       }
     }
   ]

@@ -94,3 +94,11 @@ Dépendances :
 
 La strate ne produit aucun HTML sans contenu exploitable. Les champs absents
 sont traités comme vides.
+
+## Contrôles du Design System
+
+Le manifeste expose `reverse` et `center` dans « Options de la strate ». Les
+libellés et les valeurs initiales proviennent des champs ACF ; chaque switch
+bascule sa classe sur l’exemple, sans refaire le rendu ni réinitialiser ses
+modules. Réinitialiser restaure les cases et les classes initiales. L’effet est
+visible à partir de `md`, comme sur le site.

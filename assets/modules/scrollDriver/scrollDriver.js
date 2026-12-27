@@ -115,8 +115,15 @@ export function scrollAnimation(element, {
     const resume = () => {
         if (disposed || active) return;
 
-        active = Boolean(driver.add(element, range, update));
-        if (active) driver.enable();
+        try {
+            active = Boolean(driver.add(element, range, update));
+            if (active) driver.enable();
+        } catch (error) {
+            // add/enable can run the initial callback before the lifecycle is returned.
+            driver.remove(element);
+            active = false;
+            throw error;
+        }
     };
 
     const pause = () => {
@@ -151,6 +158,9 @@ class ScrollDriverInstance {
         this._updateAllOnNextFrame = false;
         this._measureOnNextFrame = false;
         this._activeSections = new Set();
+        this._batchDepth = 0;
+        this._pendingSections = new Set();
+        this._enableAfterBatch = false;
 
         this._io = new IntersectionObserver(
             (entries) => {
@@ -164,13 +174,14 @@ class ScrollDriverInstance {
                     if (entry.isIntersecting) {
                         if (!this._activeSections.has(s)) {
                             this._activeSections.add(s);
+                            s._needsUpdate = true;
                             needsUpdate = true;
                         }
                     } else {
                         if (this._activeSections.has(s)) {
                             // One last update on leave to apply a final boundary (0/100) state if needed.
                             if (this._enabled) {
-                                try { s._update(this._latestScrollY); } catch { }
+                                try { s._update(this._latestScrollY, true); } catch { }
                             }
                             this._activeSections.delete(s);
                             needsUpdate = true;
@@ -210,7 +221,9 @@ class ScrollDriverInstance {
         if (this._destroyed || !this._enabled) return;
 
         const y = Number(scrollY);
-        this._latestScrollY = Number.isFinite(y) ? y : 0;
+        const nextY = Number.isFinite(y) ? y : 0;
+        if (nextY === this._latestScrollY) return;
+        this._latestScrollY = nextY;
         this._schedule();
     }
 
@@ -233,18 +246,40 @@ class ScrollDriverInstance {
         }
 
         for (const s of list) {
-            s._update(y);
+            s._update(y, updateAll || s._needsUpdate);
         }
     }
 
     _schedule(forceAll = false) {
         if (forceAll) this._updateAllOnNextFrame = true;
+        if (!this._updateAllOnNextFrame && !this._measureOnNextFrame && this._activeSections.size === 0) return;
         if (this._rafId != null) return;
 
         this._rafId = requestAnimationFrame(() => {
             this._rafId = null;
             this._flushNow();
         });
+    }
+
+    // Synchronous, nestable registration batch: measure all new sections before updates.
+    batch(register) {
+        if (this._destroyed || typeof register !== "function") return;
+        this._batchDepth++;
+        try {
+            return register();
+        } finally {
+            if (--this._batchDepth === 0) {
+                const pending = [...this._pendingSections].filter(s => this._sectionsByEl.get(s.el) === s);
+                this._pendingSections.clear();
+                const enable = this._enableAfterBatch;
+                this._enableAfterBatch = false;
+                if (enable && !this._enabled && this._sections.length) this.enable();
+                else if (this._enabled) {
+                    for (const s of pending) s._measure(this._wh);
+                    for (const s of pending) s._update(this._latestScrollY, true);
+                }
+            }
+        }
     }
 
     add(el, type = "top-bottom", animation) {
@@ -260,6 +295,11 @@ class ScrollDriverInstance {
         this._sectionsByEl.set(el, s);
         this._io.observe(el);
 
+        if (this._batchDepth > 0) {
+            this._pendingSections.add(s);
+            if (shouldRemainEnabled && !this._enabled) this._enableAfterBatch = true;
+            return s;
+        }
         if (this._enabled) {
             s._measure(this._wh);
             s._update(this._latestScrollY);
@@ -280,6 +320,7 @@ class ScrollDriverInstance {
         el.classList.remove("viewed");
         this._sectionsByEl.delete(el);
         this._activeSections.delete(s);
+        this._pendingSections.delete(s);
 
         const index = this._sections.indexOf(s);
         if (index >= 0) {
@@ -315,6 +356,7 @@ class ScrollDriverInstance {
 
     enable() {
         if (this._destroyed || this._enabled) return;
+        if (this._batchDepth > 0) { this._enableAfterBatch = true; return; }
         this._enabled = true;
         window.addEventListener("resize", this._onResize, { passive: true });
         window.addEventListener("lenis:ready", this._onLenisReady);
@@ -366,6 +408,7 @@ class ScrollDriverInstance {
         this._sections = [];
         this._sectionsByEl.clear();
         this._activeSections.clear();
+        this._pendingSections.clear();
     }
 }
 
@@ -376,6 +419,9 @@ class SectionSection {
         this._animation = typeof animation === "function" ? animation : () => { };
 
         this._percent = 0;
+        this._lastScrollY = null;
+        this._needsUpdate = true;
+        this._viewportHeight = 0;
         this._isGated = (typeof type === "string" && RANGE_PRESETS.has(type))
             || (Array.isArray(type) && type.length >= 2);
         this._wasInTypeRange = null;
@@ -410,7 +456,14 @@ class SectionSection {
             : null;
     }
 
+    get scrollY() { return this._lastScrollY ?? 0; }
+    get top() { return this._top; }
+    get height() { return this._height; }
+    get viewportHeight() { return this._viewportHeight; }
+
     _measure(wh) {
+        this._viewportHeight = wh;
+        this._needsUpdate = true;
         // Cache a document-relative top (offsetTop is only offsetParent-relative).
         this._top = docTop(this.el);
         this._height = this.el.clientHeight;
@@ -445,7 +498,10 @@ class SectionSection {
         this._calc = (scrollY) => (scrollY - startY) / denom;
     }
 
-    _update(scrollY) {
+    _update(scrollY, force = false) {
+        if (!force && !this._needsUpdate && scrollY === this._lastScrollY) return;
+        this._lastScrollY = scrollY;
+        this._needsUpdate = false;
         // percent 0..100 with 2 decimals
         this._percent = Math.round(this._calc(scrollY) * 10000) / 100;
         this._updateGate();

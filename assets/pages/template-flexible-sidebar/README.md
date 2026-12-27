@@ -10,3 +10,6 @@ une navigation ou un contenu particulier. Les strates sont rendues dans
 
 Le hero utilisé est `page`. Le CSS du template est compilé en `once` et
 injecté inline lors du rendu de `template-flexible-sidebar.php`.
+
+Le rendu des sections utilise `dispatch_strates('strates')`. Forge peut affecter
+un autre groupe au modèle et remplacer cet argument lors de la création.

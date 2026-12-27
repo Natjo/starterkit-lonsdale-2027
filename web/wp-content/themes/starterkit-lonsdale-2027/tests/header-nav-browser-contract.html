@@ -10,14 +10,16 @@
 </head>
 <body data-result="pending">
     <header id="header-nav" class="header-nav">
-        <a class="header-nav-logo" href="#home">Accueil</a>
+        <a class="logo" href="#home">Accueil</a>
         <button class="btn-nav" type="button" aria-expanded="false" aria-controls="nav">
             <span aria-hidden="true"></span>
             <span class="sr-only">Menu</span>
         </button>
-        <nav id="nav" aria-label="Navigation principale">
-            <a id="nav-link" href="#target">Cible</a>
-        </nav>
+        <div id="nav">
+            <nav class="nav-main" aria-label="Navigation principale">
+                <a id="nav-link" href="#target">Cible</a>
+            </nav>
+        </div>
     </header>
     <main id="target" tabindex="-1">Contenu</main>
 
@@ -67,13 +69,13 @@
 
             initHeaderNav();
 
-            assert(root.classList.contains('is-compact'), 'restored scroll starts compact');
-            assert(document.documentElement.classList.contains('has-compact-header'), 'global header height starts compact');
-            assert(!root.classList.contains('is-scroll-ready'), 'initial compact has no transition');
+            assert(!root.classList.contains('is-compact'), 'default header has no compact state');
+            window.dispatchEvent(new Event('scroll'));
             window.dispatchEvent(new PageTransitionEvent('pageshow'));
             flushFrame();
             flushFrame();
-            assert(root.classList.contains('is-scroll-ready'), 'scroll transitions enabled after paint');
+            assert(!root.classList.contains('scroll-ready'), 'no unused scroll transition state');
+            root.dispatchEvent(new Event('theme:header-destroy'));
 
             const freshRoot = root.cloneNode(true);
             freshRoot.className = 'header-nav';
@@ -95,16 +97,16 @@
                 Boolean(button.compareDocumentPosition(nav) & Node.DOCUMENT_POSITION_FOLLOWING),
                 'button precedes nav',
             );
-            assert(!root.classList.contains('is-nav-animating'), 'initial render has no transition');
+            assert(!root.classList.contains('animating'), 'initial render has no transition');
 
             button.click();
-            assert(root.classList.contains('is-open'), 'button opens');
-            assert(root.classList.contains('is-nav-animating'), 'button enables transition');
+            assert(root.classList.contains('open'), 'button opens');
+            assert(root.classList.contains('animating'), 'button enables transition');
             assert(button.getAttribute('aria-expanded') === 'true', 'button expanded');
             assert(nav.hasAttribute('data-lenis-prevent'), 'lenis prevented while open');
 
             link.click();
-            assert(!root.classList.contains('is-open'), 'link closes');
+            assert(!root.classList.contains('open'), 'link closes');
             assert(!nav.hasAttribute('data-lenis-prevent'), 'lenis restored after close');
 
             button.click();
@@ -112,25 +114,21 @@
                 key: 'Escape',
                 bubbles: true,
             }));
-            assert(!root.classList.contains('is-open'), 'escape closes');
+            assert(!root.classList.contains('open'), 'escape closes');
             assert(document.activeElement === button, 'escape restores button focus');
 
             button.click();
             mobileMedia.emit(false);
-            assert(!root.classList.contains('is-open'), 'desktop closes');
+            assert(!root.classList.contains('open'), 'desktop closes');
             assert(button.getAttribute('aria-expanded') === 'false', 'desktop resets expanded');
-            assert(!root.classList.contains('is-nav-animating'), 'desktop disables transitions');
+            assert(!root.classList.contains('animating'), 'desktop disables transitions');
 
             mobileMedia.emit(true);
-            assert(!root.classList.contains('is-nav-animating'), 'mobile starts without transitions');
+            assert(!root.classList.contains('animating'), 'mobile starts without transitions');
 
             document.querySelector('#target').focus({ preventScroll: true });
             assert(document.activeElement.id === 'target', 'focus moved outside header');
-            assert(!root.classList.contains('is-open'), 'menu closed before scroll');
-            root.classList.add('is-hidden');
-            link.focus({ preventScroll: true });
-            assert(!root.classList.contains('is-hidden'), 'focus reveals');
-
+            assert(!root.classList.contains('open'), 'menu closed before scroll');
             document.body.dataset.result = 'ok';
         } catch (error) {
             document.body.dataset.result = error.message;

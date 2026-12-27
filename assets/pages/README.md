@@ -75,3 +75,20 @@ Le CSS est compilé séparément et injecté inline selon le fichier PHP réelle
 exécuté. Il ne rejoint pas `app.css`. Un renommage doit aussi mettre à jour la
 méta WordPress `_wp_page_template` des pages existantes ; changer uniquement le
 libellé `Template Name` ou le manifeste ne migre pas cette attribution.
+
+
+## Configuration Forge
+
+En Build, Forge permet de choisir le hero et les common de page d’un modèle,
+ainsi que son groupe ACF lorsqu’il déclare `flexible-strates`. Le PHP du modèle
+reste la source : les appels littéraux `hero('nom', ...)` et
+`dispatch_strates('groupe')` sont adaptés sans changer le reste du balisage.
+Le choix Aucun retire l’appel correspondant. Les common supplémentaires sont
+insérés après `<main>` ou avant `</main>` selon leur manifeste, sans doublonner
+un common déjà appelé. Garder un main littéral unique dans ces modèles.
+
+Les lectures `theme_get_strates('groupe')` des sommaires suivent le groupe choisi.
+Les dépendances fixes du modèle restent déclarées dans son manifeste ; le hero
+initial est remplacé par le hero choisi. Les règles ACF ciblent le modèle, pour
+s’appliquer aussi aux futures pages. La configuration ne réécrit pas les templates
+PHP déjà modifiés en Manage.

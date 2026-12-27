@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "type": "module",
+  "name": "gestureObserver",
+  "slug": "gestureObserver",
+  "assets": {
+    "js": {
+      "loading": "eager"
+    }
+  },
+  "dependencies": {
+    "components": [],
+    "cards": [],
+    "strates": [],
+    "heroes": [],
+    "common": [],
+    "modules": [],
+    "vendors": []
+  }
+}

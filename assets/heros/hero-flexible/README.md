@@ -32,3 +32,7 @@ contenu, avec la classe `hero-media`, et préchargée en priorité haute.
 
 Dépendances : composants `title`, `text` et `picture`, CSS `hero-flexible.scss`
 en critical.
+
+Le titre reçoit explicitement `title` et les éventuels `attributes` du payload.
+Son niveau `h1` et ses classes `title-1 hero-title` sont imposés par le hero ;
+les autres données du hero ne sont pas transmises au composant `title`.

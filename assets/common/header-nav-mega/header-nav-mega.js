@@ -105,7 +105,7 @@ function Submenus(root, signal) {
         if (!root.contains(event.target)) closeAll();
     }, { signal });
     root.querySelector('.btn-nav')?.addEventListener('click', () => {
-        if (root.classList.contains('is-open')) closeAll();
+        if (root.classList.contains('open')) closeAll();
     }, { signal });
     mobile.addEventListener('change', closeAll, { signal });
     signal?.addEventListener('abort', () => {
@@ -157,17 +157,17 @@ function Navigation(root, signal) {
     };
     const setOpen = (open, animate = true) => {
         open = open && mobile.matches;
-        const changed = root.classList.contains('is-open') !== open;
+        const changed = root.classList.contains('open') !== open;
         if (!changed && animate) return;
         clearTimeout(transitionTimer);
         cancelAnimationFrame(focusFrame);
         focusFrame = 0;
-        root.classList.toggle('is-nav-animating', animate);
+        root.classList.toggle('animating', animate);
         if (animate) transitionTimer = window.setTimeout(() => {
-            root.classList.remove('is-nav-animating');
+            root.classList.remove('animating');
             transitionTimer = 0;
         }, 300);
-        root.classList.toggle('is-open', open);
+        root.classList.toggle('open', open);
         button.setAttribute('aria-expanded', String(open));
         nav.toggleAttribute('data-lenis-prevent', open);
         nav.inert = mobile.matches && !open;
@@ -176,10 +176,10 @@ function Navigation(root, signal) {
             document.addEventListener('focusin', containFocus, { signal });
             focusFrame = requestAnimationFrame(() => {
                 focusFrame = 0;
-                if (!mobile.matches || !root.classList.contains('is-open')) return;
+                if (!mobile.matches || !root.classList.contains('open')) return;
                 focusFrame = requestAnimationFrame(() => {
                     focusFrame = 0;
-                    if (mobile.matches && root.classList.contains('is-open')) focusFirst();
+                    if (mobile.matches && root.classList.contains('open')) focusFirst();
                 });
             });
         } else {
@@ -191,14 +191,14 @@ function Navigation(root, signal) {
             if (mobile.matches && nav.contains(document.activeElement)) button.focus({ preventScroll: true });
         }
     };
-    button.addEventListener('click', () => setOpen(!root.classList.contains('is-open')), { signal });
+    button.addEventListener('click', () => setOpen(!root.classList.contains('open')), { signal });
     button.addEventListener('keydown', (event) => {
         if (event.key !== 'Enter' || !mobile.matches) return;
         event.preventDefault();
-        if (!event.repeat) setOpen(!root.classList.contains('is-open'));
+        if (!event.repeat) setOpen(!root.classList.contains('open'));
     }, { signal });
     nav.addEventListener('click', (event) => {
-        if (root.classList.contains('is-open') && event.target instanceof Element && event.target.closest('a')) setOpen(false);
+        if (root.classList.contains('open') && event.target instanceof Element && event.target.closest('a')) setOpen(false);
     }, { signal });
     mobile.addEventListener('change', () => setOpen(false, false), { signal });
     setOpen(false, false);
@@ -207,7 +207,7 @@ function Navigation(root, signal) {
         cancelAnimationFrame(focusFrame);
         document.removeEventListener('keydown', onKeydown, true);
         document.removeEventListener('focusin', containFocus);
-        root.classList.remove('is-open', 'is-nav-animating');
+        root.classList.remove('open', 'animating');
         nav.inert = false;
         nav.removeAttribute('data-lenis-prevent');
         button.setAttribute('aria-expanded', 'false');
@@ -240,20 +240,20 @@ function HeaderScroll(root, {
         setClass(document.documentElement, 'has-compact-header', compact);
 
         if (!hideOnScroll) {
-            setClass(root, 'is-hidden', false);
+            setClass(root, 'hidden', false);
             return;
         }
 
         if (
             scrollY <= scrollThreshold
-            || root.classList.contains('is-open')
+            || root.classList.contains('open')
             || root.contains(document.activeElement)
         ) {
-            setClass(root, 'is-hidden', false);
+            setClass(root, 'hidden', false);
         } else if (scrollY > previousScrollY) {
-            setClass(root, 'is-hidden', true);
+            setClass(root, 'hidden', true);
         } else if (scrollY < previousScrollY) {
-            setClass(root, 'is-hidden', false);
+            setClass(root, 'hidden', false);
         }
 
         previousScrollY = scrollY;
@@ -269,7 +269,7 @@ function HeaderScroll(root, {
     }
     if (hideOnScroll) {
         root.addEventListener('focusin', () => {
-            setClass(root, 'is-hidden', false);
+            setClass(root, 'hidden', false);
         }, { signal });
     }
     update();
@@ -278,7 +278,7 @@ function HeaderScroll(root, {
         if (signal?.aborted) return;
         transitionFrame = requestAnimationFrame(() => {
             transitionFrame = requestAnimationFrame(() => {
-                setClass(root, 'is-scroll-ready', true);
+                setClass(root, 'scroll-ready', true);
             });
         });
     };
@@ -287,7 +287,7 @@ function HeaderScroll(root, {
         cancelAnimationFrame(scrollFrame);
         cancelAnimationFrame(transitionFrame);
         document.documentElement.classList.remove('has-compact-header');
-        root.classList.remove('is-compact', 'is-hidden', 'is-scroll-ready');
+        root.classList.remove('is-compact', 'hidden', 'scroll-ready');
     }, { once: true });
 
     if (document.readyState === 'complete') {

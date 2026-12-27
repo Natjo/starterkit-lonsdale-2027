@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.0.1",
+  "version": "2.0.0",
   "type": "card",
   "name": "Project",
   "slug": "project",
@@ -40,13 +40,6 @@
       "default": "1 janvier 2026"
     },
     {
-      "name": "datetime",
-      "label": "Date machine",
-      "type": "text",
-      "required": false,
-      "default": "2026-01-01"
-    },
-    {
       "name": "title",
       "label": "Titre",
       "type": "text",
@@ -69,13 +62,6 @@
         "__forgeStarterMediaPath": "assets/img/placeholders/content-column-2.jpg",
         "name": "content-column-2.jpg"
       }
-    },
-    {
-      "name": "image_size",
-      "label": "Taille de l’image",
-      "type": "text",
-      "required": false,
-      "default": "large"
     },
     {
       "name": "link",

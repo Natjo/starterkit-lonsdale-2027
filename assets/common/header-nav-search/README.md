@@ -26,7 +26,7 @@ respectent `prefers-reduced-motion` ; le scroll interne utilise `data-lenis-prev
 
 ## Assets et Forge
 
-Un seul header par page. CSS critique et JS global sont importés dans
+Un seul header par page. CSS dédié (`split`) et JS global sont importés dans
 `assets/app.scss` et `assets/app.js`, sans double initialisation par `data-module`.
 Le manifeste déclare ses menus et composants, avec `variantOf: "header-nav"`.
 Forge renomme la variante retenue en `header-nav` et ajoute ses dépendances.
@@ -49,3 +49,26 @@ common('header-nav-search', ['classes' => 'ma-classe']);
 
 `classes` accepte aussi un tableau. Les classes de la racine sont conservées,
 nettoyées et dédupliquées. Ce réglage ne remplace pas les données WordPress.
+
+### Classes communes du header
+
+La navigation utilise `.menu`, le lien du logo `.logo`. La racine reçoit
+`.open` lorsque le panneau est ouvert et `.hidden` lorsque le header est
+masqué au scroll. Ces classes restent limitées à la racine du header dans
+les styles et les scripts.
+
+Les blocs de base `#nav` et `.btn-nav` sont définis hors de la racine du
+header, avec leurs breakpoints. Les états du panneau restent liés à la racine
+de la variante. Une seule feuille de header doit être active à la fois ;
+le design system désactive les feuilles des autres headers lors du changement
+d’aperçu. Le HTML et le périmètre des scripts restent identiques.
+
+### Panneau et repères de navigation
+
+`#nav` est un `<div>` qui contient les liens, les actions et la recherche
+lorsqu’ils sont présents. Le menu principal est rendu dans un `<nav class="nav-main">`
+avec le libellé « Navigation principale ». Le menu secondaire dispose d’un
+`<nav class="nav-secondary">` libellé « Navigation secondaire ». Les autres
+menus utilitaires conservent leurs repères et libellés propres. La recherche
+reste un formulaire avec le rôle `search`, en dehors des repères de navigation.
+Le focus mobile et `inert` sont gérés sur tout le panneau `#nav`.

@@ -78,7 +78,7 @@ def prepare_pages(checkout, prefix):
         path = checkout/name
         files = path.rglob('*') if path.is_dir() else [path]
         for file in files:
-            if not file.is_file() or file.suffix not in ('.html', '.css', '.js', '.mjs'):
+            if not file.is_file() or (file.suffix not in ('.html', '.css', '.js', '.mjs') and file.name != 'previews.json'):
                 continue
             text = file.read_text()
             text = re.sub(r'(?<![A-Za-z0-9_./-])/(design-system|wp-content)/',

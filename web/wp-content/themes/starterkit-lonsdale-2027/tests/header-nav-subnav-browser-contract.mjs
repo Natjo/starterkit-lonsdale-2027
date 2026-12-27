@@ -35,8 +35,8 @@ try {
     await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
     await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }, { name: 'hover', value: 'hover' }] });
     const js = readFileSync(directory + '/assets/common/header-nav-subnav/header-nav-subnav.js', 'utf8').replace('export default function HeaderNav()', 'function HeaderNav()');
-    const css = readFileSync(directory + '/web/wp-content/themes/starterkit-lonsdale-2027/assets/css/critical.css', 'utf8');
-    const html = '<style>' + css + '</style><header id="header-nav-subnav"><button class="btn-nav">Menu</button><nav id="nav"><ul class="nav-menu"><li id="p"><a href="#p">Parent</a><div class="level1"><div class="wrapper-sub-menu"><ul class="sub-menu"><li id="c"><a href="#c">Enfant</a><div class="level1"><div class="wrapper-sub-menu"><ul class="sub-menu"><li><a href="#g">Petit enfant</a></li></ul></div></div></li></ul></div></div></li><li><a href="#other">Autre</a></li></ul></nav></header><button id="outside">Extérieur</button>';
+    const css = readFileSync(directory + '/web/wp-content/themes/starterkit-lonsdale-2027/assets/css/critical.css', 'utf8') + readFileSync(directory + '/web/wp-content/themes/starterkit-lonsdale-2027/assets/css/common/header-nav-subnav/header-nav-subnav.css', 'utf8');
+    const html = '<style>' + css + '</style><header id="header-nav-subnav"><button class="btn-nav">Menu</button><div id="nav"><nav class="nav-main" aria-label="Navigation principale"><ul class="nav-menu"><li id="p"><a href="#p">Parent</a><div class="level1"><div class="wrapper-sub-menu"><ul class="sub-menu"><li id="c"><a href="#c">Enfant</a><div class="level1"><div class="wrapper-sub-menu"><ul class="sub-menu"><li><a href="#g">Petit enfant</a></li></ul></div></div></li></ul></div></div></li><li><a href="#other">Autre</a></li></ul></nav></div></header><button id="outside">Extérieur</button>';
     const evaluate = async expression => { const value = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true }); if (value.exceptionDetails) throw new Error(JSON.stringify(value.exceptionDetails)); return value.result.value; };
     await evaluate('document.body.innerHTML=' + JSON.stringify(html));
     await evaluate(`const viewport = document.createElement('meta'); viewport.name = 'viewport'; viewport.content = 'width=device-width, initial-scale=1'; document.head.append(viewport);`);
@@ -45,7 +45,7 @@ try {
     assert.equal(await evaluate('document.querySelector("#p>.level1").inert'), true);
     assert.equal(await evaluate(`document.querySelector('.btn-nav').getAttribute('aria-expanded')`), 'false');
     await evaluate(`document.querySelector('.btn-nav').click(); document.querySelector('#p>a').click();`);
-    assert.equal(await evaluate(`document.querySelector('#header-nav-subnav').classList.contains('is-nav-animating')`), false);
+    assert.equal(await evaluate(`document.querySelector('#header-nav-subnav').classList.contains('animating')`), false);
     await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
     await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
     const desktop = await evaluate(`(() => { const p=document.querySelector('#p'), w=p.querySelector('.level1'), s=w.querySelector('.wrapper-sub-menu>.sub-menu'); p.querySelector('a').focus(); const c=document.querySelector('#c'); c.querySelector('a').focus(); const n=c.querySelector('.level1'); return {open:p.classList.contains('is-submenu-open'), nestedOpen:c.classList.contains('is-submenu-open'), overflow:getComputedStyle(s).overflow, wrapperTransition:getComputedStyle(w).transitionDuration, subTransition:getComputedStyle(s).transitionDuration, height:w.getBoundingClientRect().height, nestedHeight:n.getBoundingClientRect().height, gap:w.getBoundingClientRect().top-p.getBoundingClientRect().bottom}; })()`);
@@ -76,14 +76,14 @@ try {
     assert.equal(await evaluate(`document.activeElement === document.querySelector('.btn-nav')`), true);
     assert.equal(await evaluate(`document.querySelector('#nav').hasAttribute('data-lenis-prevent')`), false);
     await evaluate(`new Promise(resolve=>setTimeout(resolve,350))`);
-    assert.equal(await evaluate(`document.querySelector('#header-nav-subnav').classList.contains('is-nav-animating')`), false);
+    assert.equal(await evaluate(`document.querySelector('#header-nav-subnav').classList.contains('animating')`), false);
     await evaluate(`document.querySelector('.btn-nav').click(); document.querySelector('#p>a').click();`);
     assert.equal(await evaluate(`document.querySelector('.btn-nav').getAttribute('aria-expanded')`), 'false');
     await evaluate(`document.querySelector('.btn-nav').click();`);
     await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
     await evaluate(`new Promise(resolve=>setTimeout(resolve,100))`);
     assert.equal(await evaluate(`document.querySelector('.btn-nav').getAttribute('aria-expanded')`), 'false');
-    assert.equal(await evaluate(`document.querySelector('#header-nav-subnav').classList.contains('is-nav-animating')`), false);
+    assert.equal(await evaluate(`document.querySelector('#header-nav-subnav').classList.contains('animating')`), false);
     assert.equal(await evaluate(`document.querySelector('#nav').hasAttribute('data-lenis-prevent')`), false);
     console.log('Header subnav browser: OK (desktop, nested levels, Escape, touch disclosure, mobile, reduced motion, idempotence)');
     console.log(JSON.stringify(desktop));

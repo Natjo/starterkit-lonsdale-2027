@@ -40,3 +40,7 @@ sont définies par `default_value` dans le groupe ACF et restent modifiables.
 
 - `component('title', [...])` ;
 - `component('text', [...])`.
+
+Le titre reçoit explicitement `title` et les éventuels `attributes` du payload.
+Son niveau `h1` et ses classes `title-1 hero-title` sont imposés par le hero ;
+les autres données du hero ne sont pas transmises au composant `title`.

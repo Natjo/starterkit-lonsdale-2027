@@ -8,7 +8,7 @@ common('header-nav');
 
     <?php while (have_posts()) : the_post(); ?>
         <article <?php post_class('testimonial-content'); ?>>
-            <?php get_template_part('template-parts/utils/dispatch-strates'); ?>
+            <?php dispatch_strates('strates'); ?>
         </article>
 
         <?php common('related'); ?>

@@ -43,10 +43,11 @@ try {
     };
     for (const name of ['header-nav', 'header-nav-subnav', 'header-nav-dropdown', 'header-nav-cta', 'header-nav-centered', 'header-nav-minimal', 'header-nav-search', 'header-nav-topbar', 'header-nav-commerce']) {
         await send('Emulation.setDeviceMetricsOverride', {width:390,height:844,deviceScaleFactor:1,mobile:true});
-        const html='<style>'+css+'</style><header id="'+name+'"><button class="btn-nav" id="burger">Menu</button><nav id="nav"><ul class="nav-menu header-nav-menu"><li><a id="first" href="#first">Premier</a></li><li><button disabled>Disabled</button><div inert><a href="#hidden">Hidden</a></div><a style="display:none" href="#hidden2">Hidden</a><button id="last">Dernier</button></li></ul></nav></header><button id="outside">Outside</button>';
+        const headerCss = readFileSync(directory + '/web/wp-content/themes/starterkit-lonsdale-2027/assets/css/common/' + name + '/' + name + '.css', 'utf8');
+        const html='<style>'+css+headerCss+'</style><header id="'+name+'"><button class="btn-nav" id="burger">Menu</button><div id="nav"><nav class="nav-main" aria-label="Navigation principale"><ul class="nav-menu menu"><li><a id="first" href="#first">Premier</a></li><li><button disabled>Disabled</button><div inert><a href="#hidden">Hidden</a></div><a style="display:none" href="#hidden2">Hidden</a><button id="last">Dernier</button></li></ul></nav></div></header><button id="outside">Outside</button>';
         await evaluate('document.body.innerHTML='+JSON.stringify(html));
         const source=readFileSync(directory+'/assets/common/'+name+'/'+name+'.js','utf8');
-        const end=source.includes('function HeaderScroll(root') ? source.indexOf('function HeaderScroll(root') : source.indexOf('export default function HeaderNav()');
+        const end=source.includes('function HeaderScroll(root') ? source.indexOf('function HeaderScroll(root') : source.indexOf('export default function HeaderNav(');
         const navigation=source.slice(source.indexOf('function Navigation(root'),end);
         await evaluate('{ const MOBILE_MEDIA='+JSON.stringify(name === 'header-nav-minimal' ? '(min-width: 0px)' : '(max-width: 767px)')+';'+navigation+'Navigation(document.getElementById('+JSON.stringify(name)+')); }');
         assert.equal(await evaluate('document.querySelector("#nav").inert'),true,name);
@@ -68,6 +69,14 @@ try {
         await key('Escape');
         assert.equal(await evaluate('document.activeElement.id'),'burger',name+' Escape return');
         assert.equal(await evaluate('document.querySelector("#nav").inert'),true,name+' closed');
+        if (name === 'header-nav') {
+            await send('Input.dispatchKeyEvent', {type:'keyDown',key:' ',code:'Space',windowsVirtualKeyCode:32,text:' '});
+            await send('Input.dispatchKeyEvent', {type:'keyUp',key:' ',code:'Space',windowsVirtualKeyCode:32});
+            await evaluate('new Promise(resolve=>setTimeout(resolve,100))');
+            assert.equal(await evaluate('document.activeElement.id'),'first',name+' native Space activation');
+            await key('Escape');
+            assert.equal(await evaluate('document.querySelector("#nav").inert'),true,name+' Space then Escape');
+        }
         // Empty navigation still traps focus and permits Escape.
         await evaluate('document.querySelector("#nav").innerHTML=""; document.querySelector("#burger").click()');
         await evaluate('new Promise(resolve=>setTimeout(resolve,100))');
@@ -87,8 +96,8 @@ try {
             assert.equal(await evaluate('document.activeElement.id'),'burger');
         }
         if (name === 'header-nav-centered') {
-            await evaluate(`(() => { const logo=document.createElement('a');logo.className='header-nav-logo';logo.textContent='Logo';document.querySelector('header').prepend(logo);const list=document.createElement('ul');list.className='header-nav-menu header-nav-menu-secondary';list.innerHTML='<li>Second menu</li>';document.querySelector('#nav').append(list); })()`);
-            assert.ok(await evaluate('(() => { const logo=document.querySelector(".header-nav-logo").getBoundingClientRect(); return Math.abs(logo.left+logo.width/2-window.innerWidth/2)<1; })()'), 'centered logo');
+            await evaluate(`(() => { const logo=document.createElement('a');logo.className='logo';logo.textContent='Logo';document.querySelector('header').prepend(logo);const list=document.createElement('ul');list.className='menu header-nav-menu-secondary';list.innerHTML='<li>Second menu</li>';const secondary=document.createElement('nav');secondary.className='nav-secondary';secondary.setAttribute('aria-label','Navigation secondaire');secondary.append(list);document.querySelector('#nav').append(secondary); })()`);
+            assert.ok(await evaluate('(() => { const logo=document.querySelector(".logo").getBoundingClientRect(); return Math.abs(logo.left+logo.width/2-window.innerWidth/2)<1; })()'), 'centered logo');
         }
         console.log(name+': mobile focus trap OK');
     }

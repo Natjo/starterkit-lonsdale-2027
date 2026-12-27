@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "card",
   "name": "page",
   "slug": "page",
@@ -23,6 +23,13 @@
   },
   "fields": [
     {
+      "name": "suptitle",
+      "label": "Surtitre",
+      "type": "text",
+      "required": false,
+      "default": "Lorem ipsum"
+    },
+    {
       "name": "title",
       "label": "Titre",
       "type": "text",
@@ -34,7 +41,27 @@
       "label": "Description",
       "type": "wysiwyg",
       "required": false,
-      "default": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>"
+      "default": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>",
+      "settings": {
+        "tabs": "all",
+        "toolbar": "basic",
+        "media_upload": 0,
+        "delay": 0
+      }
+    },
+    {
+      "name": "link",
+      "label": "Lien",
+      "type": "link",
+      "required": false,
+      "settings": {
+        "return_format": "array"
+      },
+      "default": {
+        "url": "/",
+        "title": "En savoir plus",
+        "target": ""
+      }
     }
   ]
 }

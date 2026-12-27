@@ -7,7 +7,7 @@ function Submenus(root) {
     root.classList.add('has-submenu-controls');
 
     const nav = root.querySelector('#nav');
-    const level1s = [...root.querySelectorAll('.nav-menu > li > .level1, .header-nav-menu > li > .level1')];
+    const level1s = [...root.querySelectorAll('.nav-menu > li > .level1, .menu > li > .level1')];
     const alignLevel1 = () => {
         if (!nav) return;
         const navRight = nav.getBoundingClientRect().right;
@@ -115,7 +115,7 @@ function Submenus(root) {
         if (!root.contains(event.target)) closeAll();
     });
     root.querySelector('.btn-nav')?.addEventListener('click', () => {
-        if (root.classList.contains('is-open')) closeAll();
+        if (root.classList.contains('open')) closeAll();
     });
     mobile.addEventListener('change', closeAll);
     reducedMotion.addEventListener('change', () => {
@@ -168,17 +168,17 @@ function Navigation(root) {
     };
     const setOpen = (open, animate = true) => {
         open = open && mobile.matches;
-        const changed = root.classList.contains('is-open') !== open;
+        const changed = root.classList.contains('open') !== open;
         if (!changed && animate) return;
         clearTimeout(transitionTimer);
         cancelAnimationFrame(focusFrame);
         focusFrame = 0;
-        root.classList.toggle('is-nav-animating', animate);
+        root.classList.toggle('animating', animate);
         if (animate) transitionTimer = window.setTimeout(() => {
-            root.classList.remove('is-nav-animating');
+            root.classList.remove('animating');
             transitionTimer = 0;
         }, 300);
-        root.classList.toggle('is-open', open);
+        root.classList.toggle('open', open);
         button.setAttribute('aria-expanded', String(open));
         nav.toggleAttribute('data-lenis-prevent', open);
         nav.inert = mobile.matches && !open;
@@ -187,10 +187,10 @@ function Navigation(root) {
             document.addEventListener('focusin', containFocus);
             focusFrame = requestAnimationFrame(() => {
                 focusFrame = 0;
-                if (!mobile.matches || !root.classList.contains('is-open')) return;
+                if (!mobile.matches || !root.classList.contains('open')) return;
                 focusFrame = requestAnimationFrame(() => {
                     focusFrame = 0;
-                    if (mobile.matches && root.classList.contains('is-open')) focusFirst();
+                    if (mobile.matches && root.classList.contains('open')) focusFirst();
                 });
             });
         } else {
@@ -202,14 +202,14 @@ function Navigation(root) {
             if (mobile.matches && nav.contains(document.activeElement)) button.focus({ preventScroll: true });
         }
     };
-    button.addEventListener('click', () => setOpen(!root.classList.contains('is-open')));
+    button.addEventListener('click', () => setOpen(!root.classList.contains('open')));
     button.addEventListener('keydown', (event) => {
         if (event.key !== 'Enter' || !mobile.matches) return;
         event.preventDefault();
-        if (!event.repeat) setOpen(!root.classList.contains('is-open'));
+        if (!event.repeat) setOpen(!root.classList.contains('open'));
     });
     nav.addEventListener('click', (event) => {
-        if (root.classList.contains('is-open') && event.target instanceof Element && event.target.closest('a')) setOpen(false);
+        if (root.classList.contains('open') && event.target instanceof Element && event.target.closest('a')) setOpen(false);
     });
     mobile.addEventListener('change', () => setOpen(false, false));
     setOpen(false, false);
@@ -238,20 +238,20 @@ function HeaderScroll(root, {
         setClass(document.documentElement, 'has-compact-header', compact);
 
         if (!hideOnScroll) {
-            setClass(root, 'is-hidden', false);
+            setClass(root, 'hidden', false);
             return;
         }
 
         if (
             scrollY <= scrollThreshold
-            || root.classList.contains('is-open')
+            || root.classList.contains('open')
             || root.contains(document.activeElement)
         ) {
-            setClass(root, 'is-hidden', false);
+            setClass(root, 'hidden', false);
         } else if (scrollY > previousScrollY) {
-            setClass(root, 'is-hidden', true);
+            setClass(root, 'hidden', true);
         } else if (scrollY < previousScrollY) {
-            setClass(root, 'is-hidden', false);
+            setClass(root, 'hidden', false);
         }
 
         previousScrollY = scrollY;
@@ -267,7 +267,7 @@ function HeaderScroll(root, {
     }
     if (hideOnScroll) {
         root.addEventListener('focusin', () => {
-            setClass(root, 'is-hidden', false);
+            setClass(root, 'hidden', false);
         });
     }
     update();
@@ -275,7 +275,7 @@ function HeaderScroll(root, {
     const enableTransitions = () => {
         requestAnimationFrame(() => {
             requestAnimationFrame(() => {
-                setClass(root, 'is-scroll-ready', true);
+                setClass(root, 'scroll-ready', true);
             });
         });
     };

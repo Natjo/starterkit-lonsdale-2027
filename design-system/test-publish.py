@@ -1,5 +1,6 @@
 """Publication contract against a temporary local remote, never GitHub."""
 import importlib.util
+import json
 import pathlib
 import subprocess
 import tempfile
@@ -20,10 +21,14 @@ with tempfile.TemporaryDirectory(prefix='test-ds-publish-') as temporary:
     (export/'manifest.json').write_text('{"version":1}')
     (export/'design-system/components/index.html').write_text('<link href="/wp-content/style.css"><a href="/design-system/styles/">Styles</a>')
     (export/'wp-content/style.css').write_text('style')
+    (export/'design-system/common').mkdir()
+    (export/'design-system/common/previews.json').write_text(json.dumps({'header': {'key': '<header><link href="/wp-content/header.css"><a href="/design-system/common/">Demo</a></header>'}}))
     assert module.publish(export,str(remote),identity,base_path='/Design-system')
     assert '/Design-system/components/' in git(remote,'show','main:index.html')
     assert '/Design-system/wp-content/style.css' in git(remote,'show','main:components/index.html')
     assert '/Design-system/styles/' in git(remote,'show','main:components/index.html')
+    assert '/Design-system/wp-content/header.css' in git(remote,'show','main:common/previews.json')
+    assert '/Design-system/common/' in git(remote,'show','main:common/previews.json')
     assert not any(path.startswith('design-system/') for path in git(remote,'ls-tree','-r','--name-only','main').splitlines())
     assert git(remote,'show','main:.nojekyll')==''
     first=git(remote,'rev-parse','main')

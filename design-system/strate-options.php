@@ -15,13 +15,69 @@ function theme_design_system_strate_payload(string $slug, array $payload): array
     return $payload;
 }
 
+/** Champs spécifiques explicitement exposés par le manifeste, sans inférer leur effet. */
+function theme_design_system_strate_controls(string $slug): array
+{
+    $definition = theme_design_system_catalogue()['strates'][$slug] ?? [];
+    $controls = $definition['designSystem']['controls'] ?? [];
+    if (!is_array($controls) || $controls === []) return [];
+    $directory = get_template_directory() . '/acf-json/';
+    $path = $directory . 'group_forge_strate_definition_' . $slug . '.json';
+    if (is_file($path)) {
+        $document = is_readable($path) ? json_decode(file_get_contents($path), true) : [];
+        $fields = $document['fields'] ?? [];
+    } else {
+        $fields = $definition['fields'] ?? [];
+        $path = $directory . 'group_strates.json';
+        $document = is_readable($path) ? json_decode(file_get_contents($path), true) : [];
+        foreach ($document['fields'] ?? [] as $field) {
+            foreach ($field['layouts'] ?? [] as $layout) {
+                if (($layout['name'] ?? '') === $slug) { $fields = $layout['sub_fields'] ?? []; break 2; }
+            }
+        }
+    }
+    $result = [];
+    $classes = [];
+    foreach ($controls as $path => $control) {
+        $class = is_array($control) ? ($control['class'] ?? null) : null;
+        if (!is_string($path) || !preg_match('/^[a-z0-9_-]+(?:\.[a-z0-9_-]+)*$/i', $path)
+            || !is_string($class) || !preg_match('/^[a-z_][a-z0-9_-]*$/i', $class) || isset($classes[$class])) continue;
+        $items = $fields;
+        $field = null;
+        foreach (explode('.', $path) as $part) {
+            $field = null;
+            foreach (is_array($items) ? $items : [] as $candidate) {
+                if (is_array($candidate) && ($candidate['name'] ?? '') === $part) { $field = $candidate; break; }
+            }
+            $items = $field['sub_fields'] ?? $field['children'] ?? [];
+        }
+        if (($field['type'] ?? '') !== 'true_false') continue;
+        $classes[$class] = true;
+        $result[] = ['path' => $path, 'class' => $class, 'type' => 'true_false',
+            'label' => $field['label'] ?? $path, 'default' => $field['default_value'] ?? $field['default'] ?? false];
+    }
+    return $result;
+}
+
 /** Contrôles locaux du Design system, alimentés par le groupe ACF des options. */
 function theme_design_system_strate_options(string $module, array $payload): void
 {
-    static $fields = null;
-    if ($fields === null) {
-        $path = get_template_directory() . '/acf-json/group_strates_options.json';
+    static $cache = [];
+    if (!preg_match('/^strate-([a-z0-9_-]+)$/i', $module, $matches)) return;
+    if (!array_key_exists($module, $cache)) {
+        $directory = get_template_directory() . '/acf-json/';
+        $definition = $directory . 'group_forge_strate_definition_' . $matches[1] . '.json';
+        // Generated sites inline the enabled options in each clone definition.
+        // An existing definition without options must not fall back to all options.
+        $path = is_file($definition) ? $definition : $directory . 'group_strates_options.json';
         $group = is_readable($path) ? json_decode(file_get_contents($path), true) : [];
+        $items = [];
+        foreach (is_array($group['fields'] ?? null) ? $group['fields'] : [] as $field) {
+            if (is_array($field) && ($field['name'] ?? '') === 'options' && ($field['type'] ?? '') === 'group') {
+                $items = is_array($field['sub_fields'] ?? null) ? $field['sub_fields'] : [];
+                break;
+            }
+        }
         $fields = [];
         $flatten = static function (array $items, string $path = '') use (&$flatten, &$fields): void {
             foreach ($items as $field) {
@@ -29,8 +85,8 @@ function theme_design_system_strate_options(string $module, array $payload): voi
                 $name = $field['name'];
                 $key = $path !== '' ? $path . '.' . $name : $name;
                 $title = trim((string) ($field['label'] ?? ''));
-                if ($field['type'] === 'group') {
-                    $flatten($field['sub_fields'] ?? [], $key);
+                if (($field['type'] ?? '') === 'group') {
+                    $flatten(is_array($field['sub_fields'] ?? null) ? $field['sub_fields'] : [], $key);
                 } elseif (in_array($field['type'] ?? '', ['select', 'true_false'], true)) {
                     $fields[] = [
                         'path' => $key,
@@ -42,20 +98,24 @@ function theme_design_system_strate_options(string $module, array $payload): voi
                 }
             }
         };
-        $flatten(is_array($group) ? ($group['fields'][0]['sub_fields'] ?? []) : []);
+        $flatten($items);
+        $cache[$module] = $fields;
     }
+    $fields = array_merge(theme_design_system_strate_controls($matches[1]), $cache[$module]);
     if ($fields === []) return;
 
     $options = is_array($payload['options'] ?? null) ? $payload['options'] : [];
     ?>
     <form class="design-system-strate-options" id="options-<?= esc_attr($module) ?>" data-design-system-strate-options aria-label="Options de strate" novalidate>
-        <?php foreach (['container' => 'Conteneur', 'margin' => 'Marges', 'background' => 'Background'] as $group => $label) : ?>
+        <?php foreach (['strate' => 'Options de la strate', 'container' => 'Conteneur', 'margin' => 'Marges', 'background' => 'Background'] as $group => $label) :
+            if (!array_filter($fields, static fn(array $field): bool => (isset($field['class']) ? 'strate' : explode('.', $field['path'])[0]) === $group)) continue;
+        ?>
         <section class="design-system-strate-options-group" aria-labelledby="options-<?= esc_attr($module . '-' . $group) ?>">
             <h3 id="options-<?= esc_attr($module . '-' . $group) ?>"><?= esc_html($label) ?></h3>
             <div class="design-system-strate-options-grid">
             <?php foreach ($fields as $field) :
-                if (explode('.', $field['path'])[0] !== $group) continue;
-                $value = $options;
+                if ((isset($field['class']) ? 'strate' : explode('.', $field['path'])[0]) !== $group) continue;
+                $value = isset($field['class']) ? $payload : $options;
                 foreach (explode('.', $field['path']) as $part) {
                     $value = is_array($value) && array_key_exists($part, $value) ? $value[$part] : null;
                 }
@@ -72,7 +132,7 @@ function theme_design_system_strate_options(string $module, array $payload): voi
                             <?php endforeach; ?>
                         </select>
                     <?php elseif ($field['type'] === 'true_false') : ?>
-                        <input type="checkbox" data-strate-option="<?= esc_attr($field['path']) ?>"<?= !empty($value) ? ' checked' : '' ?>>
+                        <input type="checkbox" <?php if (isset($field['class'])) : ?>data-strate-field="<?= esc_attr($field['path']) ?>" data-strate-class="<?= esc_attr($field['class']) ?>"<?php else : ?>data-strate-option="<?= esc_attr($field['path']) ?>"<?php endif; ?><?= !empty($value) ? ' checked' : '' ?>>
                     <?php endif; ?>
                 </label>
             <?php endforeach; ?>

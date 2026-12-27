@@ -83,6 +83,7 @@ foreach (['components', 'cards', 'strates', 'heros'] as $family_name) {
             theme_design_system_project_defaults($definition['fields'] ?? [])
         );
         $values = theme_design_system_merge_defaults($values, $defaults);
+        if ($family_name === 'cards' && $slug === 'news') $values = array_intersect_key($values, array_flip(['date', 'title', 'text', 'image', 'link']));
         $project_examples[$family_name][$slug] = theme_design_system_project_urls($family_name === 'components' ? array_replace($base, $values) : $values);
     }
 }

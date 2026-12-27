@@ -11,6 +11,14 @@
             "required": 0,
             "sub_fields": [
                 {
+                    "key": "field_card_page_suptitle",
+                    "name": "suptitle",
+                    "label": "Surtitre",
+                    "type": "text",
+                    "required": 0,
+                    "default_value": "Lorem ipsum"
+                },
+                {
                     "key": "field_card_page_title",
                     "label": "Titre",
                     "name": "title",
@@ -30,6 +38,14 @@
                     "toolbar": "basic",
                     "media_upload": 0,
                     "delay": 0
+                },
+                {
+                    "key": "field_card_page_link",
+                    "name": "link",
+                    "label": "Lien",
+                    "type": "link",
+                    "required": 0,
+                    "return_format": "array"
                 }
             ]
         }
@@ -50,5 +66,5 @@
     "instruction_placement": "label",
     "active": true,
     "show_in_rest": 0,
-    "modified": 1794064359
+    "modified": 1798019528
 }

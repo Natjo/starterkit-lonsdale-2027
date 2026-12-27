@@ -6,7 +6,7 @@
  */
 
 $fields = theme_get_fields();
-$anchor_items = theme_get_strate_anchor_items($fields['strates'] ?? []);
+$anchor_items = theme_get_strate_anchor_items(theme_get_strates('strates'));
 
 get_header();
 common('header-nav');
@@ -24,7 +24,7 @@ common('header-nav');
         </div>
 
         <div class="main-content">
-            <?php get_template_part('template-parts/utils/dispatch-strates'); ?>
+            <?php dispatch_strates('strates'); ?>
         </div>
     </div>
 </main>

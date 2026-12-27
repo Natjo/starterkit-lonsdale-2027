@@ -65,6 +65,20 @@ for identity, (manifest, data) in entries.items():
                 valid = name in custom
             if not valid:
                 errors.append(f'Dépendance absente : {identity} → {family}/{name}')
+# News has the same editorial contract in Forge's manifest and WordPress ACF.
+news = entries[('card', 'news')][1]['fields']
+news_acf = json.loads((THEME / 'acf-json/group_card_news.json').read_text())['fields'][0]['sub_fields']
+expected = ['date', 'title', 'text', 'image', 'link']
+if [field['name'] for field in news] != expected or [field['name'] for field in news_acf] != expected:
+    errors.append('Card News : les cinq champs Forge et ACF ne correspondent pas.')
+if [field['type'] for field in news] != [field['type'] for field in news_acf]:
+    errors.append('Card News : les types Forge et ACF ne correspondent pas.')
+if news_acf[0].get('return_format') != 'Y-m-d' or news_acf[3].get('return_format') != 'id':
+    errors.append('Card News : formats date/image invalides.')
+page_fields = entries[('card', 'page')][1]['fields']
+page_acf = json.loads((THEME / 'acf-json/group_card_page.json').read_text())['fields'][0]['sub_fields']
+if [field['name'] for field in page_fields] != ['suptitle', 'title', 'text', 'link'] or [(f['name'], f['type']) for f in page_fields] != [(f['name'], f['type']) for f in page_acf]:
+    errors.append('Card Page : champs Forge et ACF incohérents.')
 if errors:
     raise SystemExit('\n'.join(errors))
 print(f'Catalogue : {len(entries)} manifestes, templates, sources déclarées, dépendances et liens README validés.')

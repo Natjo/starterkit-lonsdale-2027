@@ -66,22 +66,22 @@ assert.deepEqual(compact.mutations.filter(([, name]) => name === 'has-compact-he
 
 const hidden = fixture({ hideOnScroll: true, compactOnScroll: false, threshold: 100 });
 hidden.scroll(200);
-assert.equal(hidden.root.classList.contains('is-hidden'), true);
+assert.equal(hidden.root.classList.contains('hidden'), true);
 const hiddenBefore = hidden.mutations.length;
 hidden.scroll(240);
 assert.equal(hidden.mutations.length, hiddenBefore);
 hidden.scroll(180);
-assert.equal(hidden.root.classList.contains('is-hidden'), false);
+assert.equal(hidden.root.classList.contains('hidden'), false);
 hidden.scroll(250);
 hidden.document.activeElement = hidden.root;
 hidden.focusListeners.get('focusin')();
-assert.equal(hidden.root.classList.contains('is-hidden'), false);
+assert.equal(hidden.root.classList.contains('hidden'), false);
 hidden.scroll(300);
-assert.equal(hidden.root.classList.contains('is-hidden'), false);
+assert.equal(hidden.root.classList.contains('hidden'), false);
 hidden.document.activeElement = null;
 hidden.scroll(350);
-assert.equal(hidden.root.classList.contains('is-hidden'), true);
+assert.equal(hidden.root.classList.contains('hidden'), true);
 hidden.scroll(20);
-assert.equal(hidden.root.classList.contains('is-hidden'), false);
+assert.equal(hidden.root.classList.contains('hidden'), false);
 
 console.log('Header subnav scroll: OK (disabled options, state changes only, passive RAF, direction, focus)');

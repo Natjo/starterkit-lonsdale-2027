@@ -10,5 +10,4 @@
                 <a href="<?= esc_url(forge_ds_page($entry['slug'])) ?>"<?= $key === $design_system_family ? ' aria-current="page"' : '' ?>><?= esc_html($entry['label']) ?></a>
             <?php endforeach; ?>
         </nav>
-        <?= $design_system_header_controls ?? '' ?>
     </header>

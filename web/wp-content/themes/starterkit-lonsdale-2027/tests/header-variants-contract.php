@@ -10,6 +10,8 @@ function sanitize_class_list(mixed $value): string {
 }
 function get_template_directory(): string { return dirname(__DIR__); }
 function wp_date(string $format): string { return date($format); }
+$queued_assets = [];
+function theme_queue_module_assets(string $path): void { $GLOBALS['queued_assets'][] = $path; }
 
 $menus = ['menu-header' => 1, 'menu-header-cta' => 2, 'menu-secondary' => 3, 'menu-header-utility' => 4, 'menu-header-tools' => 5];
 $action_items = [];
@@ -27,9 +29,14 @@ function wp_get_nav_menu_items(int $id): array|false { return $GLOBALS['action_i
 function get_search_query(): string { return ''; }
 function wp_nav_menu(array $args): void {
     $GLOBALS['menu_calls'][] = $args;
+    if (($args['container'] ?? false) === 'nav') echo '<nav class="' . esc_attr($args['container_class']) . '" aria-label="' . esc_attr($args['container_aria_label']) . '">';
     echo '<ul class="' . esc_attr($args['menu_class']) . '"><li><a href="/page/">Page</a></li></ul>';
+    if (($args['container'] ?? false) === 'nav') echo '</nav>';
 }
-function component(string $name, array $params): void { $GLOBALS['component_calls'][] = [$name, $params]; }
+function component(string $name, array $params): void {
+    $GLOBALS['component_calls'][] = [$name, $params];
+    if ($name === 'search') echo '<form role="search"><input type="search"></form>';
+}
 function check(bool $value, string $message): void { if (!$value) throw new RuntimeException($message); }
 function render_header(string $name, array $args = []): string {
     $GLOBALS['menu_calls'] = $GLOBALS['component_calls'] = [];
@@ -42,7 +49,7 @@ foreach (['header-nav', 'header-nav-cta', 'header-nav-centered', 'header-nav-min
     check(substr_count($html, 'id="nav"') === 1, "$name must have one navigation panel");
     check(str_contains($html, 'aria-controls="nav"'), "$name burger controls the panel");
     foreach ($menu_calls as $call) check($call['depth'] === 1, "$name renders only the first level");
-    if (in_array($name, ['header-nav-cta', 'header-nav-centered', 'header-nav-minimal'], true)) {
+    if (in_array($name, ['header-nav', 'header-nav-cta', 'header-nav-centered', 'header-nav-minimal'], true)) {
         check(!in_array('search', array_column($component_calls, 0), true), "$name must not render a search field");
     }
     if (in_array($name, ['header-nav-search', 'header-nav-topbar', 'header-nav-commerce'], true)) {
@@ -97,3 +104,32 @@ $GLOBALS['theme_header_preview']['search'] = false;
 render_header('header-nav');
 check(!in_array('search', array_column($component_calls, 0), true), 'Header configuration alone controls search visibility');
 unset($GLOBALS['theme_header_preview']);
+
+foreach (['simple' => 'header-nav', 'dropdown' => 'header-nav-dropdown', 'mega' => 'header-nav-mega', 'mega-columns' => 'header-nav-mega'] as $navigation => $name) {
+    $queued_assets = [];
+    $GLOBALS['theme_header_preview'] = ['navigation' => $navigation];
+    render_header('header-nav');
+    check($queued_assets === ["common/{$name}/{$name}"], "$navigation preview loads only its own stylesheet");
+}
+unset($GLOBALS['theme_header_preview']);
+echo "Header preview styles: selected navigation verified.\n";
+
+foreach (['header-nav', 'header-nav-cta', 'header-nav-centered', 'header-nav-minimal', 'header-nav-search', 'header-nav-topbar', 'header-nav-commerce', 'header-nav-subnav', 'header-nav-dropdown', 'header-nav-mega'] as $name) {
+    $html = render_header($name);
+    check(str_contains($html, '<div id="nav">'), "$name uses a neutral responsive panel");
+    check(!str_contains($html, '<nav id="nav"'), "$name panel is not a navigation landmark");
+    $document = new DOMDocument();
+    $previous_errors = libxml_use_internal_errors(true);
+    $document->loadHTML($html);
+    libxml_clear_errors();
+    libxml_use_internal_errors($previous_errors);
+    $xpath = new DOMXPath($document);
+    check($xpath->query('//div[@id="nav"]/nav[@class="nav-main" and @aria-label="Navigation principale"]')->length === 1, "$name labels its main navigation");
+    check($xpath->query('//div[@id="nav"]//nav//form')->length === 0, "$name keeps search outside navigation landmarks");
+}
+$GLOBALS['theme_header_preview'] = ['navigation' => 'simple', 'search' => true];
+$html = render_header('header-nav');
+check(str_contains($html, '<div id="nav">'), 'Configurable preview uses a neutral panel');
+check(str_contains($html, '</nav>') && str_contains($html, '<form role="search">'), 'Configurable preview separates links and search');
+unset($GLOBALS['theme_header_preview']);
+echo "Header landmarks: neutral panels, named navigations, search outside navigation verified.\n";

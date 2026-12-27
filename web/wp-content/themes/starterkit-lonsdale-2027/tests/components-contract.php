@@ -305,6 +305,7 @@ function get_fields(mixed $post_id = null, bool $format_value = true): array|fal
 
 function get_field(string $selector, mixed $post_id = null): mixed
 {
+    if (isset($GLOBALS['dispatch_field_values'][$post_id][$selector])) return $GLOBALS['dispatch_field_values'][$post_id][$selector];
     if ($selector === 'prefooter' && $post_id === 'option') return $GLOBALS['common_options_fixture'] ?? false;
     if ($selector !== 'hero-post' || !is_int($post_id) || $post_id <= 0) {
         return false;
@@ -378,6 +379,7 @@ function locate_template(string|array $template_names, bool $load = false, bool 
 function get_template_part(string $slug, ?string $name = null, array $args = []): ?bool
 {
     global $loaded_templates, $query_vars, $rendering_component_fixture;
+    if (str_starts_with($slug, 'template-parts/strates/')) $GLOBALS['dispatched_strate_payloads'][] = [$slug, $query_vars['template_args'] ?? []];
     $loaded_templates[] = $slug;
     $GLOBALS['template_part_arguments'][$slug] = $args;
 
@@ -408,6 +410,7 @@ function add_filter(mixed ...$args): void
 
 function apply_filters(string $hook_name, mixed $value, mixed ...$args): mixed
 {
+    if ($hook_name === 'theme_strate_group_field') return $GLOBALS['dispatch_group_aliases'][$value] ?? $value;
     if ($hook_name === 'theme_card_field_map') {
         return $GLOBALS['card_field_map_by_type'][$args[0] ?? ''] ?? [];
     }
@@ -1374,9 +1377,22 @@ $custom_card = $render_card('news', [
 ]);
 $assert_contains('Card accepte un contenu associatif personnalisé', 'Contenu personnalisé', $custom_card);
 $assert_contains('Card rend son image en cover', '<picture class="picture cover card-image">', $custom_card);
+$explicit_news = $render_card('news', ['date' => '22 juillet 2026', 'datetime' => '2026-07-22', 'title' => 'Date explicite']);
+$assert_contains('News accepte datetime hors ACF', 'datetime="2026-07-22"', $explicit_news);
 $post_card = $render_card('news', 101);
 $assert_contains('Card charge les champs ACF depuis un ID', 'Titre WordPress 101', $post_card);
 $assert_contains('Card transmet le post_id normalisé au template', 'Extrait 101', $post_card);
+$assert_contains('News par ID conserve un datetime fiable', 'datetime="2026-07-20"', $post_card);
+$assert_contains('News par ID accepte une surcharge datetime explicite', 'datetime="1900-01-01"', $render_card('news', ['post_id' => 101, 'datetime' => '1900-01-01']));
+$post_types_by_id[99101] = 'news';
+$card_fields_by_id[99101] = ['date' => '2026-08-03', 'title' => 'Titre Card News', 'text' => '<p>Résumé Card News</p>', 'image' => 321, 'link' => ['url' => '/news-custom/', 'title' => 'Lire', 'target' => '_blank']];
+$canonical_news = $render_card('news', 99101);
+$assert_contains('News lit le titre dans le groupe Card', 'Titre Card News', $canonical_news);
+$assert_contains('News lit le texte dans le groupe Card', 'Résumé Card News', $canonical_news);
+$assert_contains('News lit la date dans le groupe Card', 'datetime="2026-08-03"', $canonical_news);
+$assert_contains('News lit le lien dans le groupe Card', 'href="/news-custom/"', $canonical_news);
+$assert_contains('News sécurise le lien contribué', 'rel="noopener noreferrer"', $canonical_news);
+
 $overridden_post_card = $render_card('news', [
     'post_id' => 102,
     'title' => 'Titre surchargé',
@@ -1389,8 +1405,12 @@ $assert_same('Card refuse un ID sous forme de chaîne', '', $render_card('news',
 $assert_same('Card refuse un tableau positionnel', '', $render_card('news', ['Ancien contenu']));
 $assert_same('Card refuse un tableau vide', '', $render_card('news', []));
 
+$GLOBALS['lsd_thumb_calls'] = [];
+$project_date_card = $render_card('project', ['title' => 'Projet daté', 'date' => '22 juillet 2026', 'datetime' => '2026-07-22', 'image' => 321, 'image_size' => 'invalid']);
+$assert_contains('Project accepte datetime en argument PHP', 'datetime="2026-07-22"', $project_date_card);
+$assert_same('Project fixe sa taille d’image dans le template', 'large', $GLOBALS['lsd_thumb_calls'][0][1] ?? null);
 $page_card = $render_card('page', [
-    'type' => 'Page',
+    'suptitle' => 'Page',
     'title' => 'À propos',
     'text' => '<p>Présentation de la page.</p>',
     'link' => [
@@ -3460,6 +3480,23 @@ try {
 } finally {
     restore_error_handler();
 }
+
+$queried_object_id = 89010;
+$business_fields_by_id[$queried_object_id] = [
+    'strates' => [['acf_fc_layout' => 'text', 'text' => '<p>Groupe par défaut</p>']],
+    'editorial' => [['acf_fc_layout' => 'text', 'text' => '<p>Groupe éditorial choisi</p>']],
+];
+$assert_same('Le lecteur de strates cible le groupe demandé', $business_fields_by_id[$queried_object_id]['editorial'], theme_get_strates('editorial'));
+$assert_same('Un nom de groupe invalide est ignoré', [], theme_get_strates('../editorial'));
+$GLOBALS['dispatched_strate_payloads'] = [];
+dispatch_strates('editorial');
+$assert_same('Le dispatch nommé rend seulement le groupe choisi', [
+    ['template-parts/strates/strate-text', $business_fields_by_id[$queried_object_id]['editorial'][0]],
+], $GLOBALS['dispatched_strate_payloads']);
+$GLOBALS['dispatch_group_aliases'] = ['homepage' => 'field_forge_strate_group_homepage'];
+$GLOBALS['dispatch_field_values'][$queried_object_id]['field_forge_strate_group_homepage'] = $business_fields_by_id[$queried_object_id]['editorial'];
+$assert_same('Un alias de groupe lit la clé flexible correspondante', $business_fields_by_id[$queried_object_id]['editorial'], theme_get_strates('homepage'));
+unset($GLOBALS['dispatch_group_aliases'], $GLOBALS['dispatch_field_values']);
 
 $popover = $render('popover', [
     'id' => 'demo-popover', 'label' => '<Informations>',

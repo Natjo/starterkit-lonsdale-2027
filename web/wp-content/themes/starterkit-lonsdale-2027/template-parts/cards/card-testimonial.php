@@ -13,7 +13,7 @@ if ($quote === '') return;
     <?php component('quote', [
         'quote' => $quote,
         'image' => $args['image'] ?? null,
-        'image_size' => $args['image_size'] ?? 'full',
+        'image_size' => 'full',
         'author' => $args['author'] ?? '',
         'source' => $args['source'] ?? '',
     ]); ?>

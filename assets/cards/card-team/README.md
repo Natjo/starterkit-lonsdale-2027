@@ -7,13 +7,14 @@ card('team', [
     'title' => 'Jane Doe',
     'text' => '<p>Creative director</p>',
     'image' => 123,
-    'image_size' => 'large',
     'link' => ['url' => '/team/jane-doe/', 'title' => 'Jane Doe'],
 ]);
 ```
 
-`link.url` transforme le contenu de la card en lien. `title`, `text`, `image`
-et `image_size` sont transmis aux composants correspondants.
+`link.url` transforme le contenu de la card en lien. `title`, `text` et `image`
+sont transmis aux composants correspondants. La taille d’image est fixée à
+`large` dans le template ; `image_size` ne fait plus partie du payload ni des
+champs Forge.
 
 ## Contribution WordPress
 

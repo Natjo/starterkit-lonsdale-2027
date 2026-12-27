@@ -42,3 +42,6 @@ Cette option ne change pas le segment `/page/` du routage des URLs propres.
 Le CPT Team désactive son archive native. Sa page `/team/` utilise
 `template-hub.php` avec la méta `hub_post_type = team`, pour afficher les cards
 Team avec la pagination du Hub.
+
+Le rendu des sections utilise `dispatch_strates('strates')`. Forge peut affecter
+un autre groupe au modèle et remplacer cet argument lors de la création.

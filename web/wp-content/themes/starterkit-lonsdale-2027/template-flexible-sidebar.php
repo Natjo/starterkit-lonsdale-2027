@@ -16,7 +16,7 @@ common('header-nav');
         <aside class="main-sidebar"></aside>
 
         <div class="main-content">
-            <?php get_template_part('template-parts/utils/dispatch-strates'); ?>
+            <?php dispatch_strates('strates'); ?>
         </div>
     </div>
 </main>

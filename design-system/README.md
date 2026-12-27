@@ -146,7 +146,8 @@ avec des URLs comme `/starterkit-lonsdale-2027/styles/` ou `/starterkit-lonsdale
 
 Ces dossiers sont ignorés par Git. Ne pas modifier `docs/` ou `dist/` à la main.
 L’export ne contient ni la base ni les uploads privés. Les contrôles Common
-nécessitant un rendu PHP sont figés dans l’export ; les interactions côté
+utilisent des fragments HTML prérendus dans `common/previews.json` : les sélecteurs
+et options du header et du footer restent interactifs sans serveur PHP. Les interactions côté
 navigateur restent disponibles.
 
 ## Forge
@@ -171,3 +172,70 @@ Les sources restent sur la branche de développement du starter. La branche
 Dans Heroes et Cards, la version du manifeste est intégrée au titre de section et alignée
 à droite. Dans Strates, elle termine la toolbar, après les boutons Options/README,
 et s’aligne tout à droite.
+
+Les contrôles Options des strates lisent les champs `options` de chaque
+définition ACF clonée dans les sites Forge (`group_forge_strate_definition_*`).
+Seules les options réellement disponibles pour cette strate sont proposées.
+Dans le starter, sans définition clonée, le groupe commun
+`group_strates_options.json` reste la source. Une définition sans options
+ne reprend pas les réglages globaux.
+
+## Options propres à une strate
+
+Le manifeste déclare explicitement les champs ACF à exposer et leur classe :
+
+```json
+"designSystem": {
+  "controls": {
+    "reverse": { "class": "reverse" },
+    "center": { "class": "center" }
+  }
+}
+```
+
+La première version prend en charge les champs ACF `true_false`, y compris un
+chemin de groupe tel que `layout.reverse`. Le libellé et le défaut sont lus
+dans la définition ACF de la strate (clone Forge ou layout du starter) ; le
+payload de démonstration garde la priorité pour la case initiale. Un champ
+absent, un autre type ou une classe invalide est ignoré. Une même classe ne
+peut être pilotée que par un contrôle. Les contrôles apparaissent avant les
+options communes, dans « Options de la strate ».
+
+Les changements basculent uniquement les classes déclarées. Ils ne modifient
+ni les fichiers du site, ni les contributions ACF, ni les instances JavaScript
+de l’exemple. Réinitialiser restaure les cases et les classes initiales, et les
+réglages non exposés restent intacts. Une option nécessitant un nouveau HTML ou
+une réhydratation n’est pas prise en charge par ce mécanisme de classes.
+
+Régénérer la documentation (`make docs` ou « Mettre à jour » dans Forge) après
+modification du manifeste. Vérifications :
+
+```bash
+php tests/design-system-strate-options-contract.php
+node tests/design-system-strate-options-browser-contract.mjs
+```
+
+### Contrôle de l’export Common
+
+L’export prérend séparément 32 configurations de navigation et 72 de footer.
+Les requêtes sont limitées à quatre en parallèle. Le navigateur charge une fois
+`common/previews.json`, puis réutilise le même remplacement de région et la même
+hydratation que les aperçus PHP locaux. Le préfixe GitHub Pages est appliqué aux
+liens contenus dans ces fragments lors de la publication.
+
+Après un export, servir `dist/` avec un serveur HTTP local puis lancer
+`DS_PREVIEW_URL=http://127.0.0.1:18764 node tests/design-system-common-preview-browser-contract.mjs`
+depuis la racine du dépôt. Le contrat vérifie le clic sur le sélecteur, les
+changements de navigation et footer, les options et l’isolation des CSS.
+
+Les aperçus de header fournissent temporairement une action « Nous contacter »
+et des liens secondaires « À propos / Contact » lorsque les menus WordPress
+correspondants sont absents ou vides. Les menus renseignés restent prioritaires.
+Ces exemples utilisent des filtres retirés après le rendu et ne créent aucune
+donnée en base. L’export refuse un aperçu dont une option activée est absente.
+
+Dans Common, les contrôles Header Nav précèdent l’article et les contrôles Footer
+le suivent dans `.forge-common-main`. Un seul formulaire englobe ces deux groupes
+et le contenu de démonstration ; les aperçus du header et du footer restent
+à l’extérieur du formulaire pour que leurs recherches conservent leurs propres
+formulaires. L’introduction ne contient plus ces contrôles.

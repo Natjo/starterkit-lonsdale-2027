@@ -16,6 +16,9 @@ Un module sans `version` reste compatible et est affiché comme non versionné.
 
 ## Modules optionnels
 
+- [`gestureObserver`](gestureObserver/README.md) : intentions verticales
+  molette/trackpad, tactile et clavier pour une section à navigation contrôlée.
+
 - [`reveal`](reveal/README.md) : apparitions explicites, par lignes/caractères,
   avec `initReveal(root)` et une dépendance à `splitText`.
 - [`masonry`](masonry/README.md) : placement en deux colonnes, avec

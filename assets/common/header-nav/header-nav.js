@@ -5,7 +5,7 @@ function Navigation(root, signal) {
     const nav = root.querySelector('#nav');
     if (!button || !nav) return;
 
-    const mobile = window.matchMedia(root.classList.contains('header-layout-minimal') ? '(min-width: 0px)' : MOBILE_MEDIA);
+    const mobile = window.matchMedia(MOBILE_MEDIA);
     const originalTabindex = nav.getAttribute('tabindex');
     let transitionTimer = 0;
     let focusFrame = 0;
@@ -41,17 +41,17 @@ function Navigation(root, signal) {
     };
     const setOpen = (open, animate = true) => {
         open = open && mobile.matches;
-        const changed = root.classList.contains('is-open') !== open;
+        const changed = root.classList.contains('open') !== open;
         if (!changed && animate) return;
         clearTimeout(transitionTimer);
         cancelAnimationFrame(focusFrame);
         focusFrame = 0;
-        root.classList.toggle('is-nav-animating', animate);
+        root.classList.toggle('animating', animate);
         if (animate) transitionTimer = window.setTimeout(() => {
-            root.classList.remove('is-nav-animating');
+            root.classList.remove('animating');
             transitionTimer = 0;
         }, 300);
-        root.classList.toggle('is-open', open);
+        root.classList.toggle('open', open);
         button.setAttribute('aria-expanded', String(open));
         nav.toggleAttribute('data-lenis-prevent', open);
         nav.inert = mobile.matches && !open;
@@ -60,10 +60,10 @@ function Navigation(root, signal) {
             document.addEventListener('focusin', containFocus, { signal });
             focusFrame = requestAnimationFrame(() => {
                 focusFrame = 0;
-                if (!mobile.matches || !root.classList.contains('is-open')) return;
+                if (!mobile.matches || !root.classList.contains('open')) return;
                 focusFrame = requestAnimationFrame(() => {
                     focusFrame = 0;
-                    if (mobile.matches && root.classList.contains('is-open')) focusFirst();
+                    if (mobile.matches && root.classList.contains('open')) focusFirst();
                 });
             });
         } else {
@@ -75,14 +75,9 @@ function Navigation(root, signal) {
             if (mobile.matches && nav.contains(document.activeElement)) button.focus({ preventScroll: true });
         }
     };
-    button.addEventListener('click', () => setOpen(!root.classList.contains('is-open')), { signal });
-    button.addEventListener('keydown', (event) => {
-        if (event.key !== 'Enter' || !mobile.matches) return;
-        event.preventDefault();
-        if (!event.repeat) setOpen(!root.classList.contains('is-open'));
-    }, { signal });
+    button.addEventListener('click', () => setOpen(!root.classList.contains('open')), { signal });
     nav.addEventListener('click', (event) => {
-        if (root.classList.contains('is-open') && event.target instanceof Element && event.target.closest('a')) setOpen(false);
+        if (root.classList.contains('open') && event.target instanceof Element && event.target.closest('a')) setOpen(false);
     }, { signal });
     mobile.addEventListener('change', () => setOpen(false, false), { signal });
     setOpen(false, false);
@@ -91,80 +86,13 @@ function Navigation(root, signal) {
         cancelAnimationFrame(focusFrame);
         document.removeEventListener('keydown', onKeydown, true);
         document.removeEventListener('focusin', containFocus);
-        root.classList.remove('is-open', 'is-nav-animating');
+        root.classList.remove('open', 'animating');
         nav.inert = false;
         nav.removeAttribute('data-lenis-prevent');
         button.setAttribute('aria-expanded', 'false');
         if (originalTabindex === null) nav.removeAttribute('tabindex');
         else nav.setAttribute('tabindex', originalTabindex);
     }, { once: true });
-}
-
-function HeaderScroll(root, {
-    hideOnScroll = false,
-    compactOnScroll = false,
-    threshold = 0,
-} = {}, signal) {
-    const scrollThreshold = Math.max(0, Number(threshold) || 0);
-    let scrollFrame = 0;
-    let transitionFrame = 0;
-    let previousScrollY = Math.max(0, window.scrollY);
-
-    const update = () => {
-        const scrollY = Math.max(0, window.scrollY);
-        const compact = compactOnScroll && scrollY > scrollThreshold;
-        scrollFrame = 0;
-        root.classList.toggle('is-compact', compact);
-        document.documentElement.classList.toggle('has-compact-header', compact);
-
-        if (
-            !hideOnScroll
-            || scrollY <= scrollThreshold
-            || root.classList.contains('is-open')
-            || root.contains(document.activeElement)
-        ) {
-            root.classList.remove('is-hidden');
-        } else if (scrollY > previousScrollY) {
-            root.classList.add('is-hidden');
-        } else if (scrollY < previousScrollY) {
-            root.classList.remove('is-hidden');
-        }
-
-        previousScrollY = scrollY;
-    };
-
-    const onScroll = () => {
-        if (scrollFrame) return;
-        scrollFrame = requestAnimationFrame(update);
-    };
-
-    window.addEventListener('scroll', onScroll, { passive: true, signal });
-    root.addEventListener('focusin', () => {
-        root.classList.remove('is-hidden');
-    }, { signal });
-    update();
-
-    const enableTransitions = () => {
-        if (signal?.aborted) return;
-        transitionFrame = requestAnimationFrame(() => {
-            transitionFrame = requestAnimationFrame(() => {
-                root.classList.add('is-scroll-ready');
-            });
-        });
-    };
-
-    signal?.addEventListener('abort', () => {
-        cancelAnimationFrame(scrollFrame);
-        cancelAnimationFrame(transitionFrame);
-        document.documentElement.classList.remove('has-compact-header');
-        root.classList.remove('is-compact', 'is-hidden', 'is-scroll-ready');
-    }, { once: true });
-
-    if (document.readyState === 'complete') {
-        enableTransitions();
-    } else {
-        window.addEventListener('pageshow', enableTransitions, { once: true, signal });
-    }
 }
 
 const headerInstances = new WeakMap();
@@ -183,10 +111,5 @@ export default function HeaderNav(root) {
     headerInstances.set(headerNav, destroy);
     headerNav.addEventListener('theme:header-destroy', destroy, { once: true, signal });
     Navigation(headerNav, signal);
-    HeaderScroll(headerNav, {
-        hideOnScroll: false,
-        compactOnScroll: true,
-        threshold: 100,
-    }, signal);
     return destroy;
 }

@@ -266,6 +266,10 @@ comme variantes de `header-nav`. Les pages continuent d'appeler ce nom canonique
 Sur mobile, les liens passent dans un panneau avec gestion du focus et Échap.
 Le minimaliste utilise ce panneau sur desktop aussi. Les variantes restent des
 fichiers PHP/SCSS/JS lisibles, sans options combinatoires `sticky`, `topbar`, etc.
+Chaque variante possède une feuille `split` indépendante, chargée par `common()`
+uniquement lors de son rendu dans le starter. Aucune variante de header n’est
+incluse dans le CSS critique global. Les sites générés par Forge conservent
+le chargement critique de leur seul header sélectionné.
 Le positionnement fixe, les couleurs et les espacements s'adaptent dans le SCSS
 local. La recherche dépend de la variante ou de la configuration du header.
 `THEME_ENABLE_SEARCH` contrôle uniquement l’accès aux URL de recherche.
@@ -303,3 +307,7 @@ Un common de page utilise `"placement": {"scope":"page","position":"top"}` ou
 les Bottom. Le manifeste impose la zone ; le Single conserve les éléments
 sélectionnés dans l’ordre du catalogue, indépendamment de l’ordre des clics. Un manifeste sans cette déclaration
 n’est pas proposé dans le sélecteur. Les appels PHP ordinaires restent inchangés.
+
+Les styles des headers restent entièrement dans leurs dossiers respectifs.
+Les options du configurateur sont définies dans chaque navigation concernée ;
+aucune feuille SCSS de fragments n’est chargée en complément.

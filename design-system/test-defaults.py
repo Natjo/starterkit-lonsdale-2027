@@ -11,6 +11,10 @@ theme = root / 'web/wp-content/themes/starterkit-lonsdale-2027'
 with tempfile.TemporaryDirectory() as temporary:
     runtime = pathlib.Path(temporary)
     subprocess.run(['node', str(source / 'render-docs.mjs'), str(root), str(runtime / 'docs')], check=True)
+    metadata = json.loads((runtime / 'docs/catalogue.json').read_text())
+    assert metadata['strates']['text-image']['designSystem']['controls'] == {
+        'reverse': {'class': 'reverse'}, 'center': {'class': 'center'}
+    }
     for name in ['catalogue-project.php', 'catalogue.php', 'card-examples.php']:
         shutil.copyfile(source / name, runtime / name)
     script = '''<?php

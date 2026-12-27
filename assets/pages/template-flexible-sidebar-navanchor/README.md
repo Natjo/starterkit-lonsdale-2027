@@ -8,3 +8,6 @@ Les liens sont générés depuis l’option `name` des strates. Une strate sans 
 reste affichée mais ne figure pas dans le sommaire. Le CSS du template est
 compilé en `once` et injecté inline ; le composant `anchor-nav` fournit son
 propre comportement.
+
+Le rendu des sections utilise `dispatch_strates('strates')`. Forge peut affecter
+un autre groupe au modèle et remplacer cet argument lors de la création.

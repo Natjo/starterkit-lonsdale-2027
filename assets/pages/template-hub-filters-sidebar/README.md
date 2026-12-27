@@ -41,3 +41,6 @@ Les permaliens WordPress doivent être activés.
 `template-hub.php` affiche uniquement la liste paginée. Les deux modèles
 Hub filters partagent la même configuration de recherche et de filtres ; leur
 différence porte sur la disposition des contrôles.
+
+Le rendu des sections utilise `dispatch_strates('strates')`. Forge peut affecter
+un autre groupe au modèle et remplacer cet argument lors de la création.

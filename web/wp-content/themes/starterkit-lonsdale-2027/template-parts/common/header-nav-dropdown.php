@@ -20,12 +20,14 @@ $has_menu = has_nav_menu($location);
         <span class="sr-only"><?= esc_html($toggle_label) ?></span>
     </button>
 
-    <nav id="nav" aria-label="<?= esc_attr($nav_label) ?>">
+    <div id="nav">
         <?php if ($has_menu) : ?>
             <?php
             wp_nav_menu([
                 'theme_location' => $location,
-                'container' => false,
+                'container' => 'nav',
+                'container_class' => 'nav-main',
+                'container_aria_label' => $nav_label,
                 'menu_class' => 'nav-menu',
                 'items_wrap' => '<ul class="%2$s">%3$s</ul>',
                 'walker' => new Theme_Header_Nav_Walker(),
@@ -43,5 +45,5 @@ $has_menu = has_nav_menu($location);
             'classes' => 'header-search',
         ]); ?>
 
-    </nav>
+    </div>
 </header>

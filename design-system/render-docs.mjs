@@ -74,7 +74,13 @@ for (const [family, prefix] of [['components',''], ['cards','card-'], ['strates'
             const defaults = {};
             if (['', 'sm', 'md', 'lg'].includes(margin?.top)) defaults.top = margin.top;
             if (['0', 'sm', 'md', 'lg'].includes(margin?.bottom)) defaults.bottom = margin.bottom;
-            catalogue[family][slug].designSystem = { options: { margin: defaults } };
+            const controls = {};
+            for (const [field, control] of Object.entries(manifest.designSystem?.controls || {})) {
+                if (/^[a-z0-9_-]+(?:\.[a-z0-9_-]+)*$/i.test(field) && control && typeof control.class === 'string' && /^[a-z_][a-z0-9_-]*$/i.test(control.class)) {
+                    controls[field] = { class: control.class };
+                }
+            }
+            catalogue[family][slug].designSystem = { options: { margin: defaults }, controls };
         }
     }
 }

@@ -1,6 +1,7 @@
 """Export the local DS without exporting WordPress, its database or private uploads."""
 import json, pathlib, re, shutil, subprocess, sys, urllib.request, urllib.parse, urllib.error, ssl
 from local_tls import local_context
+from common_export import export_previews
 root = pathlib.Path(__file__).resolve().parents[1]
 base = sys.argv[1].rstrip('/')
 out = pathlib.Path(sys.argv[2]).resolve()
@@ -22,10 +23,20 @@ try:
         if response.geturl().split('?')[0].rstrip('/') != address.rstrip('/'): raise RuntimeError('Redirection inattendue : '+address)
         html = response.read().decode('utf-8').replace(base, '')
         html = re.sub(r'/wp-content/uploads/[^\s\"<>]+', placeholder, html)
-        # The static export has no PHP endpoint for partial common renders.
-        if family == 'common':
-            html = re.sub(r'(<(?:select|input|button)\b)(?![^>]*\bdisabled)', r'\1 disabled', html)
-            html = html.replace('data-common-choices', 'data-static-common-choices')
+        # Static Common controls use pre-rendered regions instead of a PHP endpoint.
+        if family == 'common' and 'data-common-choices' in html:
+            html = html.replace('data-common-choices', 'data-common-choices data-common-previews="/design-system/common/previews.json"')
+            def fetch_preview(params):
+                url = address + '?' + urllib.parse.urlencode(params)
+                with urllib.request.urlopen(url, timeout=30, context=context) as fragment:
+                    if fragment.geturl() != url:
+                        raise RuntimeError('Redirection inattendue : ' + url)
+                    text = fragment.read().decode('utf-8').replace(base, '')
+                    return re.sub(r'/wp-content/uploads/[^\s\"<>]+', placeholder, text)
+            previews = export_previews(fetch_preview)
+            preview_path = staging / 'design-system/common/previews.json'
+            preview_path.parent.mkdir(parents=True, exist_ok=True)
+            preview_path.write_text(json.dumps(previews, ensure_ascii=False))
         path = staging / 'design-system' / family / 'index.html'
         path.parent.mkdir(parents=True, exist_ok=True); path.write_text(html)
     module = staging/'design-system/assets'; module.mkdir(parents=True)

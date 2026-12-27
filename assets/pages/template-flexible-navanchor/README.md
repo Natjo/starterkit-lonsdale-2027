@@ -9,3 +9,6 @@ strate. Une strate sans nom reste affichée dans la page, mais n’est pas ajout
 
 À utiliser pour une page longue dont les principales sections doivent rester
 directement accessibles par des ancres.
+
+Le rendu des sections utilise `dispatch_strates('strates')`. Forge peut affecter
+un autre groupe au modèle et remplacer cet argument lors de la création.

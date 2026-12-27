@@ -499,3 +499,7 @@ sont suivis dans `previousSlugs` du blueprint pour cette génération.
 
 En Manage, l’ID installé reste verrouillé : le renommage doit aussi migrer les
 métadonnées et contributions WordPress et n’est pas réalisé par cette édition.
+
+Le rendu d’un groupe flexible depuis une page utilise `dispatch_strates('strates')`.
+Forge peut remplacer l’argument par l’ID du groupe choisi pour le template ;
+voir le contrat du helper dans `inc/front/README-front.md`.
