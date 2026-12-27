@@ -53,13 +53,27 @@ try {
     await wait(`document.querySelector('[data-common-apply]')?.hidden === true`);
     assert.equal(await evaluate(`document.querySelector('[name="header_navigation"]').disabled`),false);
     assert.equal(await evaluate(`getComputedStyle(document.querySelector('[data-common-apply]')).display`),'none');
-    assert.deepEqual(await evaluate(`Array.from(document.querySelector('.forge-common-main').children).filter(node=>node.matches('fieldset,article')).map(node=>node.tagName==='ARTICLE'?'article':node.querySelector('legend').textContent)`),['Header Nav','article','Footer']);
+    assert.deepEqual(await evaluate(`Array.from(document.querySelector('.forge-common-main').children).filter(node=>node.matches('fieldset,article')).map(node=>node.tagName==='ARTICLE'?'article':node.querySelector('legend').textContent)`),['Header Nav','Breadcrumb','article','Prefooter','Footer']);
     assert.equal(await evaluate(`document.querySelector('.design-system-intro .forge-common-controls')`),null);
     assert.equal(await evaluate(`document.querySelectorAll('form form').length`),0,'Search forms remain outside the controls form');
     for (const width of [390,1280]) {
         await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<768},sessionId);
-        assert.equal(await evaluate(`(()=>{const nodes=[...document.querySelector('.forge-common-main').children].filter(node=>node.matches('fieldset,article'));const rects=nodes.map(node=>node.getBoundingClientRect());return rects[0].bottom<=rects[1].top&&rects[1].bottom<=rects[2].top&&rects.every(rect=>rect.width>0&&rect.right<=window.innerWidth)})()`),true,'Header controls, article and footer controls stay ordered at '+width+'px');
+        assert.equal(await evaluate(`(()=>{const nodes=[...document.querySelector('.forge-common-main').children].filter(node=>node.matches('fieldset,article'));const rects=nodes.map(node=>node.getBoundingClientRect());return rects.every((rect,index)=>rect.width>0&&rect.right<=window.innerWidth&&(index===0||rects[index-1].bottom<=rect.top))})()`),true,'Header controls, article and footer controls stay ordered at '+width+'px');
     }
+    assert.equal(await evaluate(`document.querySelector('[data-common-breadcrumb-slot] [aria-current="page"]').textContent`),'Common');
+    await evaluate(`window.initialCommonHeader=document.querySelector('[data-common-demo] > header');`);
+    await evaluate(`{const s=document.querySelector('[name="breadcrumb_visible"]');s.checked=false;s.dispatchEvent(new Event('change',{bubbles:true}));}`);
+    await wait(`document.querySelector('[data-common-breadcrumb-slot]').hidden`);
+    await evaluate(`{const s=document.querySelector('[name="breadcrumb_visible"]');s.checked=true;s.dispatchEvent(new Event('change',{bubbles:true}));}`);
+    await wait(`!!document.querySelector('[data-common-breadcrumb-slot] .breadcrumb')`);
+    await evaluate(`{const s=document.querySelector('[name="forge_prefooter"]');s.value='';s.dispatchEvent(new Event('change',{bubbles:true}));}`);
+    await wait(`document.querySelector('[data-common-prefooter-slot]').hidden`);
+    await evaluate(`{const s=document.querySelector('[name="forge_prefooter"]');s.value='prefooter-newsletter';s.dispatchEvent(new Event('change',{bubbles:true}));}`);
+    await wait(`!!document.querySelector('[data-common-prefooter-slot] .prefooter-newsletter .newsletter-form')`);
+    assert.equal(await evaluate(`document.querySelector('[data-common-prefooter-slot] form').closest('[data-common-choices]')`),null);
+    await evaluate(`{const s=document.querySelector('[name="forge_prefooter"]');s.value='prefooter';s.dispatchEvent(new Event('change',{bubbles:true}));}`);
+    await wait(`!!document.querySelector('[data-common-prefooter-slot] .prefooter')`);
+    assert.equal(await evaluate(`window.initialCommonHeader===document.querySelector('[data-common-demo] > header')`),true,'Prefooter and breadcrumb update independently of the header');
     for (const [option, selector] of [['buttons', '.header-actions'], ['links', '.menu-secondary']]) {
         await evaluate(`{const s=document.querySelector('[name="header_${option}"]');s.checked=true;s.dispatchEvent(new Event('change',{bubbles:true}));}`);
         await wait(`!!document.querySelector('[data-common-demo] #header-nav ${selector} a')`);
@@ -89,7 +103,7 @@ try {
     await evaluate(`{const s=document.querySelector('[name="footer_type"]');s.value='simple';s.dispatchEvent(new Event('change',{bubbles:true}));}`);
     await wait(`!!document.querySelector('[data-common-footer-slot] .footer-type-simple')`);
     assert.equal(await evaluate(`document.querySelector('[data-common-feedback]').hidden`),true);
-    console.log('Static Common browser: native select, simple Actions/secondary menu, Flyout, Mega, search, footer and CSS isolation OK.');
+    console.log('Static Common browser: controls layout, breadcrumb, prefooter variants, header/footer options, landmarks and CSS isolation OK.');
 } finally {
     socket?.close();
     chrome.kill();

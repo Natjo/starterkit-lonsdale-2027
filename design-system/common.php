@@ -3,7 +3,7 @@
 require __DIR__ . '/common-settings.php';
 if (isset($_GET['common_fragment'])) {
     $fragment = $_GET['common_fragment'];
-    if (!is_string($fragment) || !in_array($fragment, ['header', 'footer'], true)) { status_header(404); exit('Aperçu introuvable.'); }
+    if (!is_string($fragment) || !in_array($fragment, ['header', 'footer', 'prefooter', 'breadcrumb'], true)) { status_header(404); exit('Aperçu introuvable.'); }
     nocache_headers();
     header('Content-Type: text/html; charset=UTF-8');
     require __DIR__ . '/common-' . $fragment . '.php';

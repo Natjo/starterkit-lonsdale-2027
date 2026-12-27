@@ -34,3 +34,13 @@ foreach (['socials','secondaryMenu','copyright','text','newsletter','search'] as
 }
 if ($type === 'simple') $footer_config['text'] = false;
 if ($type === 'simple') { $footer_config['search'] = false; $footer_config['newsletter'] = false; }
+
+$prefooters = array_filter($items, static fn ($name) => preg_match('/^prefooter(-|$)/', $name), ARRAY_FILTER_USE_KEY);
+$prefooter = isset($prefooters[$selected_common]) ? $selected_common : (isset($prefooters['prefooter']) ? 'prefooter' : (array_key_first($prefooters) ?? ''));
+if (isset($_GET['forge_prefooter'])) {
+    $value = is_string($_GET['forge_prefooter']) ? wp_unslash($_GET['forge_prefooter']) : null;
+    if ($value === null || ($value !== '' && !isset($prefooters[$value]))) { status_header(404); exit('Aperçu introuvable.'); }
+    $prefooter = $value;
+}
+$breadcrumb_available = isset($items['breadcrumb']);
+$breadcrumb_visible = $breadcrumb_available && (!isset($_GET['breadcrumb_config']) || ($_GET['breadcrumb_visible'] ?? '') === '1');

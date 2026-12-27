@@ -1,5 +1,5 @@
 <?php
-/** One form keeps both configuration regions together around the editorial sample. */
+/** One form keeps the configuration regions together around the editorial sample. */
 $navigation_descriptions = [
     'simple' => 'Un seul niveau de liens, sans sous-menu.',
     'dropdown' => 'Des sous-menus déroulants, avec plusieurs niveaux possibles.',
@@ -22,9 +22,23 @@ $navigation_descriptions = [
         <?php endforeach; ?>
     <?php endif; ?>
     </fieldset>
+    <fieldset class="forge-common-controls forge-common-config-column"><legend>Breadcrumb</legend>
+        <input type="hidden" name="breadcrumb_config" value="1">
+        <p class="forge-common-description">Le fil d’Ariane situe la page dans la navigation du site.</p>
+        <label class="forge-common-switch"><input type="checkbox" role="switch" name="breadcrumb_visible" value="1"<?= checked($breadcrumb_visible, true, false) ?><?= $breadcrumb_available ? '' : ' disabled' ?>><span class="forge-common-switch-track" aria-hidden="true"></span><span>Afficher le fil d’Ariane</span></label>
+    </fieldset>
     <article class="forge-common-editorial" aria-label="Contenu de démonstration">
         <?php component('text', ['text' => require __DIR__ . '/text-example.php', 'classes' => 'rte']); ?>
     </article>
+    <fieldset class="forge-common-controls forge-common-config-column"><legend>Prefooter</legend>
+        <label>Version<select name="forge_prefooter" aria-label="Version du prefooter"<?= $prefooters === [] ? ' disabled' : '' ?>>
+            <option value=""<?= selected($prefooter, '', false) ?>>Aucun</option>
+            <?php foreach ($prefooters as $name => $definition) : ?>
+                <option value="<?= esc_attr($name) ?>"<?= selected($prefooter, $name, false) ?>><?= esc_html($name === 'prefooter' ? 'Standard' : ($name === 'prefooter-newsletter' ? 'Newsletter' : ($definition['name'] ?? $name))) ?></option>
+            <?php endforeach; ?>
+        </select></label>
+        <p class="forge-common-description">Une zone de contact ou d’inscription placée avant le footer.</p>
+    </fieldset>
     <fieldset class="forge-common-controls forge-common-config-column"><legend>Footer</legend>
     <?php if ($footer_configurable) : ?>
     <input type="hidden" name="forge_footer" value="footer">

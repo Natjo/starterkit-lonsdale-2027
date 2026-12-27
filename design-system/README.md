@@ -217,7 +217,8 @@ node tests/design-system-strate-options-browser-contract.mjs
 
 ### Contrôle de l’export Common
 
-L’export prérend séparément 32 configurations de navigation et 72 de footer.
+L’export prérend séparément 32 configurations de navigation, 72 de footer,
+3 de prefooter (masqué, standard, newsletter) et 2 de breadcrumb (masqué, visible).
 Les requêtes sont limitées à quatre en parallèle. Le navigateur charge une fois
 `common/previews.json`, puis réutilise le même remplacement de région et la même
 hydratation que les aperçus PHP locaux. Le préfixe GitHub Pages est appliqué aux
@@ -239,3 +240,15 @@ le suivent dans `.forge-common-main`. Un seul formulaire englobe ces deux groupe
 et le contenu de démonstration ; les aperçus du header et du footer restent
 à l’extérieur du formulaire pour que leurs recherches conservent leurs propres
 formulaires. L’introduction ne contient plus ces contrôles.
+
+### Prefooter et breadcrumb dans Common
+
+Le breadcrumb est affiché sous le header ; son panneau avant l’article permet
+l’affichage ou le masquage. Un parcours « Accueil / Design system / Common »
+est fourni uniquement pour cette démonstration via `theme_breadcrumb_items`.
+Le prefooter apparaît avant le footer, avec un sélecteur Aucun / Standard /
+Newsletter après l’article. Ses contenus utilisent les options ACF existantes,
+complétées par des exemples si les blocs sont vides ; le filtre de formatage
+ACF est retiré après le rendu, sans écriture en base.
+Les quatre zones utilisent des fragments indépendants en local et dans l’export
+statique. Les formulaires newsletter du DS ne soumettent pas d’inscription.
