@@ -177,10 +177,10 @@ var ParamsData = {"ajaxUrl":"/wp-admin/admin-ajax.php","nonce":"9a0a6ec183"};
 <p>Morbi leo risus, porta ac consectetur ac, vestibulum at eros. Aenean lacinia bibendum nulla sed consectetur. <strong>Texte important :</strong> lorem ipsum dolor sit amet, consectetur adipiscing elit. <em>Texte secondaire :</em> sed do eiusmod tempor incididunt ut labore et dolore magna aliqua</p></div>
     </article>
     <fieldset class="forge-common-controls forge-common-config-column"><legend>Prefooter</legend>
-        <label>Version<select name="forge_prefooter" aria-label="Version du prefooter">
-            <option value="">Aucun</option>
+        <label><select name="forge_prefooter" aria-label="Version du prefooter">
+            <option value="" selected='selected'>Aucun</option>
                             <option value="prefooter-newsletter">Newsletter</option>
-                            <option value="prefooter" selected='selected'>Standard</option>
+                            <option value="prefooter">Standard</option>
                     </select></label>
         <p class="forge-common-description">Une zone de contact ou d’inscription placée avant le footer.</p>
     </fieldset>
@@ -202,19 +202,7 @@ var ParamsData = {"ajaxUrl":"/wp-admin/admin-ajax.php","nonce":"9a0a6ec183"};
     <p class="forge-common-feedback" role="status" hidden data-common-feedback></p>
     <button type="submit" data-common-apply>Appliquer</button>
 </form>
-<div id="common-prefooter" data-common-prefooter-slot>
-
-<section class="prefooter" aria-label="Pré-pied de page">
-    <div class="prefooter-content">
-        <div class="prefooter-intro">
-            <h2 class="title title-2-bis">Restons en contact</h2>
-
-            <div class="text rte">
-    <p>Suivez nos actualités et retrouvez-nous sur les réseaux sociaux.</p></div>
-
-                    </div>
-    </div>
-</section>
+<div id="common-prefooter" data-common-prefooter-slot hidden>
 </div>
 <div data-common-footer-slot id="common-footer">
 <footer id="footer" class="footer-type-simple" role="contentinfo">
