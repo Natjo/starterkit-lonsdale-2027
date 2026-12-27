@@ -40,5 +40,3 @@
 }
 
 .forge-common-site > [hidden] { display:none; }
-.forge-common-breadcrumb { display:grid; grid-template-columns:var(--layout); padding-block:2rem; }
-.forge-common-breadcrumb > * { grid-column:ctr; min-width:0; }

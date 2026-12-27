@@ -138,7 +138,6 @@ export default function initCommonPreview(form) {
         if (event.target.name === 'footer_type') updateFooterOptions();
         const name = event.target.name;
         const region = name === 'forge_prefooter' ? 'prefooter'
-            : name.startsWith('breadcrumb_') ? 'breadcrumb'
             : name === 'forge_footer' || name.startsWith('footer_') ? 'footer' : 'header';
         update(region);
     }, { signal: events.signal });
@@ -147,7 +146,6 @@ export default function initCommonPreview(form) {
         if (form.querySelector('[name="header_navigation"]')) update('header');
         if (form.querySelector('[name="footer_type"], [name="forge_footer"]:not(:disabled)')) update('footer');
         if (form.querySelector('[name="forge_prefooter"]:not(:disabled)')) update('prefooter');
-        if (form.querySelector('[name="breadcrumb_visible"]:not(:disabled)')) update('breadcrumb');
     }, { signal: events.signal });
     return () => {
         events.abort();
