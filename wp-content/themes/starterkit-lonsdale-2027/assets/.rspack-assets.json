@@ -10,8 +10,8 @@
   "files": [
     {
       "name": "css/admin-rte.css",
-      "size": 8965,
-      "sha256": "bd6237d0e41654e5d5624692b6c06562dfa56141930a82e121a897542da316a3"
+      "size": 8993,
+      "sha256": "da3c5990dd1b60ab618de131be39c611e0ac6e202ec70d1308ed5d90735855a4"
     },
     {
       "name": "css/admin.css",
@@ -20,8 +20,8 @@
     },
     {
       "name": "css/app.css",
-      "size": 46351,
-      "sha256": "99b12ddf7fb5182e839cecf30e4c41468c8fc110ab9e80d17a057b2c1bfbe8b7"
+      "size": 48467,
+      "sha256": "622180c53220f958ca23aeca0124d5473a8c2f2dabbc30db94caa3335a959cac"
     },
     {
       "name": "css/common/header-nav-centered/header-nav-centered.css",
@@ -95,8 +95,8 @@
     },
     {
       "name": "css/critical.css",
-      "size": 16524,
-      "sha256": "94430eecd0e1deb2c72da23064bbe1219e695cc2db6890900fd3977d65105b16"
+      "size": 14436,
+      "sha256": "9fe872f1672fdea2dd59ddbb82c6fe950d9de34884dbaa5a4af92d907cd990d8"
     },
     {
       "name": "css/heros/hero-flexible/hero-flexible.css",
