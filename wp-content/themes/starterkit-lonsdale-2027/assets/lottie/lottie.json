@@ -5,8 +5,12 @@
   "name": "lottie",
   "slug": "lottie",
   "assets": {
-    "css": { "loading": "split" },
-    "js": { "loading": "visible" }
+    "css": {
+      "loading": "split"
+    },
+    "js": {
+      "loading": "visible"
+    }
   },
   "dependencies": {
     "components": [],
@@ -15,6 +19,8 @@
     "heroes": [],
     "common": [],
     "modules": [],
-    "vendors": ["lottie"]
+    "vendors": [
+      "lottie"
+    ]
   }
 }

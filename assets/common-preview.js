@@ -13,6 +13,15 @@ export default function initCommonPreview(form) {
         });
     };
     scopeFooterSearch(demo.querySelector('[data-common-footer-slot]'));
+    // Each header owns direct #nav and .btn-nav rules: keep one stylesheet active.
+    const selectHeaderStyles = (id) => {
+        if (!id) return;
+        const selected = `split-common-${id}-${id}`;
+        document.querySelectorAll('link[rel="stylesheet"][id^="split-common-header-nav-"]').forEach((link) => {
+            link.disabled = link.id !== selected;
+        });
+    };
+    selectHeaderStyles(demo.querySelector(':scope > header[id^="header-nav"]')?.id);
     const events = new AbortController();
     const requests = new Map();
     const feedback = form.querySelector('[data-common-feedback]');
@@ -47,6 +56,25 @@ export default function initCommonPreview(form) {
         url.hash = location.hash;
         return url;
     };
+    let staticPreviews;
+    const readFragment = async (url, region, signal) => {
+        if (form.dataset.commonPreviews) {
+            staticPreviews ??= fetch(form.dataset.commonPreviews, { credentials: 'same-origin' })
+                .then(response => {
+                    if (!response.ok) throw new Error('Aperçus indisponibles.');
+                    return response.json();
+                }).catch(error => { staticPreviews = undefined; throw error; });
+            const previews = await staticPreviews;
+            const params = [...url.searchParams].filter(([key]) => key.startsWith(region + '_') || (region === 'footer' && key === 'forge_footer'));
+            params.sort(([first], [second]) => first < second ? -1 : first > second ? 1 : 0);
+            const html = previews[region]?.[new URLSearchParams(params).toString()];
+            if (typeof html !== 'string') throw new Error('Configuration indisponible.');
+            return html;
+        }
+        const response = await fetch(url, { signal, credentials: 'same-origin', cache: 'no-store' });
+        if (!response.ok) throw new Error('Aperçu indisponible.');
+        return response.text();
+    };
     const update = async (region) => {
         requests.get(region)?.abort();
         const request = new AbortController();
@@ -56,18 +84,32 @@ export default function initCommonPreview(form) {
         feedback.hidden = true;
         demo.setAttribute('aria-busy', 'true');
         try {
-            const response = await fetch(url, { signal: request.signal, credentials: 'same-origin', cache: 'no-store' });
-            if (!response.ok) throw new Error('Aperçu indisponible.');
-            const parsed = new DOMParser().parseFromString(await response.text(), 'text/html');
+            const parsed = new DOMParser().parseFromString(await readFragment(url, region, request.signal), 'text/html');
             if (request.signal.aborted || requests.get(region) !== request) return;
             const selector = region === 'header' ? 'header[id^="header-nav"]' : '[data-common-footer-slot]';
             const source = parsed.querySelector(selector);
             const previous = demo.querySelector(':scope > ' + selector);
             if (!source || !previous || (region === 'header' && !moduleNames.has(source.id))) throw new Error('Aperçu incomplet.');
+            // Module styles are emitted alongside the fragment by the PHP renderer.
+            // Keep them outside the replaced header, including when switching variants.
+            await Promise.all([...parsed.querySelectorAll('link[rel="stylesheet"][id^="split-"]')].map((link) => {
+                if (document.getElementById(link.id)) return Promise.resolve();
+                return new Promise((resolve, reject) => {
+                    const stylesheet = document.importNode(link, true);
+                    stylesheet.addEventListener('load', resolve, { once: true });
+                    stylesheet.addEventListener('error', () => {
+                        stylesheet.remove();
+                        reject(new Error('Styles de l’aperçu indisponibles.'));
+                    }, { once: true });
+                    document.head.append(stylesheet);
+                });
+            }));
+            if (request.signal.aborted || requests.get(region) !== request) return;
             const next = document.importNode(source, true);
             if (region === 'footer') scopeFooterSearch(next);
             const scroll = { left: window.scrollX, top: window.scrollY };
             if (region === 'header') {
+                selectHeaderStyles(next.id);
                 next.dataset.module = moduleNames.get(next.id);
                 previous.dispatchEvent(new Event('theme:header-destroy'));
             }

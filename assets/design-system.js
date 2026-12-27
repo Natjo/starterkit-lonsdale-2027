@@ -401,12 +401,15 @@ export default function initDesignSystem(root) {
 
 /** Local controls for the common options, without replacing hydrated markup. */
 function initStrateOptions(root, signal) {
-    const managedClass = /^(?:ctr-|mt-|mb-|bg-|pt-|pb-)/;
     const states = new Map([...root.querySelectorAll('[data-design-system-strate-options]')].map(form => {
         const target = form.closest('.design-system-section')?.querySelector('.design-system-strate-preview > .strate');
         const controls = new Map([...form.querySelectorAll('[data-strate-option]')].map(control => [control.dataset.strateOption, control]));
-        const originalClasses = target ? [...target.classList].filter(name => managedClass.test(name)) : [];
-        return [form, { form, target, controls, originalClasses, currentClasses: originalClasses, message: form.querySelector('[data-strate-options-message]') }];
+        const classPrefixes = { container: 'ctr-', 'margin.top': 'mt-', 'margin.bottom': 'mb-', 'background.color': 'bg-', 'background.padding.top': 'pt-', 'background.padding.bottom': 'pb-' };
+        const prefixes = Object.entries(classPrefixes).filter(([field]) => controls.has(field)).map(([, prefix]) => prefix);
+        const originalClasses = target ? [...target.classList].filter(name => prefixes.some(prefix => name.startsWith(prefix))) : [];
+        const customControls = [...form.querySelectorAll('[data-strate-field][data-strate-class]')];
+        const customClasses = new Map(customControls.map(control => [control.dataset.strateClass, target?.classList.contains(control.dataset.strateClass) ?? false]));
+        return [form, { form, target, controls, customControls, customClasses, originalClasses, currentClasses: originalClasses, message: form.querySelector('[data-strate-options-message]') }];
     }));
     if (!states.size) return () => {};
     const read = (state, name) => {
@@ -419,6 +422,10 @@ function initStrateOptions(root, signal) {
             control.disabled = !state.target || (control.hasAttribute('data-strate-background') && !background);
             control.closest('label').classList.toggle('is-disabled', control.disabled);
         });
+        state.customControls.forEach(control => {
+            control.disabled = !state.target;
+            control.closest('label').classList.toggle('is-disabled', control.disabled);
+        });
         state.form.querySelector('[type="reset"]').disabled = !state.target;
         if (!state.target) state.message.textContent = 'Cet exemple ne contient pas de strate à modifier.';
     };
@@ -428,9 +435,9 @@ function initStrateOptions(root, signal) {
         const add = (prefix, value, omitted = '') => {
             if (value !== '' && value !== omitted) classes.push(prefix + value);
         };
-        add('ctr-', read(state, 'container'));
-        add('mt-', read(state, 'margin.top'));
-        add('mb-', read(state, 'margin.bottom') || '0', 'md');
+        if (state.controls.has('container')) add('ctr-', read(state, 'container'));
+        if (state.controls.has('margin.top')) add('mt-', read(state, 'margin.top'));
+        if (state.controls.has('margin.bottom')) add('mb-', read(state, 'margin.bottom') || '0', 'md');
         if (read(state, 'background.hasbackground')) {
             add('bg-', read(state, 'background.color'));
             add('pt-', read(state, 'background.padding.top'), 'md');
@@ -439,6 +446,7 @@ function initStrateOptions(root, signal) {
         state.target.classList.remove(...state.currentClasses);
         state.target.classList.add(...classes);
         state.currentClasses = classes;
+        state.customControls.forEach(control => state.target.classList.toggle(control.dataset.strateClass, control.checked));
 
         syncControls(state);
     };
@@ -447,11 +455,12 @@ function initStrateOptions(root, signal) {
         state.target.classList.remove(...state.currentClasses);
         state.target.classList.add(...state.originalClasses);
         state.currentClasses = state.originalClasses;
+        state.customClasses.forEach((enabled, name) => state.target.classList.toggle(name, enabled));
         state.message.textContent = '';
     };
     states.forEach(syncControls);
     root.addEventListener('input', event => {
-        const control = event.target.closest?.('[data-strate-option]');
+        const control = event.target.closest?.('[data-strate-option], [data-strate-field]');
         const state = control ? states.get(control.closest('form')) : null;
         if (state) apply(state);
     }, { signal });

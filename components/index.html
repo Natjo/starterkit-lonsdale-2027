@@ -8,3204 +8,11 @@
     <meta name="format-detection" content="telephone=no" />
     <meta name="msapplication-tap-highlight" content="no">
 
-    <link rel="icon" type="image/svg+xml" href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/favicon/favicon.svg">
-    <link rel="icon" type="image/png" sizes="96x96" href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/favicon/favicon-96x96.png">
-    <link rel="shortcut icon" href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/favicon/favicon.ico">
-    <link rel="apple-touch-icon" sizes="180x180" href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/favicon/apple-touch-icon.png">
-
-    <link rel="preload" href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/fonts/SequelSansLight.woff2" as="font" type="font/woff2" crossorigin>
+    <!--theme-preload-images-->    <link rel="preload" href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/fonts/SequelSansLight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/fonts/SequelSansBook.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/fonts/SequelSansHeavy.woff2" as="font" type="font/woff2" crossorigin>
 
     <meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
-<style id="critical-css">:root {
-  --font-1: 'SequelSans', Arial, sans-serif;
-  --font-2: 'SequelSans', Arial, sans-serif;
-  --ctr-width: 135rem;
-  --radius: .8rem;
-  --color-bg: #fff;
-  --color-surface: #f7f7f8;
-  --color-overlay: rgba(17, 17, 19, .48);
-  --color-border: #dedee3;
-  --color-shadow: rgba(17, 17, 19, .12);
-  --color-text-default: #171719;
-  --color-text: var(--color-text-default);
-  --color-text-invert: #fff;
-  --color-muted: #68686f;
-  --color-error: #b42318;
-  --color-gray-light: #f7f7f8;
-  --color-gray: #b8b8bf;
-  --color-gray-dark: #e8e8eb;
-  --color-1: #171719;
-  --color-2: #315efb;
-  --color-3: #f1f2f4;
-  --color-theme: var(--color-2);
-  --bg-color: var(--color-bg);
-  --bg-text: var(--color-text);
-  --bg-action: var(--color-2);
-  --bg-action-text: var(--color-text-invert);
-  --bg-action-hover: color-mix(in srgb, var(--color-1) 86%, #fff);
-  --bg-action-hover-text: var(--color-text-invert);
-  /*--layout:
-  [full] var(--ctr-offset) 
-  [fluid ctr ctr-sm center] auto [center-end ctr-sm-end ctr-end fluid-end] var(--ctr-offset) [full-end];*/
-  --layout: [full] var(--ctr-offset) [fluid ctr] auto [ctr-end fluid-end] var(--ctr-offset) [full-end];
-}
-
-:root {
-  color-scheme: light;
-}
-:root[data-lightdark=light] {
-  color-scheme: light;
-}
-
-@media (max-width: 767px) {
-  :root {
-    --ctr-offset: 1.6rem;
-    --header-height: 7rem;
-    --gap: 2rem;
-    --space-xs: 2rem;
-    --space-sm: 2rem;
-    --space-md: 4rem;
-    --space-lg: 6rem;
-  }
-}
-@media (min-width: 768px) {
-  :root {
-    --ctr-offset: 6rem;
-    --header-height: 9rem;
-    --gap: 3rem;
-    --space-xs: 2rem;
-    --space-sm: 6rem;
-    --space-md: 8rem;
-    --space-lg: 11rem;
-    /* layout avec ctr-sm et center*/
-    /* --ctr-col: calc((var(--ctr-width) - (11) * var(--gap)) / 12 + var(--gap));
-    --layout:
-      [full] var(--ctr-offset) 
-      [fluid] 1fr 
-      [ctr-start] var(--ctr-col) 
-      [ctr-sm-start] minmax(1vw, calc((var(--ctr-width) - (2 * var(--ctr-col)))/2)) [center] minmax(1vw, calc((var(--ctr-width) - (2 * var(--ctr-col)))/2)) 
-      [ctr-sm-end] var(--ctr-col) 
-      [ctr-end] 1fr 
-      [fluid-end] var(--ctr-offset) 
-      [full-end];*/
-    --layout: [full] var(--ctr-offset) [fluid] 1fr [ctr] minmax(1vw, var(--ctr-width)) [ctr-end] 1fr [fluid-end] var(--ctr-offset) [full-end];
-  }
-}
-html {
-  font-size: 62.5%;
-  background: var(--color-bg);
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-@view-transition {
-  navigation: auto;
-}
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 0.25s;
-  animation-timing-function: ease;
-}
-
-::view-transition-old(root) {
-  animation-name: page-fade-out;
-}
-
-::view-transition-new(root) {
-  animation-name: page-fade-in;
-}
-
-@keyframes page-fade-out {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-  }
-}
-@keyframes page-fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation-duration: 1ms;
-  }
-}
-body {
-  background: var(--color-bg);
-  margin: 0;
-  font-family: var(--font-1);
-  font-size: 1.6rem;
-  color: var(--color-text);
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-::selection {
-  background: color-mix(in srgb, var(--color-2) 22%, transparent);
-}
-
-/* heros */
-.hero {
-  scroll-margin-top: var(--header-height);
-  padding-top: var(--header-height);
-  display: grid;
-  grid-template-columns: var(--layout);
-  --ctr: ctr;
-}
-.hero > * {
-  grid-column: ctr;
-}
-
-/* strates */
-.strate {
-  scroll-margin-top: var(--header-height);
-  display: grid;
-  grid-template-columns: var(--layout);
-  align-content: start;
-  --ctr: ctr;
-}
-.strate > * {
-  grid-column: var(--ctr);
-}
-.strate {
-  --mb: var(--space-md);
-  --pt: var(--space-md);
-  --pb: var(--space-md);
-  margin-bottom: var(--mb);
-  margin-top: var(--mt, 0);
-}
-.strate[class*=bg] {
-  padding-top: var(--pt);
-  padding-bottom: var(--pb);
-}
-
-.strate-header {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1.6rem;
-  margin-bottom: 3rem;
-}
-@media (min-width: 768px) {
-  .strate-header {
-    margin-bottom: 5rem;
-    gap: 2.4rem;
-  }
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-/* margin */
-.mb-0 {
-  --mb: 0;
-}
-
-.mb-sm {
-  --mb: var(--space-sm);
-}
-
-.mb-md {
-  --mb: var(--space-md);
-}
-
-.mb-lg {
-  --mb: var(--space-lg);
-}
-
-.mt-0 {
-  --mt: 0;
-}
-
-.mt-sm {
-  --mt: var(--space-sm);
-}
-
-.mt-md {
-  --mt: var(--space-md);
-}
-
-.mt-lg {
-  --mt: var(--space-lg);
-}
-
-/* padding */
-.pb-0 {
-  --pb: 0;
-}
-
-.pb-sm {
-  --pb: var(--space-sm);
-}
-
-.pb-md {
-  --pb: var(--space-md);
-}
-
-.pb-lg {
-  --pb: var(--space-lg);
-}
-
-.pt-0 {
-  --pt: 0;
-}
-
-.pt-xs {
-  --pt: var(--space-xs);
-}
-
-.pt-sm {
-  --pt: var(--space-sm);
-}
-
-.pt-md {
-  --pt: var(--space-md);
-}
-
-.pt-lg {
-  --pt: var(--space-lg);
-}
-
-/* bg */
-.bg-color-1 {
-  --bg-color: var(--color-1);
-  --bg-text: var(--color-text-invert);
-  --bg-action: var(--color-text-invert);
-  --bg-action-text: var(--color-1);
-  --bg-action-hover: var(--color-3);
-  --bg-action-hover-text: var(--color-1);
-  background-color: var(--bg-color);
-  color: var(--bg-text);
-}
-
-.bg-color-2 {
-  --bg-color: var(--color-2);
-  --bg-text: var(--color-text-invert);
-  --bg-action: var(--color-text-invert);
-  --bg-action-text: var(--color-1);
-  --bg-action-hover: var(--color-3);
-  --bg-action-hover-text: var(--color-1);
-  background-color: var(--bg-color);
-  color: var(--bg-text);
-}
-
-.bg-color-3 {
-  --bg-color: var(--color-3);
-  --bg-text: var(--color-text-default);
-  --bg-action: var(--color-2);
-  --bg-action-text: var(--color-text-invert);
-  --bg-action-hover: color-mix(in srgb, var(--color-1) 86%, #fff);
-  --bg-action-hover-text: var(--color-text-invert);
-  background-color: var(--bg-color);
-  color: var(--bg-text);
-}
-
-/* ctr */
-.ctr-full {
-  --ctr: full;
-}
-
-.ctr-fluid {
-  --ctr: fluid;
-}
-
-@media (min-width: 1025px) {
-  .ctr-sm {
-    --ctr: ctr-sm;
-  }
-}
-
-h1,
-h2,
-h3,
-h4,
-ol,
-ul,
-p,
-img,
-figure,
-fieldset,
-blockquote,
-dl,
-dd {
-  margin: 0;
-}
-
-ol,
-ul {
-  padding-left: 0;
-  list-style: none;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-img,
-picture,
-iframe,
-svg,
-video {
-  display: block;
-}
-
-iframe,
-fieldset {
-  border: 0;
-}
-
-fieldset,
-tbody,
-thead,
-tr,
-th,
-td {
-  padding: 0;
-}
-
-table {
-  border-collapse: collapse;
-  border-spacing: 0;
-}
-
-button {
-  font-family: inherit;
-  font-size: inherit;
-  color: inherit;
-  background: none;
-  cursor: pointer;
-  padding: 0;
-  border: 0;
-}
-
-:where(h1, h2, h3, h4, h5, h6, p, label) {
-  text-box: trim-both cap alphabetic;
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-/* SequelSans */
-@font-face {
-  font-family: "SequelSans";
-  src: url(/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/fonts/SequelSansLight.woff2) format("woff2");
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "SequelSans";
-  src: url(/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/fonts/SequelSansLightItalic.woff2) format("woff2");
-  font-weight: 300;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "SequelSans";
-  src: url(/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/fonts/SequelSansBook.woff2) format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "SequelSans";
-  src: url(/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/fonts/SequelSansHeavy.woff2) format("woff2");
-  font-weight: 800;
-  font-style: normal;
-  font-display: swap;
-}
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-
-.lenis:not(.lenis-autoToggle).lenis-stopped {
-  overflow: clip;
-}
-
-.lenis [data-lenis-prevent],
-.lenis [data-lenis-prevent-wheel],
-.lenis [data-lenis-prevent-touch],
-.lenis [data-lenis-prevent-vertical],
-.lenis [data-lenis-prevent-horizontal] {
-  overscroll-behavior: contain;
-}
-
-.lenis.lenis-smooth iframe {
-  pointer-events: none;
-}
-
-.lenis.lenis-autoToggle {
-  transition-property: overflow;
-  transition-duration: 1ms;
-  transition-behavior: allow-discrete;
-}
-
-#header-nav {
-  position: fixed;
-  inset: 0 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  height: var(--header-height);
-  padding-inline: var(--ctr-offset);
-  border-bottom: 1px solid var(--color-border);
-  color: var(--color-text);
-  background: color-mix(in srgb, var(--color-bg) 94%, transparent);
-  backdrop-filter: blur(1.2rem);
-  z-index: 100;
-  transition: background-color 0.2s ease, transform 0.3s ease;
-}
-#header-nav.is-scroll-ready {
-  transition: height 0.3s ease, transform 0.3s ease;
-}
-#header-nav.is-hidden:not(.is-open) {
-  transform: translate3d(0, -100%, 0);
-}
-#header-nav .header-nav-menu {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-}
-#header-nav #nav {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-}
-#header-nav .header-search {
-  width: clamp(22rem, 24vw, 34rem);
-}
-#header-nav .header-search input[type=search] {
-  padding-block: 0.9rem;
-}
-#header-nav .header-search .search-submit {
-  min-width: auto;
-  padding-block: 0.9rem;
-}
-#header-nav .header-nav-logo {
-  margin-right: auto;
-}
-#header-nav .header-nav-menu a {
-  display: inline-flex;
-  padding-block: 0.8rem;
-  font-weight: 500;
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-underline-offset: 0.3em;
-}
-#header-nav .header-nav-menu a:hover, #header-nav .header-nav-menu a[aria-current=page] {
-  color: var(--color-2);
-  text-decoration-color: currentColor;
-}
-#header-nav .header-nav-menu a:focus-visible {
-  outline: 2px solid var(--color-2);
-  outline-offset: 0.3rem;
-}
-#header-nav .btn-nav {
-  display: none;
-  -webkit-appearance: none;
-          appearance: none;
-  position: relative;
-  z-index: 2;
-  flex: 0 0 auto;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  width: 4.8rem;
-  height: 4.8rem;
-  margin: 0;
-  padding: 0;
-  border: 1px solid currentColor;
-  border-radius: var(--radius);
-  color: inherit;
-  background: transparent;
-  cursor: pointer;
-}
-#header-nav .btn-nav span {
-  display: block;
-  width: 2rem;
-  height: 0.2rem;
-  border-radius: 999rem;
-  background: currentColor;
-  transform-origin: center;
-  transition: opacity 0.2s ease, transform 0.25s ease;
-}
-#header-nav .btn-nav:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
-}
-#header-nav .btn-nav[aria-expanded=true] span:nth-child(1) {
-  transform: translateY(0.6rem) rotate(45deg);
-}
-#header-nav .btn-nav[aria-expanded=true] span:nth-child(2) {
-  opacity: 0;
-  transform: scaleX(0.4);
-}
-#header-nav .btn-nav[aria-expanded=true] span:nth-child(3) {
-  transform: translateY(-0.6rem) rotate(-45deg);
-}
-@media (max-width: 767px) {
-  #header-nav .btn-nav {
-    display: flex;
-  }
-  #header-nav #nav {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 3rem;
-    height: 100vh;
-    height: 100dvh;
-    padding: var(--header-height) var(--ctr-offset) var(--ctr-offset);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    color: var(--color-text);
-    background: var(--header-nav-menu-background, var(--color-bg));
-    visibility: hidden;
-    pointer-events: none;
-    transform: translateX(-100%);
-  }
-  #header-nav.is-nav-animating #nav {
-    transition: visibility 0.2s ease, transform 0.25s ease;
-  }
-  #header-nav .header-nav-menu {
-    flex: 0 0 auto;
-    align-items: flex-start;
-    flex-direction: column;
-  }
-  #header-nav .header-search {
-    flex: 0 0 auto;
-    width: 100%;
-    max-width: 64rem;
-  }
-  #header-nav.is-open #nav {
-    visibility: visible;
-    pointer-events: auto;
-    transform: translateX(0);
-  }
-  #header-nav.is-open {
-    color: var(--color-text);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  #header-nav {
-    transition: none;
-  }
-  #header-nav.is-scroll-ready,
-  #header-nav .btn-nav-line, #header-nav.is-nav-animating #nav {
-    transition: none;
-  }
-}
-
-@media (min-width: 768px) {
-  :is(#header-nav, #header-nav-dropdown, #header-nav-mega).header-layout-centered {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  }
-  :is(#header-nav, #header-nav-dropdown, #header-nav-mega).header-layout-centered .nav-logo {
-    grid-area: 1/2;
-    margin: 0;
-    z-index: 2;
-  }
-  :is(#header-nav, #header-nav-dropdown, #header-nav-mega).header-layout-centered #nav {
-    grid-area: 1/1/2/-1;
-    display: grid;
-    grid-template-columns: subgrid;
-  }
-  :is(#header-nav, #header-nav-dropdown, #header-nav-mega).header-layout-centered #nav > .nav-menu {
-    grid-column: 1;
-    min-width: 0;
-  }
-  :is(#header-nav, #header-nav-dropdown, #header-nav-mega).header-layout-centered .menu-secondary {
-    grid-column: 3;
-    justify-content: flex-end;
-  }
-  :is(#header-nav, #header-nav-dropdown, #header-nav-mega).header-layout-centered #nav > :not(.nav-menu):not(.menu-secondary) {
-    grid-row: 2;
-  }
-}
-:is(#header-nav, #header-nav-dropdown, #header-nav-mega).header-layout-minimal .btn-nav {
-  display: flex;
-}
-:is(#header-nav, #header-nav-dropdown, #header-nav-mega).header-layout-minimal #nav {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 3rem;
-  height: 100dvh;
-  padding: var(--header-height) var(--ctr-offset) 3rem;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  background: var(--color-bg);
-  visibility: hidden;
-  pointer-events: none;
-  transform: translateX(-100%);
-}
-:is(#header-nav, #header-nav-dropdown, #header-nav-mega).header-layout-minimal .submenu-toggle {
-  display: inline-flex;
-}
-:is(#header-nav, #header-nav-dropdown, #header-nav-mega).header-layout-minimal .nav-menu .level1 {
-  position: static;
-  display: none;
-  width: auto;
-  height: auto;
-  overflow: visible;
-  visibility: visible;
-  pointer-events: auto;
-}
-:is(#header-nav, #header-nav-dropdown, #header-nav-mega).header-layout-minimal .nav-menu .is-submenu-open > .level1 {
-  display: block;
-}
-:is(#header-nav, #header-nav-dropdown, #header-nav-mega).header-layout-minimal .wrapper-sub-menu {
-  overflow: visible;
-}
-:is(#header-nav, #header-nav-dropdown, #header-nav-mega).header-layout-minimal .sub-menu {
-  position: static;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1rem;
-  min-width: 0;
-}
-:is(#header-nav, #header-nav-dropdown, #header-nav-mega).header-layout-minimal .nav-menu {
-  flex-direction: column;
-  align-items: flex-start;
-}
-:is(#header-nav, #header-nav-dropdown, #header-nav-mega).header-layout-minimal.is-open #nav {
-  visibility: visible;
-  pointer-events: auto;
-  transform: translateX(0);
-}
-:is(#header-nav, #header-nav-dropdown, #header-nav-mega).header-layout-minimal.is-nav-animating #nav {
-  transition: transform 0.25s ease, visibility 0.25s ease;
-}
-@media (prefers-reduced-motion: reduce) {
-  :is(#header-nav, #header-nav-dropdown, #header-nav-mega).header-layout-minimal.is-nav-animating #nav {
-    transition: none;
-  }
-}
-
-@media (min-width: 768px) {
-  :root:has(:is(#header-nav, #header-nav-dropdown, #header-nav-mega).header-layout-search) {
-    --header-height:13rem;
-  }
-  :is(#header-nav, #header-nav-dropdown, #header-nav-mega).header-layout-search #nav {
-    flex: 1;
-    min-width: 0;
-    flex-wrap: wrap;
-  }
-  :is(#header-nav, #header-nav-dropdown, #header-nav-mega).header-layout-search .header-search {
-    order: -1;
-    flex-basis: 100%;
-    width: 100%;
-    max-width: none;
-  }
-  :is(#header-nav, #header-nav-dropdown, #header-nav-mega).header-layout-search .nav-menu {
-    flex-wrap: wrap;
-  }
-}
-@media (min-width: 768px) {
-  :root:has(:is(#header-nav, #header-nav-dropdown, #header-nav-mega).header-layout-commerce) {
-    --header-height:13rem;
-  }
-  :is(#header-nav, #header-nav-dropdown, #header-nav-mega).header-layout-commerce #nav {
-    flex: 1;
-    min-width: 0;
-    flex-wrap: wrap;
-  }
-  :is(#header-nav, #header-nav-dropdown, #header-nav-mega).header-layout-commerce .header-search {
-    order: -2;
-    flex: 1;
-    max-width: none;
-  }
-  :is(#header-nav, #header-nav-dropdown, #header-nav-mega).header-layout-commerce #nav > .nav-menu {
-    flex-basis: 100%;
-    order: 1;
-  }
-}
-:is(#header-nav, #header-nav-dropdown, #header-nav-mega).header-layout-topbar {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  grid-template-rows: 3rem minmax(0, 1fr);
-  gap: 0 2rem;
-}
-:is(#header-nav, #header-nav-dropdown, #header-nav-mega).header-layout-topbar .header-topbar {
-  grid-area: 1/1/2/-1;
-  justify-self: end;
-  display: flex;
-  gap: 2rem;
-  font-size: 1.2rem;
-  max-width: 100%;
-  overflow-x: auto;
-  white-space: nowrap;
-}
-:is(#header-nav, #header-nav-dropdown, #header-nav-mega).header-layout-topbar .nav-logo {
-  grid-area: 2/1;
-}
-:is(#header-nav, #header-nav-dropdown, #header-nav-mega).header-layout-topbar #nav, :is(#header-nav, #header-nav-dropdown, #header-nav-mega).header-layout-topbar .btn-nav {
-  grid-area: 2/2;
-  justify-self: end;
-}
-
-:root:has(:is(#header-nav, #header-nav-dropdown, #header-nav-mega).header-layout-topbar) {
-  --header-height:12rem;
-}
-
-@media (max-width: 767px) {
-  :root:has(:is(#header-nav, #header-nav-dropdown, #header-nav-mega).header-layout-topbar) {
-    --header-height:10rem;
-  }
-}
-:is(#header-nav, #header-nav-dropdown, #header-nav-mega) .header-search {
-  width: clamp(22rem, 24vw, 34rem);
-}
-
-@media (max-width: 767px) {
-  :is(#header-nav, #header-nav-dropdown, #header-nav-mega) .header-search {
-    width: 100%;
-    max-width: none;
-  }
-}
-:is(#header-nav, #header-nav-dropdown, #header-nav-mega) .header-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem;
-  flex-shrink: 0;
-}
-
-:is(#header-nav, #header-nav-dropdown, #header-nav-mega) .menu-secondary {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.6rem;
-  list-style: none;
-}
-
-:is(#header-nav, #header-nav-dropdown, #header-nav-mega) .menu-secondary a,
-:is(#header-nav, #header-nav-dropdown, #header-nav-mega) .menu-secondary a:hover,
-:is(#header-nav, #header-nav-dropdown, #header-nav-mega) .menu-secondary a:focus-visible {
-  color: #185adb;
-  text-decoration: underline;
-  text-decoration-color: currentColor;
-  text-underline-offset: 0.2em;
-}
-
-:is(#header-nav, #header-nav-mega).header-navigation-mega-columns .sub-menu > li {
-  min-width: 0;
-}
-:is(#header-nav, #header-nav-mega).header-navigation-mega-columns .sub-menu .sub-menu {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0.8rem;
-  width: 100%;
-  padding: 0;
-  margin: 0;
-}
-:is(#header-nav, #header-nav-mega).header-navigation-mega-columns .sub-menu .sub-menu a {
-  font-weight: 400;
-  text-decoration: none;
-}
-:is(#header-nav, #header-nav-mega).header-navigation-mega-columns .sub-menu .sub-menu a:hover, :is(#header-nav, #header-nav-mega).header-navigation-mega-columns .sub-menu .sub-menu a:focus-visible {
-  text-decoration: underline;
-}
-@media (min-width: 768px) {
-  :is(#header-nav, #header-nav-mega).header-navigation-mega-columns .level1 > .wrapper-sub-menu > .sub-menu {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: start;
-    gap: 3rem;
-    padding: 4rem 0;
-  }
-  :is(#header-nav, #header-nav-mega).header-navigation-mega-columns .level1 > .wrapper-sub-menu > .sub-menu > li {
-    align-items: stretch;
-    gap: 1.6rem;
-  }
-  :is(#header-nav, #header-nav-mega).header-navigation-mega-columns .level1 > .wrapper-sub-menu > .sub-menu > li > a {
-    font-size: 1.3rem;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
-}
-@media (max-width: 767px) {
-  :is(#header-nav, #header-nav-mega).header-navigation-mega-columns .level1 > .wrapper-sub-menu > .sub-menu {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 2rem;
-  }
-  :is(#header-nav, #header-nav-mega).header-navigation-mega-columns .sub-menu .sub-menu {
-    padding: 0.8rem 0 0 1.6rem;
-    gap: 0.4rem;
-  }
-}
-
-#header-nav-subnav {
-  position: fixed;
-  inset: 0 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  height: var(--header-height);
-  padding-inline: var(--ctr-offset);
-  background-color: #fff;
-  z-index: 100;
-  transition: background-color 0.2s ease, transform 0.3s ease;
-}
-#header-nav-subnav::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 -1px;
-  height: 1px;
-  background: var(--color-border);
-  pointer-events: none;
-  z-index: 1;
-}
-#header-nav-subnav.is-scroll-ready {
-  transition: height 0.3s ease, transform 0.3s ease;
-}
-#header-nav-subnav.is-hidden:not(.is-open) {
-  transform: translate3d(0, -100%, 0);
-}
-#header-nav-subnav .submenu-toggle {
-  display: none;
-  padding: 0.5rem 1rem;
-  border: 0;
-  color: inherit;
-  background: transparent;
-  font: inherit;
-  cursor: pointer;
-}
-#header-nav-subnav .submenu-toggle:focus-visible {
-  outline: 2px solid var(--color-2);
-  outline-offset: 2px;
-}
-#header-nav-subnav .nav-menu {
-  display: flex;
-  gap: 2rem;
-}
-#header-nav-subnav #nav {
-  display: flex;
-}
-#header-nav-subnav .nav-logo {
-  margin-right: auto;
-}
-#header-nav-subnav .nav-menu a {
-  display: inline-flex;
-  font-weight: 500;
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-underline-offset: 0.3em;
-}
-#header-nav-subnav .nav-menu a:hover, #header-nav-subnav .nav-menu a[aria-current=page] {
-  color: var(--color-2);
-  text-decoration-color: currentColor;
-}
-#header-nav-subnav .nav-menu a:focus-visible {
-  outline: 2px solid var(--color-2);
-  outline-offset: 0.3rem;
-}
-#header-nav-subnav .btn-nav {
-  display: none;
-  -webkit-appearance: none;
-          appearance: none;
-  position: relative;
-  z-index: 2;
-  flex: 0 0 auto;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  width: 4.8rem;
-  height: 4.8rem;
-  margin: 0;
-  padding: 0;
-  border: 1px solid currentColor;
-  border-radius: var(--radius);
-  color: inherit;
-  background: transparent;
-  cursor: pointer;
-}
-#header-nav-subnav .btn-nav span {
-  display: block;
-  width: 2rem;
-  height: 0.2rem;
-  border-radius: 999rem;
-  background: currentColor;
-  transform-origin: center;
-  transition: opacity 0.2s ease, transform 0.25s ease;
-}
-#header-nav-subnav .btn-nav:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
-}
-#header-nav-subnav .btn-nav[aria-expanded=true] span:nth-child(1) {
-  transform: translateY(0.6rem) rotate(45deg);
-}
-#header-nav-subnav .btn-nav[aria-expanded=true] span:nth-child(2) {
-  opacity: 0;
-  transform: scaleX(0.4);
-}
-#header-nav-subnav .btn-nav[aria-expanded=true] span:nth-child(3) {
-  transform: translateY(-0.6rem) rotate(-45deg);
-}
-#header-nav-subnav .wrapper-sub-menu {
-  display: contents;
-}
-@media (min-width: 768px) {
-  #header-nav-subnav .nav-menu li {
-    position: relative;
-    height: 100%;
-    display: flex;
-    align-items: center;
-  }
-  #header-nav-subnav {
-    --submenu-height: 6rem;
-  }
-  #header-nav-subnav .level1 {
-    --height: 0px;
-    pointer-events: none;
-    transition: height 0.25s ease;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    display: flex;
-    justify-content: flex-start;
-    background: #fff;
-    height: var(--height);
-  }
-  #header-nav-subnav .level1:before {
-    content: "";
-    display: block;
-    position: absolute;
-    top: 0;
-    left: -100vw;
-    width: 200vw;
-    height: 100%;
-    background-color: #fff;
-    z-index: -1;
-  }
-  #header-nav-subnav .level1.right {
-    justify-content: flex-end;
-  }
-  #header-nav-subnav .sub-menu {
-    display: flex;
-    flex: 0 0 auto;
-    width: max-content;
-    align-items: end;
-    gap: 4rem;
-    height: var(--height);
-    overflow: hidden;
-    transition: height 0.25s ease;
-    padding: 0 6px;
-    margin-left: -6px;
-    box-sizing: border-box;
-  }
-  #header-nav-subnav .level1.right > .wrapper-sub-menu > .sub-menu {
-    margin-left: 0;
-    margin-right: -6px;
-  }
-  #header-nav-subnav .sub-menu > li {
-    width: max-content;
-    height: var(--submenu-height);
-  }
-  #header-nav-subnav .is-submenu-open > .level1 {
-    --height: var(--submenu-height);
-    pointer-events: auto;
-  }
-  #header-nav-subnav .is-submenu-revealed > .level1 > .wrapper-sub-menu > .sub-menu {
-    overflow: visible;
-  }
-  #header-nav-subnav:not(.has-submenu-controls) li:hover > .level1, #header-nav-subnav:not(.has-submenu-controls) li:focus-within > .level1 {
-    visibility: visible;
-    pointer-events: auto;
-    height: auto;
-    transition-delay: 0s;
-  }
-  #header-nav-subnav:not(.has-submenu-controls) li .level1 > .wrapper-sub-menu > .sub-menu,
-  #header-nav-subnav:not(.has-submenu-controls) li .level1.right > .wrapper-sub-menu > .sub-menu {
-    height: auto;
-    position: static;
-  }
-  #header-nav-subnav .nav-menu,
-  #header-nav-subnav #nav {
-    align-items: center;
-    height: 100%;
-  }
-  #header-nav-subnav #nav {
-    gap: 2rem;
-  }
-}
-@media (max-width: 767px) {
-  #header-nav-subnav .level1 > .wrapper-sub-menu > .sub-menu {
-    height: auto;
-    width: 100%;
-    margin-left: 0;
-    margin-right: 0;
-    padding-left: 0;
-  }
-  #header-nav-subnav .submenu-toggle {
-    display: inline-flex;
-    margin-left: auto;
-  }
-  #header-nav-subnav .level1 {
-    display: none;
-    position: static;
-    border: 0;
-    height: auto;
-    overflow: visible;
-    transition: none;
-    width: 100%;
-  }
-  #header-nav-subnav .level1::before {
-    display: none;
-  }
-  #header-nav-subnav .is-submenu-open > .level1 {
-    display: block;
-  }
-  #header-nav-subnav .nav-menu li {
-    position: relative;
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    height: auto;
-    width: 100%;
-  }
-  #header-nav-subnav .sub-menu {
-    position: static;
-    min-width: 0;
-    padding-block: 0.5rem;
-    border: 0;
-    margin-left: 2rem;
-    display: flex;
-    flex: 0 0 auto;
-    align-items: end;
-    gap: 4rem;
-    overflow: visible;
-    transition: none;
-  }
-  #header-nav-subnav:not(.has-submenu-controls) .level1 {
-    display: block;
-    visibility: visible;
-    pointer-events: auto;
-  }
-  #header-nav-subnav .btn-nav {
-    display: flex;
-  }
-  #header-nav-subnav #nav {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 3rem;
-    height: 100vh;
-    height: 100dvh;
-    padding: var(--header-height) var(--ctr-offset) var(--ctr-offset);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    color: var(--color-text);
-    background: var(--color-bg);
-    visibility: hidden;
-    pointer-events: none;
-    transform: translateX(-100%);
-  }
-  #header-nav-subnav.is-nav-animating #nav {
-    transition: visibility 0.2s ease, transform 0.25s ease;
-  }
-  #header-nav-subnav .nav-menu {
-    flex: 0 0 auto;
-    align-items: flex-start;
-    flex-direction: column;
-  }
-  #header-nav-subnav.is-open #nav {
-    visibility: visible;
-    pointer-events: auto;
-    transform: translateX(0);
-  }
-  #header-nav-subnav.is-open {
-    color: var(--color-text);
-  }
-}
-@media (min-width: 768px) and (hover: none) {
-  #header-nav-subnav .submenu-toggle {
-    display: inline-flex;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  #header-nav-subnav {
-    transition: none;
-  }
-  #header-nav-subnav.is-scroll-ready,
-  #header-nav-subnav .level1,
-  #header-nav-subnav .sub-menu,
-  #header-nav-subnav .btn-nav span,
-  #header-nav-subnav .btn-nav-line, #header-nav-subnav.is-nav-animating #nav {
-    transition: none;
-  }
-}
-
-#header-nav-dropdown {
-  position: fixed;
-  inset: 0 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  height: var(--header-height);
-  padding-inline: var(--ctr-offset);
-  background-color: #fff;
-  z-index: 100;
-  transition: background-color 0.2s ease, transform 0.3s ease;
-}
-#header-nav-dropdown::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 -1px;
-  height: 1px;
-  background: var(--color-border);
-  pointer-events: none;
-  z-index: 1;
-}
-#header-nav-dropdown.is-scroll-ready {
-  transition: height 0.3s ease, transform 0.3s ease;
-}
-#header-nav-dropdown.is-hidden:not(.is-open) {
-  transform: translate3d(0, -100%, 0);
-}
-#header-nav-dropdown .submenu-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  min-width: 2.8rem;
-  min-height: 2.8rem;
-  padding: 0.5rem 1rem;
-  border: 0;
-  color: inherit;
-  background: transparent;
-  font: inherit;
-  cursor: pointer;
-}
-#header-nav-dropdown .submenu-toggle:focus-visible {
-  outline: 2px solid var(--color-2);
-  outline-offset: 2px;
-}
-#header-nav-dropdown .submenu-caret {
-  display: block;
-  width: 0.7rem;
-  height: 0.7rem;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  transform: translateY(-0.15rem) rotate(45deg);
-  transition: transform 0.2s ease;
-}
-#header-nav-dropdown .submenu-toggle[aria-expanded=true] .submenu-caret {
-  transform: translateY(0.15rem) rotate(225deg);
-}
-#header-nav-dropdown .nav-menu {
-  display: flex;
-  gap: 2rem;
-}
-#header-nav-dropdown #nav {
-  display: flex;
-}
-#header-nav-dropdown .nav-logo {
-  margin-right: auto;
-}
-#header-nav-dropdown .nav-menu a {
-  display: inline-flex;
-  font-weight: 500;
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-underline-offset: 0.3em;
-}
-#header-nav-dropdown .nav-menu a:hover, #header-nav-dropdown .nav-menu a[aria-current=page] {
-  color: var(--color-2);
-  text-decoration-color: currentColor;
-}
-#header-nav-dropdown .nav-menu a:focus-visible {
-  outline: 2px solid var(--color-2);
-  outline-offset: 0.3rem;
-}
-#header-nav-dropdown .btn-nav {
-  display: none;
-  -webkit-appearance: none;
-          appearance: none;
-  position: relative;
-  z-index: 2;
-  flex: 0 0 auto;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  width: 4.8rem;
-  height: 4.8rem;
-  margin: 0;
-  padding: 0;
-  border: 1px solid currentColor;
-  border-radius: var(--radius);
-  color: inherit;
-  background: transparent;
-  cursor: pointer;
-}
-#header-nav-dropdown .btn-nav span {
-  display: block;
-  width: 2rem;
-  height: 0.2rem;
-  border-radius: 999rem;
-  background: currentColor;
-  transform-origin: center;
-  transition: opacity 0.2s ease, transform 0.25s ease;
-}
-#header-nav-dropdown .btn-nav:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
-}
-#header-nav-dropdown .btn-nav[aria-expanded=true] span:nth-child(1) {
-  transform: translateY(0.6rem) rotate(45deg);
-}
-#header-nav-dropdown .btn-nav[aria-expanded=true] span:nth-child(2) {
-  opacity: 0;
-  transform: scaleX(0.4);
-}
-#header-nav-dropdown .btn-nav[aria-expanded=true] span:nth-child(3) {
-  transform: translateY(-0.6rem) rotate(-45deg);
-}
-#header-nav-dropdown .wrapper-sub-menu {
-  min-height: 0;
-  overflow: hidden;
-}
-@media (min-width: 768px) {
-  #header-nav-dropdown .nav-menu li {
-    position: relative;
-    height: 100%;
-    display: flex;
-    align-items: center;
-  }
-  #header-nav-dropdown .level1 {
-    z-index: 2;
-    pointer-events: none;
-    transition: grid-template-rows 0.25s ease;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: max-content;
-    max-width: calc(100vw - 3.2rem);
-    display: grid;
-    grid-template-rows: 0fr;
-    margin-top: 0.8rem;
-    border-radius: 1.2rem;
-    overflow: hidden;
-  }
-  #header-nav-dropdown .nav-menu > li:has(> .level1)::after {
-    content: "";
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    height: 0.8rem;
-  }
-  #header-nav-dropdown .sub-menu {
-    display: flex;
-    flex-direction: column;
-    width: min(30rem, 100vw - 3.2rem);
-    align-items: stretch;
-    gap: 0.4rem;
-    height: auto;
-    padding: 1.6rem;
-    box-sizing: border-box;
-    border: 1px solid #e8e8ed;
-    border-radius: 1.2rem;
-    background: #fff;
-  }
-  #header-nav-dropdown .sub-menu > li {
-    width: 100%;
-    height: auto;
-    flex-wrap: wrap;
-  }
-  #header-nav-dropdown .sub-menu > li > a {
-    flex: 1;
-    min-width: 0;
-    padding: 1rem 1.2rem;
-    border-radius: 0.6rem;
-    text-decoration: none;
-  }
-  #header-nav-dropdown .sub-menu > li > a:hover, #header-nav-dropdown .sub-menu > li > a:focus-visible {
-    background: #f5f5f8;
-  }
-  #header-nav-dropdown .sub-menu .level1 {
-    position: static;
-    width: 100%;
-    max-width: 100%;
-    margin-top: 0;
-    border-radius: 0;
-  }
-  #header-nav-dropdown .sub-menu .sub-menu {
-    width: 100%;
-    padding: 0.4rem 0 0.4rem 1.2rem;
-    border: 0;
-    border-radius: 0;
-  }
-  #header-nav-dropdown .nav-menu > .is-submenu-open > .level1 {
-    box-shadow: 0 1.2rem 3.6rem rgba(21, 23, 43, 0.1019607843);
-  }
-  #header-nav-dropdown .is-submenu-open > .level1 {
-    grid-template-rows: 1fr;
-    pointer-events: auto;
-  }
-  #header-nav-dropdown:not(.has-submenu-controls) li:hover > .level1, #header-nav-dropdown:not(.has-submenu-controls) li:focus-within > .level1 {
-    visibility: visible;
-    pointer-events: auto;
-    grid-template-rows: 1fr;
-    transition-delay: 0s;
-  }
-  #header-nav-dropdown:not(.has-submenu-controls) li .level1 > .wrapper-sub-menu > .sub-menu {
-    height: auto;
-    position: static;
-  }
-  #header-nav-dropdown .nav-menu,
-  #header-nav-dropdown #nav {
-    align-items: center;
-    height: 100%;
-  }
-  #header-nav-dropdown #nav {
-    gap: 2rem;
-  }
-}
-@media (max-width: 767px) {
-  #header-nav-dropdown .level1 > .wrapper-sub-menu > .sub-menu {
-    height: auto;
-    width: 100%;
-    margin-left: 0;
-    margin-right: 0;
-    padding-left: 0;
-  }
-  #header-nav-dropdown .submenu-toggle {
-    display: inline-flex;
-    margin-left: auto;
-  }
-  #header-nav-dropdown .level1 {
-    display: none;
-    position: static;
-    border: 0;
-    height: auto;
-    overflow: visible;
-    transition: none;
-    width: 100%;
-  }
-  #header-nav-dropdown .level1::before {
-    display: none;
-  }
-  #header-nav-dropdown .is-submenu-open > .level1 {
-    display: block;
-  }
-  #header-nav-dropdown .nav-menu li {
-    position: relative;
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    height: auto;
-    width: 100%;
-  }
-  #header-nav-dropdown .sub-menu {
-    position: static;
-    min-width: 0;
-    padding-block: 0.5rem;
-    border: 0;
-    margin-left: 2rem;
-    display: flex;
-    flex: 0 0 auto;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.4rem;
-    overflow: visible;
-    transition: none;
-  }
-  #header-nav-dropdown:not(.has-submenu-controls) .level1 {
-    display: block;
-    visibility: visible;
-    pointer-events: auto;
-  }
-  #header-nav-dropdown .btn-nav {
-    display: flex;
-  }
-  #header-nav-dropdown #nav {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 3rem;
-    height: 100vh;
-    height: 100dvh;
-    padding: var(--header-height) var(--ctr-offset) var(--ctr-offset);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    color: var(--color-text);
-    background: var(--color-bg);
-    visibility: hidden;
-    pointer-events: none;
-    transform: translateX(-100%);
-  }
-  #header-nav-dropdown.is-nav-animating #nav {
-    transition: visibility 0.2s ease, transform 0.25s ease;
-  }
-  #header-nav-dropdown .nav-menu {
-    flex: 0 0 auto;
-    align-items: flex-start;
-    flex-direction: column;
-  }
-  #header-nav-dropdown.is-open #nav {
-    visibility: visible;
-    pointer-events: auto;
-    transform: translateX(0);
-  }
-  #header-nav-dropdown.is-open {
-    color: var(--color-text);
-  }
-}
-@media (min-width: 768px) and (hover: none) {
-  #header-nav-dropdown .submenu-toggle {
-    display: inline-flex;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  #header-nav-dropdown {
-    transition: none;
-  }
-  #header-nav-dropdown.is-scroll-ready,
-  #header-nav-dropdown .level1,
-  #header-nav-dropdown .sub-menu,
-  #header-nav-dropdown .submenu-caret,
-  #header-nav-dropdown .btn-nav span,
-  #header-nav-dropdown .btn-nav-line, #header-nav-dropdown.is-nav-animating #nav {
-    transition: none;
-  }
-}
-
-#header-nav-mega {
-  position: fixed;
-  inset: 0 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  height: var(--header-height);
-  padding-inline: var(--ctr-offset);
-  background-color: #fff;
-  z-index: 100;
-  transition: background-color 0.2s ease, transform 0.3s ease;
-}
-#header-nav-mega::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 -1px;
-  height: 1px;
-  background: var(--color-border);
-  pointer-events: none;
-  z-index: 1;
-}
-#header-nav-mega.is-scroll-ready {
-  transition: height 0.3s ease, transform 0.3s ease;
-}
-#header-nav-mega.is-hidden:not(.is-open) {
-  transform: translate3d(0, -100%, 0);
-}
-#header-nav-mega .submenu-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  min-width: 2.8rem;
-  min-height: 2.8rem;
-  padding: 0.5rem 1rem;
-  border: 0;
-  color: inherit;
-  background: transparent;
-  font: inherit;
-  cursor: pointer;
-}
-#header-nav-mega .submenu-toggle:focus-visible {
-  outline: 2px solid var(--color-2);
-  outline-offset: 2px;
-}
-#header-nav-mega .submenu-caret {
-  display: block;
-  width: 0.7rem;
-  height: 0.7rem;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  transform: translateY(-0.15rem) rotate(45deg);
-  transition: transform 0.2s ease;
-}
-#header-nav-mega .submenu-toggle[aria-expanded=true] .submenu-caret {
-  transform: translateY(0.15rem) rotate(225deg);
-}
-#header-nav-mega .nav-menu {
-  display: flex;
-  gap: 2rem;
-}
-#header-nav-mega #nav {
-  display: flex;
-}
-#header-nav-mega .nav-logo {
-  margin-right: auto;
-}
-#header-nav-mega .nav-menu a {
-  display: inline-flex;
-  font-weight: 500;
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-underline-offset: 0.3em;
-}
-#header-nav-mega .nav-menu a:hover, #header-nav-mega .nav-menu a[aria-current=page] {
-  color: var(--color-2);
-  text-decoration-color: currentColor;
-}
-#header-nav-mega .nav-menu a:focus-visible {
-  outline: 2px solid var(--color-2);
-  outline-offset: 0.3rem;
-}
-#header-nav-mega .btn-nav {
-  display: none;
-  -webkit-appearance: none;
-          appearance: none;
-  position: relative;
-  z-index: 2;
-  flex: 0 0 auto;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  width: 4.8rem;
-  height: 4.8rem;
-  margin: 0;
-  padding: 0;
-  border: 1px solid currentColor;
-  border-radius: var(--radius);
-  color: inherit;
-  background: transparent;
-  cursor: pointer;
-}
-#header-nav-mega .btn-nav span {
-  display: block;
-  width: 2rem;
-  height: 0.2rem;
-  border-radius: 999rem;
-  background: currentColor;
-  transform-origin: center;
-  transition: opacity 0.2s ease, transform 0.25s ease;
-}
-#header-nav-mega .btn-nav:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
-}
-#header-nav-mega .btn-nav[aria-expanded=true] span:nth-child(1) {
-  transform: translateY(0.6rem) rotate(45deg);
-}
-#header-nav-mega .btn-nav[aria-expanded=true] span:nth-child(2) {
-  opacity: 0;
-  transform: scaleX(0.4);
-}
-#header-nav-mega .btn-nav[aria-expanded=true] span:nth-child(3) {
-  transform: translateY(-0.6rem) rotate(-45deg);
-}
-#header-nav-mega .wrapper-sub-menu {
-  grid-column: ctr;
-  min-height: 0;
-  overflow: hidden;
-  align-self: end;
-}
-@media (min-width: 768px) {
-  #header-nav-mega {
-    --min-height: 10rem;
-  }
-  #header-nav-mega .nav-menu li {
-    height: 100%;
-    display: flex;
-    align-items: center;
-  }
-  #header-nav-mega .level1 {
-    z-index: 2;
-    --height: 0px;
-    display: grid;
-    grid-template-columns: var(--layout);
-    pointer-events: none;
-    transition: height 0.25s ease;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    background: #fff;
-    height: 0;
-    overflow: hidden;
-  }
-  #header-nav-mega .sub-menu {
-    grid-column: ctr;
-    display: flex;
-    gap: 3rem;
-    padding: 2rem 0;
-    box-sizing: border-box;
-  }
-  #header-nav-mega .sub-menu > li {
-    flex-direction: column;
-    align-items: start;
-  }
-  #header-nav-mega .sub-menu .sub-menu {
-    flex-direction: column;
-    gap: 1rem;
-    width: auto;
-    padding: 1rem 0 0;
-    margin: 0;
-    overflow: visible;
-  }
-  #header-nav-mega .level1 > .wrapper-sub-menu > .sub-menu,
-  #header-nav-mega .level1 > .wrapper-sub-menu > .sub-menu > li {
-    height: auto;
-  }
-  #header-nav-mega .level1 > .wrapper-sub-menu > .sub-menu {
-    min-height: var(--min-height);
-  }
-  #header-nav-mega .is-submenu-open > .level1 {
-    height: var(--height);
-    pointer-events: auto;
-  }
-  #header-nav-mega:not(.has-submenu-controls) li:hover > .level1, #header-nav-mega:not(.has-submenu-controls) li:focus-within > .level1 {
-    visibility: visible;
-    pointer-events: auto;
-    height: auto;
-    transition-delay: 0s;
-  }
-  #header-nav-mega:not(.has-submenu-controls) li .level1 > .wrapper-sub-menu > .sub-menu,
-  #header-nav-mega:not(.has-submenu-controls) li .level1.right > .wrapper-sub-menu > .sub-menu {
-    height: auto;
-    position: static;
-  }
-  #header-nav-mega .nav-menu,
-  #header-nav-mega #nav {
-    align-items: center;
-    height: 100%;
-  }
-  #header-nav-mega #nav {
-    gap: 2rem;
-  }
-}
-@media (max-width: 767px) {
-  #header-nav-mega .level1 > .wrapper-sub-menu > .sub-menu {
-    height: auto;
-    width: 100%;
-    margin-left: 0;
-    margin-right: 0;
-    padding-left: 0;
-  }
-  #header-nav-mega .submenu-toggle {
-    display: inline-flex;
-    margin-left: auto;
-  }
-  #header-nav-mega .level1 {
-    display: none;
-    position: static;
-    border: 0;
-    height: auto;
-    overflow: visible;
-    transition: none;
-    width: 100%;
-  }
-  #header-nav-mega .level1::before {
-    display: none;
-  }
-  #header-nav-mega .is-submenu-open > .level1 {
-    display: block;
-  }
-  #header-nav-mega .nav-menu li {
-    position: relative;
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    height: auto;
-    width: 100%;
-  }
-  #header-nav-mega .sub-menu {
-    position: static;
-    min-width: 0;
-    padding-block: 0.5rem;
-    border: 0;
-    margin-left: 2rem;
-    display: flex;
-    flex: 0 0 auto;
-    align-items: start;
-    gap: 4rem;
-  }
-  #header-nav-mega:not(.has-submenu-controls) .level1 {
-    display: block;
-    visibility: visible;
-    pointer-events: auto;
-  }
-  #header-nav-mega .btn-nav {
-    display: flex;
-  }
-  #header-nav-mega #nav {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 3rem;
-    height: 100vh;
-    height: 100dvh;
-    padding: var(--header-height) var(--ctr-offset) var(--ctr-offset);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    color: var(--color-text);
-    background: var(--color-bg);
-    visibility: hidden;
-    pointer-events: none;
-    transform: translateX(-100%);
-  }
-  #header-nav-mega.is-nav-animating #nav {
-    transition: visibility 0.2s ease, transform 0.25s ease;
-  }
-  #header-nav-mega .nav-menu {
-    flex: 0 0 auto;
-    align-items: flex-start;
-    flex-direction: column;
-  }
-  #header-nav-mega.is-open #nav {
-    visibility: visible;
-    pointer-events: auto;
-    transform: translateX(0);
-  }
-  #header-nav-mega.is-open {
-    color: var(--color-text);
-  }
-}
-@media (min-width: 768px) and (hover: none) {
-  #header-nav-mega .submenu-toggle {
-    display: inline-flex;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  #header-nav-mega {
-    transition: none;
-  }
-  #header-nav-mega.is-scroll-ready,
-  #header-nav-mega .level1,
-  #header-nav-mega .sub-menu,
-  #header-nav-mega .submenu-caret,
-  #header-nav-mega .btn-nav span,
-  #header-nav-mega .btn-nav-line, #header-nav-mega.is-nav-animating #nav {
-    transition: none;
-  }
-}
-
-#header-nav-cta {
-  position: fixed;
-  inset: 0 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  height: var(--header-height);
-  padding-inline: var(--ctr-offset);
-  border-bottom: 1px solid var(--color-border);
-  color: var(--color-text);
-  background: color-mix(in srgb, var(--color-bg) 94%, transparent);
-  backdrop-filter: blur(1.2rem);
-  z-index: 100;
-  transition: background-color 0.2s ease, transform 0.3s ease;
-}
-#header-nav-cta .header-nav-menu {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-}
-#header-nav-cta #nav {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-}
-#header-nav-cta .header-nav-logo {
-  margin-right: auto;
-}
-#header-nav-cta .header-nav-menu a {
-  display: inline-flex;
-  padding-block: 0.8rem;
-  font-weight: 500;
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-underline-offset: 0.3em;
-}
-#header-nav-cta .header-nav-menu a:hover, #header-nav-cta .header-nav-menu a[aria-current=page] {
-  color: var(--color-2);
-  text-decoration-color: currentColor;
-}
-#header-nav-cta .header-nav-menu a:focus-visible {
-  outline: 2px solid var(--color-2);
-  outline-offset: 0.3rem;
-}
-#header-nav-cta .btn-nav {
-  display: none;
-  -webkit-appearance: none;
-          appearance: none;
-  position: relative;
-  z-index: 2;
-  flex: 0 0 auto;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  width: 4.8rem;
-  height: 4.8rem;
-  margin: 0;
-  padding: 0;
-  border: 1px solid currentColor;
-  border-radius: var(--radius);
-  color: inherit;
-  background: transparent;
-  cursor: pointer;
-}
-#header-nav-cta .btn-nav span {
-  display: block;
-  width: 2rem;
-  height: 0.2rem;
-  border-radius: 999rem;
-  background: currentColor;
-  transform-origin: center;
-  transition: opacity 0.2s ease, transform 0.25s ease;
-}
-#header-nav-cta .btn-nav:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
-}
-#header-nav-cta .btn-nav[aria-expanded=true] span:nth-child(1) {
-  transform: translateY(0.6rem) rotate(45deg);
-}
-#header-nav-cta .btn-nav[aria-expanded=true] span:nth-child(2) {
-  opacity: 0;
-  transform: scaleX(0.4);
-}
-#header-nav-cta .btn-nav[aria-expanded=true] span:nth-child(3) {
-  transform: translateY(-0.6rem) rotate(-45deg);
-}
-@media (min-width: 768px) {
-  #header-nav-cta .header-nav-logo {
-    margin-right: 0;
-  }
-  #header-nav-cta #nav {
-    flex: 1;
-    min-width: 0;
-  }
-  #header-nav-cta .header-nav-menu {
-    margin-inline: auto;
-    flex-wrap: wrap;
-  }
-  #header-nav-cta .header-nav-action {
-    flex-shrink: 0;
-  }
-}
-@media (max-width: 767px) {
-  #header-nav-cta .btn-nav {
-    display: flex;
-  }
-  #header-nav-cta #nav {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 3rem;
-    height: 100vh;
-    height: 100dvh;
-    padding: var(--header-height) var(--ctr-offset) var(--ctr-offset);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    color: var(--color-text);
-    background: var(--header-nav-menu-background, var(--color-bg));
-    visibility: hidden;
-    pointer-events: none;
-    transform: translateX(-100%);
-  }
-  #header-nav-cta.is-nav-animating #nav {
-    transition: visibility 0.2s ease, transform 0.25s ease;
-  }
-  #header-nav-cta .header-nav-menu {
-    flex: 0 0 auto;
-    align-items: flex-start;
-    flex-direction: column;
-  }
-  #header-nav-cta.is-open #nav {
-    visibility: visible;
-    pointer-events: auto;
-    transform: translateX(0);
-  }
-  #header-nav-cta.is-open {
-    color: var(--color-text);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  #header-nav-cta {
-    transition: none;
-  }
-  #header-nav-cta .btn-nav span, #header-nav-cta.is-nav-animating #nav {
-    transition: none;
-  }
-}
-
-#header-nav-minimal {
-  position: fixed;
-  inset: 0 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  height: var(--header-height);
-  padding-inline: var(--ctr-offset);
-  border-bottom: 1px solid var(--color-border);
-  color: var(--color-text);
-  background: color-mix(in srgb, var(--color-bg) 94%, transparent);
-  backdrop-filter: blur(1.2rem);
-  z-index: 100;
-  transition: background-color 0.2s ease, transform 0.3s ease;
-}
-#header-nav-minimal .header-nav-menu {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-}
-#header-nav-minimal #nav {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-}
-#header-nav-minimal .header-nav-logo {
-  margin-right: auto;
-}
-#header-nav-minimal .header-nav-menu a {
-  display: inline-flex;
-  padding-block: 0.8rem;
-  font-weight: 500;
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-underline-offset: 0.3em;
-}
-#header-nav-minimal .header-nav-menu a:hover, #header-nav-minimal .header-nav-menu a[aria-current=page] {
-  color: var(--color-2);
-  text-decoration-color: currentColor;
-}
-#header-nav-minimal .header-nav-menu a:focus-visible {
-  outline: 2px solid var(--color-2);
-  outline-offset: 0.3rem;
-}
-#header-nav-minimal .btn-nav {
-  display: flex;
-  -webkit-appearance: none;
-          appearance: none;
-  position: relative;
-  z-index: 2;
-  flex: 0 0 auto;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  width: 4.8rem;
-  height: 4.8rem;
-  margin: 0;
-  padding: 0;
-  border: 1px solid currentColor;
-  border-radius: var(--radius);
-  color: inherit;
-  background: transparent;
-  cursor: pointer;
-}
-#header-nav-minimal .btn-nav span {
-  display: block;
-  width: 2rem;
-  height: 0.2rem;
-  border-radius: 999rem;
-  background: currentColor;
-  transform-origin: center;
-  transition: opacity 0.2s ease, transform 0.25s ease;
-}
-#header-nav-minimal .btn-nav:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
-}
-#header-nav-minimal .btn-nav[aria-expanded=true] span:nth-child(1) {
-  transform: translateY(0.6rem) rotate(45deg);
-}
-#header-nav-minimal .btn-nav[aria-expanded=true] span:nth-child(2) {
-  opacity: 0;
-  transform: scaleX(0.4);
-}
-#header-nav-minimal .btn-nav[aria-expanded=true] span:nth-child(3) {
-  transform: translateY(-0.6rem) rotate(-45deg);
-}
-#header-nav-minimal #nav {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 3rem;
-  height: 100vh;
-  height: 100dvh;
-  padding: var(--header-height) var(--ctr-offset) var(--ctr-offset);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  color: var(--color-text);
-  background: var(--header-nav-menu-background, var(--color-bg));
-  visibility: hidden;
-  pointer-events: none;
-  transform: translateX(-100%);
-}
-#header-nav-minimal.is-nav-animating #nav {
-  transition: visibility 0.2s ease, transform 0.25s ease;
-}
-#header-nav-minimal .header-nav-menu {
-  flex: 0 0 auto;
-  align-items: flex-start;
-  flex-direction: column;
-}
-#header-nav-minimal.is-open #nav {
-  visibility: visible;
-  pointer-events: auto;
-  transform: translateX(0);
-}
-#header-nav-minimal.is-open {
-  color: var(--color-text);
-}
-@media (prefers-reduced-motion: reduce) {
-  #header-nav-minimal {
-    transition: none;
-  }
-  #header-nav-minimal .btn-nav span, #header-nav-minimal.is-nav-animating #nav {
-    transition: none;
-  }
-}
-
-#header-nav-centered {
-  position: fixed;
-  inset: 0 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  height: var(--header-height);
-  padding-inline: var(--ctr-offset);
-  border-bottom: 1px solid var(--color-border);
-  color: var(--color-text);
-  background: color-mix(in srgb, var(--color-bg) 94%, transparent);
-  backdrop-filter: blur(1.2rem);
-  z-index: 100;
-  transition: background-color 0.2s ease, transform 0.3s ease;
-}
-#header-nav-centered .header-nav-menu {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-}
-#header-nav-centered #nav {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-}
-#header-nav-centered .header-nav-logo {
-  margin-right: auto;
-}
-#header-nav-centered .header-nav-menu a {
-  display: inline-flex;
-  padding-block: 0.8rem;
-  font-weight: 500;
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-underline-offset: 0.3em;
-}
-#header-nav-centered .header-nav-menu a:hover, #header-nav-centered .header-nav-menu a[aria-current=page] {
-  color: var(--color-2);
-  text-decoration-color: currentColor;
-}
-#header-nav-centered .header-nav-menu a:focus-visible {
-  outline: 2px solid var(--color-2);
-  outline-offset: 0.3rem;
-}
-#header-nav-centered .btn-nav {
-  display: none;
-  -webkit-appearance: none;
-          appearance: none;
-  position: relative;
-  z-index: 2;
-  flex: 0 0 auto;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  width: 4.8rem;
-  height: 4.8rem;
-  margin: 0;
-  padding: 0;
-  border: 1px solid currentColor;
-  border-radius: var(--radius);
-  color: inherit;
-  background: transparent;
-  cursor: pointer;
-}
-#header-nav-centered .btn-nav span {
-  display: block;
-  width: 2rem;
-  height: 0.2rem;
-  border-radius: 999rem;
-  background: currentColor;
-  transform-origin: center;
-  transition: opacity 0.2s ease, transform 0.25s ease;
-}
-#header-nav-centered .btn-nav:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
-}
-#header-nav-centered .btn-nav[aria-expanded=true] span:nth-child(1) {
-  transform: translateY(0.6rem) rotate(45deg);
-}
-#header-nav-centered .btn-nav[aria-expanded=true] span:nth-child(2) {
-  opacity: 0;
-  transform: scaleX(0.4);
-}
-#header-nav-centered .btn-nav[aria-expanded=true] span:nth-child(3) {
-  transform: translateY(-0.6rem) rotate(-45deg);
-}
-@media (min-width: 768px) {
-  #header-nav-centered {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  }
-  #header-nav-centered .header-nav-logo {
-    grid-area: 1/2;
-    margin: 0;
-    z-index: 1;
-  }
-  #header-nav-centered #nav {
-    grid-area: 1/1/2/-1;
-    display: grid;
-    grid-template-columns: subgrid;
-  }
-  #header-nav-centered .header-nav-menu {
-    grid-column: 1;
-    min-width: 0;
-    flex-wrap: wrap;
-  }
-  #header-nav-centered .header-nav-menu-secondary {
-    grid-column: 3;
-    justify-content: flex-end;
-  }
-}
-@media (max-width: 767px) {
-  #header-nav-centered .btn-nav {
-    display: flex;
-  }
-  #header-nav-centered #nav {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 3rem;
-    height: 100vh;
-    height: 100dvh;
-    padding: var(--header-height) var(--ctr-offset) var(--ctr-offset);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    color: var(--color-text);
-    background: var(--header-nav-menu-background, var(--color-bg));
-    visibility: hidden;
-    pointer-events: none;
-    transform: translateX(-100%);
-  }
-  #header-nav-centered.is-nav-animating #nav {
-    transition: visibility 0.2s ease, transform 0.25s ease;
-  }
-  #header-nav-centered .header-nav-menu {
-    flex: 0 0 auto;
-    align-items: flex-start;
-    flex-direction: column;
-  }
-  #header-nav-centered.is-open #nav {
-    visibility: visible;
-    pointer-events: auto;
-    transform: translateX(0);
-  }
-  #header-nav-centered.is-open {
-    color: var(--color-text);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  #header-nav-centered {
-    transition: none;
-  }
-  #header-nav-centered .btn-nav span, #header-nav-centered.is-nav-animating #nav {
-    transition: none;
-  }
-}
-
-#header-nav-search {
-  position: fixed;
-  inset: 0 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  height: var(--header-height);
-  padding-inline: var(--ctr-offset);
-  border-bottom: 1px solid var(--color-border);
-  color: var(--color-text);
-  background: color-mix(in srgb, var(--color-bg) 94%, transparent);
-  backdrop-filter: blur(1.2rem);
-  z-index: 100;
-  transition: background-color 0.2s ease, transform 0.3s ease;
-}
-#header-nav-search .header-nav-menu {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-}
-#header-nav-search #nav {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-}
-#header-nav-search .header-search {
-  width: clamp(22rem, 24vw, 34rem);
-}
-#header-nav-search .header-search input[type=search] {
-  padding-block: 0.9rem;
-}
-#header-nav-search .header-search .search-submit {
-  min-width: auto;
-  padding-block: 0.9rem;
-}
-#header-nav-search .header-nav-logo {
-  margin-right: auto;
-}
-#header-nav-search .header-nav-menu a {
-  display: inline-flex;
-  padding-block: 0.8rem;
-  font-weight: 500;
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-underline-offset: 0.3em;
-}
-#header-nav-search .header-nav-menu a:hover, #header-nav-search .header-nav-menu a[aria-current=page] {
-  color: var(--color-2);
-  text-decoration-color: currentColor;
-}
-#header-nav-search .header-nav-menu a:focus-visible {
-  outline: 2px solid var(--color-2);
-  outline-offset: 0.3rem;
-}
-#header-nav-search .btn-nav {
-  display: none;
-  -webkit-appearance: none;
-          appearance: none;
-  position: relative;
-  z-index: 2;
-  flex: 0 0 auto;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  width: 4.8rem;
-  height: 4.8rem;
-  margin: 0;
-  padding: 0;
-  border: 1px solid currentColor;
-  border-radius: var(--radius);
-  color: inherit;
-  background: transparent;
-  cursor: pointer;
-}
-#header-nav-search .btn-nav span {
-  display: block;
-  width: 2rem;
-  height: 0.2rem;
-  border-radius: 999rem;
-  background: currentColor;
-  transform-origin: center;
-  transition: opacity 0.2s ease, transform 0.25s ease;
-}
-#header-nav-search .btn-nav:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
-}
-#header-nav-search .btn-nav[aria-expanded=true] span:nth-child(1) {
-  transform: translateY(0.6rem) rotate(45deg);
-}
-#header-nav-search .btn-nav[aria-expanded=true] span:nth-child(2) {
-  opacity: 0;
-  transform: scaleX(0.4);
-}
-#header-nav-search .btn-nav[aria-expanded=true] span:nth-child(3) {
-  transform: translateY(-0.6rem) rotate(-45deg);
-}
-@media (max-width: 767px) {
-  #header-nav-search .btn-nav {
-    display: flex;
-  }
-  #header-nav-search #nav {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 3rem;
-    height: 100vh;
-    height: 100dvh;
-    padding: var(--header-height) var(--ctr-offset) var(--ctr-offset);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    color: var(--color-text);
-    background: var(--header-nav-menu-background, var(--color-bg));
-    visibility: hidden;
-    pointer-events: none;
-    transform: translateX(-100%);
-  }
-  #header-nav-search.is-nav-animating #nav {
-    transition: visibility 0.2s ease, transform 0.25s ease;
-  }
-  #header-nav-search .header-nav-menu {
-    flex: 0 0 auto;
-    align-items: flex-start;
-    flex-direction: column;
-  }
-  #header-nav-search .header-search {
-    flex: 0 0 auto;
-    width: 100%;
-    max-width: 64rem;
-  }
-  #header-nav-search.is-open #nav {
-    visibility: visible;
-    pointer-events: auto;
-    transform: translateX(0);
-  }
-  #header-nav-search.is-open {
-    color: var(--color-text);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  #header-nav-search {
-    transition: none;
-  }
-  #header-nav-search .btn-nav span, #header-nav-search.is-nav-animating #nav {
-    transition: none;
-  }
-}
-
-@media (min-width: 768px) {
-  :root:has(#header-nav-search) {
-    --header-height: 13rem;
-  }
-  #header-nav-search #nav {
-    flex: 1;
-    min-width: 0;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 1rem;
-  }
-  #header-nav-search .header-search {
-    order: -1;
-    width: 100%;
-    max-width: 80rem;
-  }
-  #header-nav-search .header-nav-menu {
-    flex-wrap: wrap;
-  }
-}
-#header-nav-topbar {
-  position: fixed;
-  inset: 0 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  height: var(--header-height);
-  padding-inline: var(--ctr-offset);
-  border-bottom: 1px solid var(--color-border);
-  color: var(--color-text);
-  background: color-mix(in srgb, var(--color-bg) 94%, transparent);
-  backdrop-filter: blur(1.2rem);
-  z-index: 100;
-  transition: background-color 0.2s ease, transform 0.3s ease;
-}
-#header-nav-topbar .header-nav-menu {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-}
-#header-nav-topbar #nav {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-}
-#header-nav-topbar .header-search {
-  width: clamp(22rem, 24vw, 34rem);
-}
-#header-nav-topbar .header-search input[type=search] {
-  padding-block: 0.9rem;
-}
-#header-nav-topbar .header-search .search-submit {
-  min-width: auto;
-  padding-block: 0.9rem;
-}
-#header-nav-topbar .header-nav-logo {
-  margin-right: auto;
-}
-#header-nav-topbar .header-nav-menu a {
-  display: inline-flex;
-  padding-block: 0.8rem;
-  font-weight: 500;
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-underline-offset: 0.3em;
-}
-#header-nav-topbar .header-nav-menu a:hover, #header-nav-topbar .header-nav-menu a[aria-current=page] {
-  color: var(--color-2);
-  text-decoration-color: currentColor;
-}
-#header-nav-topbar .header-nav-menu a:focus-visible {
-  outline: 2px solid var(--color-2);
-  outline-offset: 0.3rem;
-}
-#header-nav-topbar .btn-nav {
-  display: none;
-  -webkit-appearance: none;
-          appearance: none;
-  position: relative;
-  z-index: 2;
-  flex: 0 0 auto;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  width: 4.8rem;
-  height: 4.8rem;
-  margin: 0;
-  padding: 0;
-  border: 1px solid currentColor;
-  border-radius: var(--radius);
-  color: inherit;
-  background: transparent;
-  cursor: pointer;
-}
-#header-nav-topbar .btn-nav span {
-  display: block;
-  width: 2rem;
-  height: 0.2rem;
-  border-radius: 999rem;
-  background: currentColor;
-  transform-origin: center;
-  transition: opacity 0.2s ease, transform 0.25s ease;
-}
-#header-nav-topbar .btn-nav:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
-}
-#header-nav-topbar .btn-nav[aria-expanded=true] span:nth-child(1) {
-  transform: translateY(0.6rem) rotate(45deg);
-}
-#header-nav-topbar .btn-nav[aria-expanded=true] span:nth-child(2) {
-  opacity: 0;
-  transform: scaleX(0.4);
-}
-#header-nav-topbar .btn-nav[aria-expanded=true] span:nth-child(3) {
-  transform: translateY(-0.6rem) rotate(-45deg);
-}
-@media (max-width: 767px) {
-  #header-nav-topbar .btn-nav {
-    display: flex;
-  }
-  #header-nav-topbar #nav {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 3rem;
-    height: 100vh;
-    height: 100dvh;
-    padding: var(--header-height) var(--ctr-offset) var(--ctr-offset);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    color: var(--color-text);
-    background: var(--header-nav-menu-background, var(--color-bg));
-    visibility: hidden;
-    pointer-events: none;
-    transform: translateX(-100%);
-  }
-  #header-nav-topbar.is-nav-animating #nav {
-    transition: visibility 0.2s ease, transform 0.25s ease;
-  }
-  #header-nav-topbar .header-nav-menu {
-    flex: 0 0 auto;
-    align-items: flex-start;
-    flex-direction: column;
-  }
-  #header-nav-topbar .header-search {
-    flex: 0 0 auto;
-    width: 100%;
-    max-width: 64rem;
-  }
-  #header-nav-topbar.is-open #nav {
-    visibility: visible;
-    pointer-events: auto;
-    transform: translateX(0);
-  }
-  #header-nav-topbar.is-open {
-    color: var(--color-text);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  #header-nav-topbar {
-    transition: none;
-  }
-  #header-nav-topbar .btn-nav span, #header-nav-topbar.is-nav-animating #nav {
-    transition: none;
-  }
-}
-
-:root:has(#header-nav-topbar) {
-  --header-height: 12rem;
-}
-
-#header-nav-topbar {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  grid-template-rows: 3rem minmax(0, 1fr);
-  gap: 0 2rem;
-}
-#header-nav-topbar .header-nav-utility {
-  grid-area: 1/1/2/-1;
-  justify-self: end;
-  font-size: 1.2rem;
-}
-#header-nav-topbar .header-nav-utility a {
-  padding-block: 0.3rem;
-}
-#header-nav-topbar .header-nav-logo {
-  grid-area: 2/1;
-}
-#header-nav-topbar #nav {
-  grid-area: 2/2;
-  justify-content: flex-end;
-}
-#header-nav-topbar .btn-nav {
-  grid-area: 2/2;
-  justify-self: end;
-}
-
-@media (max-width: 767px) {
-  :root:has(#header-nav-topbar) {
-    --header-height: 10rem;
-  }
-  #header-nav-topbar .header-nav-utility {
-    max-width: 100%;
-    overflow-x: auto;
-  }
-  #header-nav-topbar .header-nav-utility .header-nav-menu {
-    flex-direction: row;
-    white-space: nowrap;
-  }
-  #header-nav-topbar #nav {
-    justify-content: flex-start;
-  }
-}
-#header-nav-commerce {
-  position: fixed;
-  inset: 0 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  height: var(--header-height);
-  padding-inline: var(--ctr-offset);
-  border-bottom: 1px solid var(--color-border);
-  color: var(--color-text);
-  background: color-mix(in srgb, var(--color-bg) 94%, transparent);
-  backdrop-filter: blur(1.2rem);
-  z-index: 100;
-  transition: background-color 0.2s ease, transform 0.3s ease;
-}
-#header-nav-commerce .header-nav-menu {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-}
-#header-nav-commerce #nav {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-}
-#header-nav-commerce .header-search {
-  width: clamp(22rem, 24vw, 34rem);
-}
-#header-nav-commerce .header-search input[type=search] {
-  padding-block: 0.9rem;
-}
-#header-nav-commerce .header-search .search-submit {
-  min-width: auto;
-  padding-block: 0.9rem;
-}
-#header-nav-commerce .header-nav-logo {
-  margin-right: auto;
-}
-#header-nav-commerce .header-nav-menu a {
-  display: inline-flex;
-  padding-block: 0.8rem;
-  font-weight: 500;
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-underline-offset: 0.3em;
-}
-#header-nav-commerce .header-nav-menu a:hover, #header-nav-commerce .header-nav-menu a[aria-current=page] {
-  color: var(--color-2);
-  text-decoration-color: currentColor;
-}
-#header-nav-commerce .header-nav-menu a:focus-visible {
-  outline: 2px solid var(--color-2);
-  outline-offset: 0.3rem;
-}
-#header-nav-commerce .btn-nav {
-  display: none;
-  -webkit-appearance: none;
-          appearance: none;
-  position: relative;
-  z-index: 2;
-  flex: 0 0 auto;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  width: 4.8rem;
-  height: 4.8rem;
-  margin: 0;
-  padding: 0;
-  border: 1px solid currentColor;
-  border-radius: var(--radius);
-  color: inherit;
-  background: transparent;
-  cursor: pointer;
-}
-#header-nav-commerce .btn-nav span {
-  display: block;
-  width: 2rem;
-  height: 0.2rem;
-  border-radius: 999rem;
-  background: currentColor;
-  transform-origin: center;
-  transition: opacity 0.2s ease, transform 0.25s ease;
-}
-#header-nav-commerce .btn-nav:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
-}
-#header-nav-commerce .btn-nav[aria-expanded=true] span:nth-child(1) {
-  transform: translateY(0.6rem) rotate(45deg);
-}
-#header-nav-commerce .btn-nav[aria-expanded=true] span:nth-child(2) {
-  opacity: 0;
-  transform: scaleX(0.4);
-}
-#header-nav-commerce .btn-nav[aria-expanded=true] span:nth-child(3) {
-  transform: translateY(-0.6rem) rotate(-45deg);
-}
-@media (max-width: 767px) {
-  #header-nav-commerce .btn-nav {
-    display: flex;
-  }
-  #header-nav-commerce #nav {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 3rem;
-    height: 100vh;
-    height: 100dvh;
-    padding: var(--header-height) var(--ctr-offset) var(--ctr-offset);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    color: var(--color-text);
-    background: var(--header-nav-menu-background, var(--color-bg));
-    visibility: hidden;
-    pointer-events: none;
-    transform: translateX(-100%);
-  }
-  #header-nav-commerce.is-nav-animating #nav {
-    transition: visibility 0.2s ease, transform 0.25s ease;
-  }
-  #header-nav-commerce .header-nav-menu {
-    flex: 0 0 auto;
-    align-items: flex-start;
-    flex-direction: column;
-  }
-  #header-nav-commerce .header-search {
-    flex: 0 0 auto;
-    width: 100%;
-    max-width: 64rem;
-  }
-  #header-nav-commerce.is-open #nav {
-    visibility: visible;
-    pointer-events: auto;
-    transform: translateX(0);
-  }
-  #header-nav-commerce.is-open {
-    color: var(--color-text);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  #header-nav-commerce {
-    transition: none;
-  }
-  #header-nav-commerce .btn-nav span, #header-nav-commerce.is-nav-animating #nav {
-    transition: none;
-  }
-}
-
-@media (min-width: 768px) {
-  :root:has(#header-nav-commerce) {
-    --header-height: 13rem;
-  }
-  #header-nav-commerce #nav {
-    flex: 1;
-    min-width: 0;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 1rem 2rem;
-  }
-  #header-nav-commerce #nav > .header-nav-menu {
-    grid-area: 2/1/3/-1;
-    flex-wrap: wrap;
-  }
-  #header-nav-commerce .header-search {
-    grid-area: 1/1;
-    width: 100%;
-  }
-  #header-nav-commerce .header-nav-tools {
-    grid-area: 1/2;
-  }
-}
-.title {
-  text-wrap: balance;
-}
-.title strong {
-  color: var(--color-2);
-}
-
-.title-1 {
-  font-size: clamp(4.4rem, 8vw, 8rem);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 1;
-}
-
-.title-2 {
-  font-size: clamp(3.2rem, 5vw, 5.6rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-}
-
-.title-2-bis {
-  font-size: clamp(2.4rem, 3vw, 3.2rem);
-  font-weight: 600;
-  line-height: 1.15;
-}
-
-.title-3 {
-  font-size: clamp(2rem, 2.4vw, 2.6rem);
-  font-weight: 600;
-  line-height: 1.2;
-}
-
-.title-4 {
-  font-size: clamp(1.8rem, 2vw, 2.2rem);
-  font-weight: 600;
-  line-height: 1.25;
-}
-
-/* rich text */
-.rte {
-  line-height: 1.6;
-  display: flex;
-  flex-direction: column;
-  gap: 3rem;
-}
-.rte h2 {
-  font-size: 2rem;
-  font-weight: 700;
-}
-.rte h3 {
-  font-size: 1.8rem;
-  font-weight: 600;
-}
-.rte h4,
-.rte h5 {
-  font-size: 1.6rem;
-  font-weight: 700;
-}
-.rte :is(h2, h3, h4, h5) {
-  margin-top: 1rem;
-}
-.rte > :is(h2, h3, h4, h5):first-child {
-  margin-top: 0;
-}
-.rte hr {
-  margin: 0;
-  border: none;
-  border-top: 1px dashed currentColor;
-}
-.rte ul,
-.rte ol {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-}
-.rte ul ul,
-.rte ul ol,
-.rte ol ul,
-.rte ol ol {
-  margin-top: 1.4rem;
-  padding-left: 2rem;
-}
-.rte ul li::marker,
-.rte ol li::marker {
-  color: var(--color-2);
-}
-.rte ul {
-  list-style: inside disc;
-}
-.rte ol {
-  list-style: inside decimal;
-}
-.rte ol li::marker {
-  font-weight: 400;
-}
-.rte small {
-  font-weight: 400;
-}
-.rte a {
-  text-decoration: underline;
-  color: var(--color-2);
-  font-weight: 700;
-  overflow-wrap: anywhere;
-}
-.rte a[target=_blank]:after {
-  content: "";
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  margin-left: 0.4rem;
-  background-color: currentColor;
-  -webkit-mask: url("data:image/svg+xml, %3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20width%3D%2224px%22%20height%3D%2224px%22%3E%3Cpath%20d%3D%22M%205%203%20C%203.9069372%203%203%203.9069372%203%205%20L%203%2019%20C%203%2020.093063%203.9069372%2021%205%2021%20L%2019%2021%20C%2020.093063%2021%2021%2020.093063%2021%2019%20L%2021%2012%20L%2019%2012%20L%2019%2019%20L%205%2019%20L%205%205%20L%2012%205%20L%2012%203%20L%205%203%20z%20M%2014%203%20L%2014%205%20L%2017.585938%205%20L%208.2929688%2014.292969%20L%209.7070312%2015.707031%20L%2019%206.4140625%20L%2019%2010%20L%2021%2010%20L%2021%203%20L%2014%203%20z%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;
-          mask: url("data:image/svg+xml, %3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20width%3D%2224px%22%20height%3D%2224px%22%3E%3Cpath%20d%3D%22M%205%203%20C%203.9069372%203%203%203.9069372%203%205%20L%203%2019%20C%203%2020.093063%203.9069372%2021%205%2021%20L%2019%2021%20C%2020.093063%2021%2021%2020.093063%2021%2019%20L%2021%2012%20L%2019%2012%20L%2019%2019%20L%205%2019%20L%205%205%20L%2012%205%20L%2012%203%20L%205%203%20z%20M%2014%203%20L%2014%205%20L%2017.585938%205%20L%208.2929688%2014.292969%20L%209.7070312%2015.707031%20L%2019%206.4140625%20L%2019%2010%20L%2021%2010%20L%2021%203%20L%2014%203%20z%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;
-}
-.rte blockquote {
-  max-width: 80rem;
-  padding-left: 2rem;
-  border-left: 0.3rem solid var(--color-2);
-}
-.rte blockquote p {
-  font-size: 2.2rem;
-  line-height: 1.4;
-}
-.rte table {
-  width: 100%;
-  border-collapse: collapse;
-}
-.rte th,
-.rte td {
-  padding: 1rem;
-  border: 1px solid currentColor;
-  text-align: left;
-  vertical-align: top;
-}
-.rte th {
-  font-weight: 700;
-}
-.rte img {
-  max-width: 100%;
-  height: auto;
-}
-@media (min-width: 1025px) {
-  .rte h2 {
-    font-size: 2.8rem;
-  }
-  .rte h3 {
-    font-size: 2.2rem;
-  }
-}
-
-.intro {
-  font-size: 1.8rem;
-  line-height: 1.4;
-}
-@media (min-width: 1025px) {
-  .intro {
-    font-size: 2rem;
-  }
-}
-
-.btn {
-  --btn-bg: initial;
-  --btn-color: initial;
-  --btn-border: initial;
-  --btn-hover-bg: initial;
-  --btn-hover-color: initial;
-  font-size: 1.4rem;
-  font-weight: 400;
-  line-height: 2rem;
-  box-sizing: border-box;
-  padding: 1.5rem 2.4rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.8rem;
-  border-radius: var(--radius);
-  text-align: center;
-  background: var(--btn-bg, transparent);
-  color: var(--btn-color, inherit);
-  border: var(--btn-border, 0);
-}
-.btn.icon-first > svg {
-  order: -1;
-}
-.card:hover .btn, .btn:hover {
-  background: var(--btn-hover-bg, var(--btn-bg, transparent));
-  color: var(--btn-hover-color, var(--btn-color, inherit));
-}
-.btn:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
-}
-.btn .icon {
-  height: auto;
-}
-.btn:disabled, .btn[aria-disabled=true] {
-  opacity: 0.5;
-  pointer-events: none;
-}
-@media (max-width: 767px) {
-  .btn {
-    font-size: 1.2rem;
-    line-height: 1.8rem;
-    padding: 1rem 1.6rem;
-  }
-}
-
-.btn-solid {
-  --btn-bg: var(--color-2);
-  --btn-color: var(--color-text-invert);
-  --btn-hover-bg: color-mix(in srgb, var(--color-1) 86%, #fff);
-  --btn-hover-color: var(--color-text-invert);
-}
-.btn-solid.btn-invert {
-  --btn-bg: var(--bg-action);
-  --btn-color: var(--bg-action-text);
-  --btn-hover-bg: var(--bg-action-hover);
-  --btn-hover-color: var(--bg-action-hover-text);
-}
-
-.btn-outline {
-  --btn-color: var(--bg-action);
-  --btn-border: 1px solid currentColor;
-}
-
-.btn-ghost {
-  --btn-color: var(--bg-action);
-  --btn-hover-bg: color-mix(in srgb, var(--bg-action) 10%, transparent);
-}
-
-.link {
-  --link-color: var(--color-2);
-  --link-color-hover: var(--link-color);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.8rem;
-  color: var(--link-color);
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-underline-offset: 0.25em;
-}
-.link.icon-first > svg {
-  order: -1;
-}
-.link.link-invert {
-  --link-color: var(--bg-text);
-  --link-color-hover: var(--link-color);
-}
-.link:hover {
-  color: var(--link-color-hover, var(--link-color));
-  text-decoration-color: currentColor;
-}
-.link:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
-  text-decoration: underline;
-}
-.link:disabled, .link[aria-disabled=true] {
-  opacity: 0.5;
-  pointer-events: none;
-}
-
-.list {
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(var(--list-columns, 1), 1fr);
-  gap: var(--list-gap, var(--gap));
-}
-
-.list-flex {
-  width: 100%;
-  display: flex;
-  gap: var(--list-gap, var(--gap));
-}
-.list-flex > .item {
-  flex: 1;
-}
-
-.component-header {
-  display: grid;
-  gap: var(--gap);
-}
-
-.search-form {
-  max-width: 64rem;
-}
-.search-form .search-field {
-  align-items: stretch;
-  display: flex;
-  gap: 0.8rem;
-}
-.search-form input[type=search] {
-  -webkit-appearance: none;
-          appearance: none;
-  background: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  box-sizing: border-box;
-  color: var(--color-text);
-  flex: 1 1 auto;
-  font: inherit;
-  line-height: 2rem;
-  min-width: 0;
-  padding: 1.2rem 1.4rem;
-  width: 100%;
-}
-.search-form input[type=search]::placeholder {
-  color: color-mix(in srgb, var(--color-text) 62%, #fff);
-  opacity: 1;
-}
-.search-form input[type=search]:focus-visible {
-  border-color: var(--color-2);
-  outline: 3px solid color-mix(in srgb, var(--color-2) 28%, transparent);
-  outline-offset: 2px;
-}
-.search-form .search-submit {
-  align-items: center;
-  background: var(--color-2);
-  border-radius: var(--radius);
-  box-sizing: border-box;
-  color: var(--color-text-invert);
-  display: inline-flex;
-  flex: 0 0 auto;
-  font-weight: 600;
-  justify-content: center;
-  line-height: 2rem;
-  min-width: 12rem;
-  padding: 1.2rem 1.6rem;
-  transition: background 0.3s ease;
-}
-.search-form .search-submit:hover {
-  background: color-mix(in srgb, var(--color-2) 86%, #000);
-}
-.search-form .search-submit:focus-visible {
-  outline: 3px solid color-mix(in srgb, var(--color-2) 35%, transparent);
-  outline-offset: 3px;
-}
-@media (max-width: 540px) {
-  .search-form .search-field {
-    flex-direction: column;
-  }
-  .search-form .search-submit {
-    width: 100%;
-  }
-}
-
-.picture {
-  width: 100%;
-}
-.picture > img {
-  width: 100%;
-  height: auto;
-}
-.picture.cover {
-  overflow: hidden;
-}
-.picture.cover > img {
-  height: 100%;
-  object-fit: cover;
-}
-
-/*# sourceMappingURL=critical.css.map*/</style>
 
 	<title>Starter kit 2027</title>
 	<meta property="og:locale" content="fr_FR" />
@@ -3220,7 +27,20 @@ html.lenis body {
 
 
 <link rel='stylesheet' id='theme-design-system-css' href='/starterkit-lonsdale-2027/assets/design-system.css?ver=1794906277' media='all' />
-<link rel='stylesheet' id='app-css-css' href='/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/css/app.css?ver=1794832314' media='all' />
+<link rel='stylesheet' id='app-css-css' href='/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/css/app.css?ver=1798369960' media='all' />
+<script id="app-js-js-extra">
+var ParamsData = {"ajaxUrl":"/wp-admin/admin-ajax.php","nonce":"faef6456ab"};
+//# sourceURL=app-js-js-extra
+</script>
+<script data-wp-strategy="defer" defer id="app-js-js" src="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/js/app.js?ver=1798369960"></script>
+<style id="critical-css">:root{--font-1:"SequelSans", Arial, sans-serif;--font-2:"SequelSans", Arial, sans-serif;--ctr-width:135rem;--radius:.8rem;--color-bg:#fff;--color-surface:#f7f7f8;--color-overlay:#1111137a;--color-border:#dedee3;--color-shadow:#1111131f;--color-text-default:#171719;--color-text:var(--color-text-default);--color-text-invert:#fff;--color-muted:#68686f;--color-error:#b42318;--color-gray-light:#f7f7f8;--color-gray:#b8b8bf;--color-gray-dark:#e8e8eb;--color-1:#171719;--color-2:#315efb;--color-3:#f1f2f4;--color-theme:var(--color-2);--bg-color:var(--color-bg);--bg-text:var(--color-text);--bg-action:var(--color-2);--bg-action-text:var(--color-text-invert);--bg-action-hover:color-mix(in srgb, var(--color-1) 86%, #fff);--bg-action-hover-text:var(--color-text-invert);--layout:[full] var(--ctr-offset) [fluid ctr] auto [ctr-end fluid-end] var(--ctr-offset) [full-end];--lightningcss-light:initial;--lightningcss-dark: ;--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light}:root[data-lightdark=light]{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light}@media (width<=767px){:root{--ctr-offset:1.6rem;--header-height:7rem;--gap:2rem;--space-xs:2rem;--space-sm:2rem;--space-md:4rem;--space-lg:6rem}}@media (width>=768px){:root{--ctr-offset:6rem;--header-height:9rem;--gap:3rem;--space-xs:2rem;--space-sm:6rem;--space-md:8rem;--space-lg:11rem;--layout:[full] var(--ctr-offset) [fluid] 1fr [ctr] minmax(1vw, var(--ctr-width)) [ctr-end] 1fr [fluid-end] var(--ctr-offset) [full-end]}}html{background:var(--color-bg);font-size:62.5%}*,:before,:after{box-sizing:border-box}@view-transition{navigation:auto}::view-transition-old(root){animation-duration:.25s;animation-timing-function:ease}::view-transition-new(root){animation-duration:.25s;animation-timing-function:ease}::view-transition-old(root){animation-name:page-fade-out}::view-transition-new(root){animation-name:page-fade-in}@keyframes page-fade-out{0%{opacity:1}to{opacity:0}}@keyframes page-fade-in{0%{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:reduce){::view-transition-old(root){animation-duration:1ms}::view-transition-new(root){animation-duration:1ms}}body{background:var(--color-bg);font-family:var(--font-1);color:var(--color-text);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;margin:0;font-size:1.6rem;line-height:1.5;transition:background-color .2s,color .2s}::selection{background:color-mix(in srgb, var(--color-2) 22%, transparent)}.hero{scroll-margin-top:var(--header-height);padding-top:var(--header-height);grid-template-columns:var(--layout);--ctr:ctr;display:grid}.hero>*{grid-column:ctr}.strate{scroll-margin-top:var(--header-height);grid-template-columns:var(--layout);--ctr:ctr;align-content:start;display:grid}.strate>*{grid-column:var(--ctr)}.strate{--mb:var(--space-md);--pt:var(--space-md);--pb:var(--space-md);margin-bottom:var(--mb);margin-top:var(--mt,0)}.strate[class*=bg]{padding-top:var(--pt);padding-bottom:var(--pb)}.strate-header{flex-direction:column;align-items:flex-start;gap:1.6rem;margin-bottom:3rem;display:flex}@media (width>=768px){.strate-header{gap:2.4rem;margin-bottom:5rem}}.mb-0{--mb:0}.mb-sm{--mb:var(--space-sm)}.mb-md{--mb:var(--space-md)}.mb-lg{--mb:var(--space-lg)}.mt-0{--mt:0}.mt-sm{--mt:var(--space-sm)}.mt-md{--mt:var(--space-md)}.mt-lg{--mt:var(--space-lg)}.pb-0{--pb:0}.pb-sm{--pb:var(--space-sm)}.pb-md{--pb:var(--space-md)}.pb-lg{--pb:var(--space-lg)}.pt-0{--pt:0}.pt-xs{--pt:var(--space-xs)}.pt-sm{--pt:var(--space-sm)}.pt-md{--pt:var(--space-md)}.pt-lg{--pt:var(--space-lg)}.bg-color-1{--bg-color:var(--color-1);--bg-text:var(--color-text-invert);--bg-action:var(--color-text-invert);--bg-action-text:var(--color-1);--bg-action-hover:var(--color-3);--bg-action-hover-text:var(--color-1);background-color:var(--bg-color);color:var(--bg-text)}.bg-color-2{--bg-color:var(--color-2);--bg-text:var(--color-text-invert);--bg-action:var(--color-text-invert);--bg-action-text:var(--color-1);--bg-action-hover:var(--color-3);--bg-action-hover-text:var(--color-1);background-color:var(--bg-color);color:var(--bg-text)}.bg-color-3{--bg-color:var(--color-3);--bg-text:var(--color-text-default);--bg-action:var(--color-2);--bg-action-text:var(--color-text-invert);--bg-action-hover:color-mix(in srgb, var(--color-1) 86%, #fff);--bg-action-hover-text:var(--color-text-invert);background-color:var(--bg-color);color:var(--bg-text)}.ctr-full{--ctr:full}.ctr-fluid{--ctr:fluid}@media (width>=1025px){.ctr-sm{--ctr:ctr-sm}}h1,h2,h3,h4,ol,ul,p,img,figure,fieldset,blockquote,dl,dd{margin:0}ol,ul{padding-left:0;list-style:none}a{color:inherit;text-decoration:none}img,picture,iframe,svg,video{display:block}iframe,fieldset{border:0}fieldset,tbody,thead,tr,th,td{padding:0}table{border-collapse:collapse;border-spacing:0}button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;background:0 0;border:0;padding:0}:where(h1,h2,h3,h4,h5,h6,p,label){text-box:trim-both cap alphabetic}.sr-only{clip:rect(0, 0, 0, 0);white-space:nowrap;border:0;width:1px;height:1px;margin:-1px;padding:0;position:absolute;overflow:hidden}@font-face{font-family:SequelSans;src:url(/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/fonts/SequelSansLight.woff2)format("woff2");font-weight:300;font-style:normal;font-display:swap}@font-face{font-family:SequelSans;src:url(/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/fonts/SequelSansLightItalic.woff2)format("woff2");font-weight:300;font-style:italic;font-display:swap}@font-face{font-family:SequelSans;src:url(/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/fonts/SequelSansBook.woff2)format("woff2");font-weight:500;font-style:normal;font-display:swap}@font-face{font-family:SequelSans;src:url(/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/fonts/SequelSansHeavy.woff2)format("woff2");font-weight:800;font-style:normal;font-display:swap}html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}.lenis [data-lenis-prevent],.lenis [data-lenis-prevent-wheel],.lenis [data-lenis-prevent-touch],.lenis [data-lenis-prevent-vertical],.lenis [data-lenis-prevent-horizontal]{overscroll-behavior:contain}.lenis.lenis-smooth iframe{pointer-events:none}.lenis.lenis-autoToggle{transition-behavior:allow-discrete;transition-property:overflow;transition-duration:1ms}.title{text-wrap:balance}.title strong{color:var(--color-2)}.title-1{letter-spacing:-.04em;font-size:clamp(4.4rem,8vw,8rem);font-weight:700;line-height:1}.title-2{letter-spacing:-.03em;font-size:clamp(3.2rem,5vw,5.6rem);font-weight:700;line-height:1.05}.title-2-bis{font-size:clamp(2.4rem,3vw,3.2rem);font-weight:600;line-height:1.15}.title-3{font-size:clamp(2rem,2.4vw,2.6rem);font-weight:600;line-height:1.2}.title-4{font-size:clamp(1.8rem,2vw,2.2rem);font-weight:600;line-height:1.25}.rte{flex-direction:column;gap:3rem;line-height:1.6;display:flex}.rte h2{font-size:2rem;font-weight:700}.rte h3{font-size:1.8rem;font-weight:600}.rte h4,.rte h5{font-weight:700}.rte :is(h2,h3,h4,h5){margin-top:1rem}.rte>:is(h2,h3,h4,h5):first-child{margin-top:0}.rte hr{border:none;border-top:1px dashed;margin:0}.rte ul,.rte ol{flex-direction:column;gap:2rem;display:flex}.rte ul ul,.rte ul ol,.rte ol ul,.rte ol ol{margin-top:1.4rem;padding-left:2rem}.rte ul li::marker{color:var(--color-2)}.rte ol li::marker{color:var(--color-2)}.rte ul{list-style:inside}.rte ol{list-style:inside decimal}.rte ol li::marker{font-weight:400}.rte small{font-weight:400}.rte a{color:var(--color-2);overflow-wrap:anywhere;font-weight:700;text-decoration:underline}.rte a[target=_blank]:after{content:"";background-color:currentColor;width:1em;height:1em;margin-left:.4rem;display:inline-block;-webkit-mask:url("data:image/svg+xml, %3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20width%3D%2224px%22%20height%3D%2224px%22%3E%3Cpath%20d%3D%22M%205%203%20C%203.9069372%203%203%203.9069372%203%205%20L%203%2019%20C%203%2020.093063%203.9069372%2021%205%2021%20L%2019%2021%20C%2020.093063%2021%2021%2020.093063%2021%2019%20L%2021%2012%20L%2019%2012%20L%2019%2019%20L%205%2019%20L%205%205%20L%2012%205%20L%2012%203%20L%205%203%20z%20M%2014%203%20L%2014%205%20L%2017.585938%205%20L%208.2929688%2014.292969%20L%209.7070312%2015.707031%20L%2019%206.4140625%20L%2019%2010%20L%2021%2010%20L%2021%203%20L%2014%203%20z%22%2F%3E%3C%2Fsvg%3E") 50%/contain no-repeat;mask:url("data:image/svg+xml, %3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20width%3D%2224px%22%20height%3D%2224px%22%3E%3Cpath%20d%3D%22M%205%203%20C%203.9069372%203%203%203.9069372%203%205%20L%203%2019%20C%203%2020.093063%203.9069372%2021%205%2021%20L%2019%2021%20C%2020.093063%2021%2021%2020.093063%2021%2019%20L%2021%2012%20L%2019%2012%20L%2019%2019%20L%205%2019%20L%205%205%20L%2012%205%20L%2012%203%20L%205%203%20z%20M%2014%203%20L%2014%205%20L%2017.585938%205%20L%208.2929688%2014.292969%20L%209.7070312%2015.707031%20L%2019%206.4140625%20L%2019%2010%20L%2021%2010%20L%2021%203%20L%2014%203%20z%22%2F%3E%3C%2Fsvg%3E") 50%/contain no-repeat}.rte blockquote{border-left:.3rem solid var(--color-2);max-width:80rem;padding-left:2rem}.rte blockquote p{font-size:2.2rem;line-height:1.4}.rte table{border-collapse:collapse;width:100%}.rte th,.rte td{text-align:left;vertical-align:top;border:1px solid;padding:1rem}.rte th{font-weight:700}.rte img{max-width:100%;height:auto}@media (width>=1025px){.rte h2{font-size:2.8rem}.rte h3{font-size:2.2rem}}.intro{letter-spacing:-.048rem;font-size:1.8rem;font-weight:500}@media (width>=1025px){.intro{font-size:2.4rem}}.btn{--btn-bg:initial;--btn-color:initial;--btn-border:initial;--btn-hover-bg:initial;--btn-hover-color:initial;box-sizing:border-box;border-radius:var(--radius);text-align:center;background:var(--btn-bg,transparent);color:var(--btn-color,inherit);border:var(--btn-border,0);align-items:center;gap:.8rem;padding:1.5rem 2.4rem;font-size:1.4rem;font-weight:400;line-height:2rem;display:inline-flex}.btn.icon-first>svg{order:-1}.card:hover .btn,.btn:hover{background:var(--btn-hover-bg,var(--btn-bg,transparent));color:var(--btn-hover-color,var(--btn-color,inherit))}.btn:focus-visible{outline-offset:3px;outline:2px solid}.btn .icon{height:auto}.btn:disabled,.btn[aria-disabled=true]{opacity:.5;pointer-events:none}@media (width<=767px){.btn{padding:1rem 1.6rem;font-size:1.2rem;line-height:1.8rem}}.btn-solid{--btn-bg:var(--color-2);--btn-color:var(--color-text-invert);--btn-hover-bg:color-mix(in srgb, var(--color-1) 86%, #fff);--btn-hover-color:var(--color-text-invert)}.btn-solid.btn-invert{--btn-bg:var(--bg-action);--btn-color:var(--bg-action-text);--btn-hover-bg:var(--bg-action-hover);--btn-hover-color:var(--bg-action-hover-text)}.btn-outline{--btn-color:var(--bg-action);--btn-border:1px solid currentColor}.btn-ghost{--btn-color:var(--bg-action);--btn-hover-bg:color-mix(in srgb, var(--bg-action) 10%, transparent)}.link{--link-color:var(--color-2);--link-color-hover:var(--link-color);color:var(--link-color);text-underline-offset:.25em;align-items:center;gap:.8rem;font-weight:600;-webkit-text-decoration:underline #0000;text-decoration:underline #0000;display:inline-flex}.link.icon-first>svg{order:-1}.link.link-invert{--link-color:var(--bg-text);--link-color-hover:var(--link-color)}.link:hover{color:var(--link-color-hover,var(--link-color));text-decoration-color:currentColor}.link:focus-visible{outline-offset:3px;outline:2px solid;text-decoration:underline}.link:disabled,.link[aria-disabled=true]{opacity:.5;pointer-events:none}.list{grid-template-columns:repeat(var(--list-columns,1), 1fr);gap:var(--list-gap,var(--gap));width:100%;display:grid}.list-flex{gap:var(--list-gap,var(--gap));width:100%;display:flex}.list-flex>.item{flex:1}.component-header{gap:var(--gap);display:grid}.search-form{max-width:64rem}.search-form .search-field{align-items:stretch;gap:.8rem;display:flex}.search-form input[type=search]{appearance:none;background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius);box-sizing:border-box;color:var(--color-text);font:inherit;flex:auto;width:100%;min-width:0;padding:1.2rem 1.4rem;line-height:2rem}.search-form input[type=search]::placeholder{color:color-mix(in srgb, var(--color-text) 62%, #fff);opacity:1}.search-form input[type=search]:focus-visible{border-color:var(--color-2);outline:3px solid color-mix(in srgb, var(--color-2) 28%, transparent);outline-offset:2px}.search-form .search-submit{background:var(--color-2);border-radius:var(--radius);box-sizing:border-box;color:var(--color-text-invert);flex:none;justify-content:center;align-items:center;min-width:12rem;padding:1.2rem 1.6rem;font-weight:600;line-height:2rem;transition:background .3s;display:inline-flex}.search-form .search-submit:hover{background:color-mix(in srgb, var(--color-2) 86%, #000)}.search-form .search-submit:focus-visible{outline:3px solid color-mix(in srgb, var(--color-2) 35%, transparent);outline-offset:3px}@media (width<=540px){.search-form .search-field{flex-direction:column}.search-form .search-submit{width:100%}}.picture{width:100%}.picture>img{width:100%;height:auto}.picture.cover{overflow:hidden}.picture.cover>img{object-fit:cover;height:100%}
+/*# sourceURL=/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/css/critical.css */
+/*# sourceMappingURL=/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/css/critical.css.map?ver=1798369959 */</style>
+
+    <link rel="icon" type="image/svg+xml" href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/favicon/favicon.svg">
+    <link rel="icon" type="image/png" sizes="96x96" href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/favicon/favicon-96x96.png">
+    <link rel="shortcut icon" href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/favicon/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/favicon/apple-touch-icon.png">
 
     </head>
 
@@ -3263,6 +83,7 @@ html.lenis body {
                             <li><a href="#component-breadcrumb">Breadcrumb</a></li>
                             <li><a href="#component-picto">Picto</a></li>
                             <li><a href="#component-picture">Picture</a></li>
+                            <li><a href="#component-popover">Popover</a></li>
                             <li><a href="#component-select-lang">Select language</a></li>
                             <li><a href="#component-search">Search</a></li>
                             <li><a href="#component-select">Select</a></li>
@@ -3670,7 +491,7 @@ et gestion des erreurs.</p>
         <section class="design-system-section design-system-section--component" id="component-badge">
             <div class="design-system-demo">
                 <h2 class="design-system-section-title"><code>badge</code></h2>
-                <p class="design-system-note">Version 1.0.0</p>
+                <p class="design-system-note">Version 1.1.1</p>
                 <div class="design-system-preview">
                     <span class="badge">Nouveau</span>
                     <span class="badge">À la une</span>
@@ -3752,12 +573,20 @@ anciens alias <code>label</code>, <code>title</code> et <code>text</code> ne son
 <li><code>esc_html()</code> pour sécuriser le libellé ;</li>
 <li><code>assets/components/badge/badge.scss</code> pour les styles.</li>
 </ul>
+<h5>Modèle de champs ACF pour Forge</h5>
+<p>Le manifeste propose le groupe <strong>Badge</strong> (<code>badge</code>), contenant le champ texte <code>name</code>, dans
+« Ajouter les champs d’un composant ». C’est un modèle éditorial copié et
+modifiable ; il ne crée pas de groupe ACF global. Dans une strate Forge, son
+insertion ajoute aussi la dépendance au composant.</p>
+<pre><code class="language-php"><span class="hljs-title function_ invoke__">component</span>(<span class="hljs-string">&#x27;badge&#x27;</span>, <span class="hljs-variable">$args</span>[<span class="hljs-string">&#x27;badge&#x27;</span>] ?? []);
+</code></pre>
+<p>Le champ utilise un texte simple, sans HTML.</p>
             </aside>
         </section>
         <section class="design-system-section design-system-section--component" id="component-btn">
             <div class="design-system-demo">
                 <h2 class="design-system-section-title"><code>btn</code></h2>
-                <p class="design-system-note">Version 2.0.0</p>
+                <p class="design-system-note">Version 2.0.2</p>
                                 <div class="design-system-variants">
                                             <div class="design-system-variant">
                             <h3><code>btn-solid</code></h3>
@@ -3770,7 +599,7 @@ anciens alias <code>label</code>, <code>title</code> et <code>text</code> ne son
                                         <button type="button" class="btn btn-solid">
             <span>Bouton avec icône</span>
                 <svg class="icon icon-blank" width="16" height="16" aria-hidden="true" focusable="false">
-    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg#blank"></use>
+    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg?ver=1798369960#blank"></use>
 </svg>
     </button>
                                     </li>
@@ -3785,7 +614,7 @@ anciens alias <code>label</code>, <code>title</code> et <code>text</code> ne son
                                                                     <li>
                                         <button type="button" class="btn btn-solid" aria-label="Ouvrir les détails (icône seule)">
                 <svg class="icon icon-blank" width="16" height="16" aria-hidden="true" focusable="false">
-    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg#blank"></use>
+    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg?ver=1798369960#blank"></use>
 </svg>
     </button>
                                     </li>
@@ -3813,7 +642,7 @@ anciens alias <code>label</code>, <code>title</code> et <code>text</code> ne son
                                         <button type="button" class="btn btn-outline">
             <span>Bouton avec icône</span>
                 <svg class="icon icon-blank" width="16" height="16" aria-hidden="true" focusable="false">
-    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg#blank"></use>
+    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg?ver=1798369960#blank"></use>
 </svg>
     </button>
                                     </li>
@@ -3828,7 +657,7 @@ anciens alias <code>label</code>, <code>title</code> et <code>text</code> ne son
                                                                     <li>
                                         <button type="button" class="btn btn-outline" aria-label="Ouvrir les détails (icône seule)">
                 <svg class="icon icon-blank" width="16" height="16" aria-hidden="true" focusable="false">
-    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg#blank"></use>
+    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg?ver=1798369960#blank"></use>
 </svg>
     </button>
                                     </li>
@@ -3856,7 +685,7 @@ anciens alias <code>label</code>, <code>title</code> et <code>text</code> ne son
                                         <button type="button" class="btn btn-ghost">
             <span>Bouton avec icône</span>
                 <svg class="icon icon-blank" width="16" height="16" aria-hidden="true" focusable="false">
-    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg#blank"></use>
+    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg?ver=1798369960#blank"></use>
 </svg>
     </button>
                                     </li>
@@ -3871,7 +700,7 @@ anciens alias <code>label</code>, <code>title</code> et <code>text</code> ne son
                                                                     <li>
                                         <button type="button" class="btn btn-ghost" aria-label="Ouvrir les détails (icône seule)">
                 <svg class="icon icon-blank" width="16" height="16" aria-hidden="true" focusable="false">
-    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg#blank"></use>
+    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg?ver=1798369960#blank"></use>
 </svg>
     </button>
                                     </li>
@@ -3899,7 +728,7 @@ anciens alias <code>label</code>, <code>title</code> et <code>text</code> ne son
                                         <button type="button" class="btn btn-solid btn-invert">
             <span>Bouton avec icône</span>
                 <svg class="icon icon-blank" width="16" height="16" aria-hidden="true" focusable="false">
-    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg#blank"></use>
+    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg?ver=1798369960#blank"></use>
 </svg>
     </button>
                                     </li>
@@ -3914,7 +743,7 @@ anciens alias <code>label</code>, <code>title</code> et <code>text</code> ne son
                                                                     <li>
                                         <button type="button" class="btn btn-solid btn-invert" aria-label="Ouvrir les détails (icône seule)">
                 <svg class="icon icon-blank" width="16" height="16" aria-hidden="true" focusable="false">
-    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg#blank"></use>
+    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg?ver=1798369960#blank"></use>
 </svg>
     </button>
                                     </li>
@@ -3939,8 +768,8 @@ anciens alias <code>label</code>, <code>title</code> et <code>text</code> ne son
 <p>Génère un <code>&lt;button&gt;</code>, un lien <code>&lt;a&gt;</code> ou un élément neutre <code>&lt;span&gt;</code> avec la
 classe <code>btn</code>. Le composant fonctionne uniquement avec <code>component('btn', [...])</code>
 et un payload associatif.</p>
-<p>Le rendu PHP est partagé avec <code>link</code> dans <code>template-parts/utils/action.php</code>.
-Chaque composant conserve sa classe racine, sa classe SVG et ses styles.</p>
+<p>Le rendu et la normalisation des liens sont contenus dans <code>btn.php</code>, sans
+fichier de rendu partagé ni appel à <code>theme_link()</code> ou <code>theme_string()</code>.</p>
 <h5>Variantes visuelles</h5>
 <p>La classe <code>btn</code> est ajoutée automatiquement par le composant. Passer la variante
 souhaitée dans <code>classes</code> ; aucune variante visuelle n’est sélectionnée par défaut.</p>
@@ -4050,9 +879,9 @@ supportés.</p>
 </tr>
 <tr>
 <td><code>icon</code></td>
-<td><code>array associatif</code></td>
+<td><code>string|array associatif</code></td>
 <td>absent</td>
-<td>Payload de <code>component('icon', [...])</code></td>
+<td>Nom du symbole ou payload de <code>component('icon', [...])</code></td>
 </tr>
 <tr>
 <td><code>attributes</code></td>
@@ -4150,7 +979,7 @@ Un <code>link</code> fourni doit rester valide, même avec <code>element =&gt; '
 ]);
 </code></pre>
 <p><code>svg</code> affiche une flèche décorative de 24 × 24, définie directement dans le
-rendu partagé <code>template-parts/utils/action.php</code>, avec la classe <code>.btn-svg</code>
+template <code>template-parts/components/btn.php</code>, avec la classe <code>.btn-svg</code>
 et la couleur <code>currentColor</code>.
 Elle porte <code>aria-hidden=&quot;true&quot;</code> et <code>focusable=&quot;false&quot;</code>.
 Cette option fonctionne pour les racines <code>button</code>, <code>a</code> et <code>span</code>.
@@ -4167,7 +996,7 @@ modifie pas l’ordre du HTML.</p>
     <span class="hljs-string">&#x27;classes&#x27;</span> =&gt; <span class="hljs-string">&#x27;btn-solid icon-first&#x27;</span>,
 ]);
 </code></pre>
-<p>L’icône utilise exclusivement un payload associatif :</p>
+<p>L’icône accepte un nom de symbole en chaîne (<code>'icon' =&gt; 'shares'</code>) ou un payload associatif :</p>
 <pre><code class="language-php"><span class="hljs-string">&#x27;icon&#x27;</span> =&gt; [
     <span class="hljs-string">&#x27;name&#x27;</span> =&gt; <span class="hljs-string">&#x27;blank&#x27;</span>,
     <span class="hljs-string">&#x27;width&#x27;</span> =&gt; <span class="hljs-number">16</span>,
@@ -4177,7 +1006,7 @@ modifie pas l’ordre du HTML.</p>
 <p>Une liste positionnelle comme <code>['blank', 16, 16]</code> est ignorée. L’icône
 accompagne déjà le texte visible et reste donc décorative par défaut.</p>
 <h5>Libellé</h5>
-<p>Sans <code>icon</code> associatif ni <code>svg</code> actif, le libellé est rendu directement dans
+<p>Sans <code>icon</code> valide ni <code>svg</code> actif, le libellé est rendu directement dans
 l’élément racine, sans <code>span</code> intérieur. Avec une icône ou un SVG, le libellé
 non vide est enveloppé dans un <code>span</code>. Sans texte visible, aucun <code>span</code> intérieur n’est rendu. Cette règle s’applique aux racines <code>button</code>,
 <code>a</code> et <code>span</code>, comme pour le composant <code>link</code>.</p>
@@ -4265,13 +1094,26 @@ les états <code>disabled</code> / <code>aria-disabled=&quot;true&quot;</code> r
 les interactions à la souris.</p>
 <h5>Dépendances</h5>
 <ul>
-<li><code>theme_link()</code> pour normaliser et sécuriser les liens ;</li>
 <li><code>component('icon', [...])</code> pour l’icône optionnelle ;</li>
-<li><code>component_classes()</code> et <code>component_attributes()</code> ;</li>
+<li><code>component_args()</code>, <code>component_bool()</code>, <code>component_classes()</code> et <code>component_attributes()</code> ;</li>
 <li><code>assets/components/btn/btn.scss</code> pour les styles.</li>
 </ul>
 <p>Les icônes de ce composant utilisent <code>16 × 16</code> par défaut. Les dimensions
 <code>icon.width</code> et <code>icon.height</code> explicitement fournies restent prioritaires.</p>
+<p>Le composant conserve les helpers génériques de l’API composants ci-dessus et
+les fonctions d’échappement WordPress. Il n’exige aucun helper métier de
+normalisation des chaînes ou liens. Contrat de portabilité :
+<code>php web/wp-content/themes/starterkit-lonsdale-2027/tests/actions-standalone-contract.php</code>.</p>
+<h5>Raccourci pour une icône</h5>
+<p>Une chaîne non vide est équivalente à <code>['name' =&gt; 'shares']</code>, avec les
+dimensions par défaut de 16 × 16. Le format tableau reste disponible pour
+personnaliser les dimensions et les autres options. Une chaîne vide est ignorée.</p>
+<pre><code class="language-php"><span class="hljs-title function_ invoke__">component</span>(<span class="hljs-string">&#x27;btn&#x27;</span>, [
+    <span class="hljs-string">&#x27;icon&#x27;</span> =&gt; <span class="hljs-string">&#x27;shares&#x27;</span>,
+    <span class="hljs-string">&#x27;attributes&#x27;</span> =&gt; [<span class="hljs-string">&#x27;aria-label&#x27;</span> =&gt; <span class="hljs-string">&#x27;Partager&#x27;</span>],
+]);
+</code></pre>
+<p>Le <code>aria-label</code> reste obligatoire sans texte visible.</p>
             </aside>
         </section>
         <section class="design-system-section design-system-section--component" id="component-date">
@@ -4385,12 +1227,12 @@ impossibles comme <code>2026-02-30</code> sont rejetées.</p>
         <section class="design-system-section design-system-section--component" id="component-quote">
             <div class="design-system-demo">
                 <h2 class="design-system-section-title"><code>quote</code></h2>
-                <p class="design-system-note">Version 1.0.0</p>
+                <p class="design-system-note">Version 1.1.1</p>
                 <div class="design-system-preview design-system-preview--block">
                     
 <figure class="quote" >
     <svg class="icon icon-quote quote-mark" width="38" height="32" aria-hidden="true" focusable="false">
-    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg#quote"></use>
+    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg?ver=1798369960#quote"></use>
 </svg>
 
     <blockquote class="quote-content"><p>Le design rend les usages complexes simples et désirables.</p></blockquote>
@@ -4502,6 +1344,14 @@ source en texte simple.</p>
 WordPress. Le <code>&lt;figcaption&gt;</code> est omis si l’auteur et la source sont absents. Le
 lien est omis si l’URL est absente ou invalide. <code>class</code> est réservé dans
 <code>attributes</code>, car la classe du conteneur est construite par le composant.</p>
+<h5>Modèle ACF Forge</h5>
+<p><code>quote.json</code> fournit le groupe <code>quote</code> : citation WYSIWYG basique, auteur,
+source / fonction, image retournant un ID et URL de la source. Il s’insère comme
+copie éditable dans les définitions ACF de Forge :</p>
+<pre><code class="language-php"><span class="hljs-title function_ invoke__">component</span>(<span class="hljs-string">&#x27;quote&#x27;</span>, <span class="hljs-variable">$args</span>[<span class="hljs-string">&#x27;quote&#x27;</span>] ?? []);
+</code></pre>
+<p>Le modèle ne change pas l’API : une fonction peut servir de <code>source</code>. Son URL
+reste facultative. Une citation vide ne produit toujours aucun rendu.</p>
             </aside>
         </section>
         <section class="design-system-section design-system-section--component" id="component-dialog">
@@ -4672,11 +1522,11 @@ trap personnalisé.</p>
         <section class="design-system-section design-system-section--component" id="component-eyebrow">
             <div class="design-system-demo">
                 <h2 class="design-system-section-title"><code>eyebrow</code></h2>
-                <p class="design-system-note">Version 1.0.0</p>
+                <p class="design-system-note">Version 1.1.0</p>
                 <div class="design-system-preview">
                     <div class="eyebrow">Sans icône</div>
                     <div class="eyebrow hasicon"><svg class="icon icon-logo" width="54" height="55" aria-hidden="true" focusable="false">
-    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg#logo"></use>
+    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg?ver=1798369960#logo"></use>
 </svg>
 Avec une <strong>icône</strong></div>
                 </div>
@@ -4691,7 +1541,7 @@ payload associatif.</p>
 <pre><code class="language-php"><span class="hljs-title function_ invoke__">component</span>(<span class="hljs-string">&#x27;eyebrow&#x27;</span>, [
     <span class="hljs-string">&#x27;eyebrow&#x27;</span> =&gt; <span class="hljs-string">&#x27;Notre &lt;strong&gt;expertise&lt;/strong&gt;&#x27;</span>,
     <span class="hljs-string">&#x27;element&#x27;</span> =&gt; <span class="hljs-string">&#x27;div&#x27;</span>,
-    <span class="hljs-string">&#x27;icon&#x27;</span> =&gt; <span class="hljs-string">&#x27;star&#x27;</span>,
+    <span class="hljs-string">&#x27;icon&#x27;</span> =&gt; <span class="hljs-string">&#x27;blank&#x27;</span>,
     <span class="hljs-string">&#x27;icon_width&#x27;</span> =&gt; <span class="hljs-number">15</span>,
     <span class="hljs-string">&#x27;icon_height&#x27;</span> =&gt; <span class="hljs-number">15</span>,
     <span class="hljs-string">&#x27;classes&#x27;</span> =&gt; <span class="hljs-string">&#x27;text-appear&#x27;</span>,
@@ -4783,7 +1633,7 @@ interprétés. Toute donnée externe doit être explicitement mappée :</p>
 <pre><code class="language-php"><span class="hljs-title function_ invoke__">component</span>(<span class="hljs-string">&#x27;eyebrow&#x27;</span>, [
     <span class="hljs-string">&#x27;eyebrow&#x27;</span> =&gt; <span class="hljs-string">&#x27;Nouveauté&#x27;</span>,
     <span class="hljs-string">&#x27;element&#x27;</span> =&gt; <span class="hljs-string">&#x27;span&#x27;</span>,
-    <span class="hljs-string">&#x27;icon&#x27;</span> =&gt; <span class="hljs-string">&#x27;star&#x27;</span>,
+    <span class="hljs-string">&#x27;icon&#x27;</span> =&gt; <span class="hljs-string">&#x27;blank&#x27;</span>,
 ]);
 </code></pre>
 <h5>Dépendances</h5>
@@ -4793,12 +1643,20 @@ interprétés. Toute donnée externe doit être explicitement mappée :</p>
 <li><code>component_attributes()</code> pour les attributs ;</li>
 <li><code>wp_kses_post()</code> pour le contenu éditorial.</li>
 </ul>
+<h5>Modèle de champs ACF pour Forge</h5>
+<p>Le manifeste propose le champ <strong>Surtitre</strong> (<code>eyebrow</code>) dans
+« Ajouter les champs d’un composant ». C’est un modèle éditorial copié et
+modifiable ; il ne crée pas de groupe ACF global. Dans une strate Forge, son
+insertion ajoute aussi la dépendance au composant.</p>
+<pre><code class="language-php"><span class="hljs-title function_ invoke__">component</span>(<span class="hljs-string">&#x27;eyebrow&#x27;</span>, [<span class="hljs-string">&#x27;eyebrow&#x27;</span> =&gt; <span class="hljs-variable">$args</span>[<span class="hljs-string">&#x27;eyebrow&#x27;</span>] ?? <span class="hljs-string">&#x27;&#x27;</span>]);
+</code></pre>
+<p>Le champ utilise un WYSIWYG Light pour le texte et le gras inline.</p>
             </aside>
         </section>
         <section class="design-system-section design-system-section--component" id="component-header">
             <div class="design-system-demo">
                 <h2 class="design-system-section-title"><code>header</code></h2>
-                <p class="design-system-note">Version 1.0.0</p>
+                <p class="design-system-note">Version 1.1.0</p>
                 <div class="design-system-preview design-system-preview--block">
                     
 <header class="component-header">
@@ -4939,6 +1797,16 @@ déléguée à son composant :</p>
 <code>attributes</code>, car la classe du conteneur est construite par le composant.</p>
 <p>Le <code>&lt;header&gt;</code> représente l’introduction d’une section, d’un article ou d’un
 bloc de contenu. Il ne doit pas être placé dans un autre élément <code>&lt;header&gt;</code>.</p>
+<h5>Modèle ACF Forge</h5>
+<p><code>header.json</code> fournit le groupe <code>header</code> : titre texte, texte WYSIWYG basique et
+lien ACF retournant un tableau. Les trois champs sont facultatifs par défaut.
+Le modèle apparaît dans « Ajouter les champs d’un composant » après
+synchronisation du starter et s’insère comme copie indépendante et éditable.</p>
+<pre><code class="language-php"><span class="hljs-title function_ invoke__">component</span>(<span class="hljs-string">&#x27;header&#x27;</span>, <span class="hljs-variable">$args</span>[<span class="hljs-string">&#x27;header&#x27;</span>] ?? []);
+</code></pre>
+<p>Les options de présentation (<code>classes</code>, <code>title_classes</code>, etc.) restent fournies
+par le template PHP. Insérer les champs n’active pas le composant : déclarer
+<code>header</code> dans les dépendances du manifeste de l’élément qui le rend.</p>
             </aside>
         </section>
         <section class="design-system-section design-system-section--component" id="component-field">
@@ -5164,10 +2032,10 @@ invalide, le reset et le nettoyage de ses écouteurs.</p>
                 <p class="design-system-note">Version 1.0.0</p>
                 <div class="design-system-preview">
                     <svg class="icon icon-email" width="44" height="44" role="img" aria-label="Étoile" focusable="false">
-    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg#email"></use>
+    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg?ver=1798369960#email"></use>
 </svg>
                     <svg class="icon icon-linkedin" width="44" height="44" role="img" aria-label="Conversation" focusable="false">
-    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg#linkedin"></use>
+    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg?ver=1798369960#linkedin"></use>
 </svg>
 
                 </div>
@@ -5176,8 +2044,14 @@ invalide, le reset et le nettoyage de ses écouteurs.</p>
                 <h3 class="design-system-readme-title" id="readme-icon">README</h3>
                 <h4>Composant <code>icon</code></h4>
 <p>Génère une icône SVG depuis le sprite du thème. Le composant fonctionne
-uniquement avec <code>component('icon', [...])</code> et un payload associatif.</p>
+avec un payload associatif ou un nom d’icône seul.</p>
 <h5>Utilisation</h5>
+<p>Sans options :</p>
+<pre><code class="language-php"><span class="hljs-title function_ invoke__">component</span>(<span class="hljs-string">&#x27;icon&#x27;</span>, <span class="hljs-string">&#x27;mail&#x27;</span>);
+</code></pre>
+<p>Ce raccourci équivaut à <code>component('icon', ['name' =&gt; 'mail'])</code>. Le renderer
+normalise la chaîne en tableau avant de transmettre les données au template.</p>
+<p>Avec options :</p>
 <pre><code class="language-php"><span class="hljs-title function_ invoke__">component</span>(<span class="hljs-string">&#x27;icon&#x27;</span>, [
     <span class="hljs-string">&#x27;name&#x27;</span> =&gt; <span class="hljs-string">&#x27;star&#x27;</span>,
     <span class="hljs-string">&#x27;width&#x27;</span> =&gt; <span class="hljs-number">24</span>,
@@ -5253,6 +2127,8 @@ plus supportés.</p>
 <ul>
 <li><code>name</code> est nettoyé avec <code>sanitize_html_class()</code>.</li>
 <li>Un nom vide ou invalide ne produit aucun SVG.</li>
+<li>L’URL du sprite porte une version issue de sa date de modification pour
+renouveler le cache navigateur lorsque le fichier compilé change.</li>
 <li>Les dimensions invalides reprennent <code>24</code>; les valeurs inférieures à <code>1</code>
 deviennent <code>1</code>.</li>
 <li>Les classes <code>icon</code> et <code>icon-{name}</code> sont toujours ajoutées.</li>
@@ -5499,7 +2375,7 @@ jamais chargée en lazy.</p>
         <section class="design-system-section design-system-section--component" id="component-link">
             <div class="design-system-demo">
                 <h2 class="design-system-section-title"><code>link</code></h2>
-                <p class="design-system-note">Version 1.2.0</p>
+                <p class="design-system-note">Version 1.2.2</p>
                                 <div class="design-system-variants">
                                             <div class="design-system-variant">
                             <h3><code>link</code></h3>
@@ -5512,7 +2388,7 @@ jamais chargée en lazy.</p>
                                         <a href="#component-link" class="link">
             <span>Lien avec icône</span>
                 <svg class="icon icon-blank" width="16" height="16" aria-hidden="true" focusable="false">
-    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg#blank"></use>
+    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg?ver=1798369960#blank"></use>
 </svg>
     </a>
                                     </li>
@@ -5527,7 +2403,7 @@ jamais chargée en lazy.</p>
                                                                     <li>
                                         <a href="#component-link" class="link" aria-label="Découvrir le projet (icône seule)">
                 <svg class="icon icon-blank" width="16" height="16" aria-hidden="true" focusable="false">
-    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg#blank"></use>
+    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg?ver=1798369960#blank"></use>
 </svg>
     </a>
                                     </li>
@@ -5555,7 +2431,7 @@ jamais chargée en lazy.</p>
                                         <a href="#component-link" class="link link-invert">
             <span>Lien avec icône</span>
                 <svg class="icon icon-blank" width="16" height="16" aria-hidden="true" focusable="false">
-    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg#blank"></use>
+    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg?ver=1798369960#blank"></use>
 </svg>
     </a>
                                     </li>
@@ -5570,7 +2446,7 @@ jamais chargée en lazy.</p>
                                                                     <li>
                                         <a href="#component-link" class="link link-invert" aria-label="Découvrir le projet (icône seule)">
                 <svg class="icon icon-blank" width="16" height="16" aria-hidden="true" focusable="false">
-    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg#blank"></use>
+    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg?ver=1798369960#blank"></use>
 </svg>
     </a>
                                     </li>
@@ -5598,7 +2474,7 @@ jamais chargée en lazy.</p>
                                         <a href="#component-link" class="link icon-first">
             <span>Lien avec icône</span>
                 <svg class="icon icon-blank" width="16" height="16" aria-hidden="true" focusable="false">
-    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg#blank"></use>
+    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg?ver=1798369960#blank"></use>
 </svg>
     </a>
                                     </li>
@@ -5613,7 +2489,7 @@ jamais chargée en lazy.</p>
                                                                     <li>
                                         <a href="#component-link" class="link icon-first" aria-label="Découvrir le projet (icône seule)">
                 <svg class="icon icon-blank" width="16" height="16" aria-hidden="true" focusable="false">
-    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg#blank"></use>
+    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg?ver=1798369960#blank"></use>
 </svg>
     </a>
                                     </li>
@@ -5635,9 +2511,10 @@ jamais chargée en lazy.</p>
             <aside class="design-system-readme" aria-labelledby="readme-link">
                 <h3 class="design-system-readme-title" id="readme-link">README</h3>
                 <h4>Composant <code>link</code></h4>
-<p>Utilise le même contrat et le même rendu que <code>btn</code>, avec la classe racine
-<code>link</code> et ses styles propres. Le rendu PHP est partagé dans
-<code>template-parts/utils/action.php</code> ; aucun style <code>btn</code> n’est ajouté.</p>
+<p>Utilise le même contrat que <code>btn</code>, avec la classe racine <code>link</code> et ses styles
+propres. Le rendu et la normalisation des liens sont contenus dans <code>link.php</code>,
+sans fichier partagé ni appel à <code>theme_link()</code> ou <code>theme_string()</code>.
+Aucun style <code>btn</code> n’est ajouté.</p>
 <h5>Lien</h5>
 <pre><code class="language-php"><span class="hljs-title function_ invoke__">component</span>(<span class="hljs-string">&#x27;link&#x27;</span>, [
     <span class="hljs-string">&#x27;link&#x27;</span> =&gt; [
@@ -5706,9 +2583,9 @@ jamais chargée en lazy.</p>
 </tr>
 <tr>
 <td><code>icon</code></td>
-<td><code>array associatif</code></td>
+<td><code>string|array associatif</code></td>
 <td>absent</td>
-<td>Payload du composant <code>icon</code></td>
+<td>Nom du symbole ou payload du composant <code>icon</code></td>
 </tr>
 <tr>
 <td><code>attributes</code></td>
@@ -5735,8 +2612,8 @@ Avec <code>_blank</code>, <code>noopener noreferrer</code> est fusionné avec <c
 Pour un lien avec <code>aria-disabled=&quot;true&quot;</code>, <code>href</code> et <code>target</code> sont retirés.</p>
 <p><code>svg =&gt; true</code> affiche une flèche inline de 24 × 24 avec la classe <code>.link-svg</code>,
 <code>currentColor</code>, <code>aria-hidden=&quot;true&quot;</code> et <code>focusable=&quot;false&quot;</code>. <code>icon</code> est alors
-ignoré. Sinon, l’icône associative est rendue via <code>component('icon', ...)</code>.</p>
-<p>Sans <code>icon</code> associatif ni <code>svg</code> actif, le libellé est rendu directement dans
+ignoré. Sinon, l’icône est rendue via <code>component('icon', ...)</code>.</p>
+<p>Sans <code>icon</code> valide ni <code>svg</code> actif, le libellé est rendu directement dans
 l’élément racine, sans <code>span</code> intérieur. Avec une icône ou un SVG, le libellé
 non vide est enveloppé dans un <code>span</code>. Sans texte visible, aucun <code>span</code> intérieur n’est rendu. Cette règle s’applique aux racines <code>a</code>, <code>button</code>
 et <code>span</code>, pour <code>link</code> comme pour <code>btn</code>.</p>
@@ -5818,14 +2695,27 @@ Le soulignement apparaît au survol. Le focus clavier conserve un contour et un
 soulignement visibles avec <code>currentColor</code>.</p>
 <h5>Dépendances</h5>
 <ul>
-<li><code>theme_link()</code> pour normaliser les liens ;</li>
 <li><code>component('icon', [...])</code> pour l’icône optionnelle ;</li>
-<li><code>component_classes()</code> et <code>component_attributes()</code> ;</li>
+<li><code>component_args()</code>, <code>component_bool()</code>, <code>component_classes()</code> et <code>component_attributes()</code> ;</li>
 <li><code>assets/components/link/link.scss</code> pour les styles.</li>
 </ul>
 <p>Voir aussi le <a href="#component-btn">contrat de btn</a>.</p>
 <p>Les icônes de ce composant utilisent <code>16 × 16</code> par défaut. Les dimensions
 <code>icon.width</code> et <code>icon.height</code> explicitement fournies restent prioritaires.</p>
+<p>Le composant conserve les helpers génériques de l’API composants ci-dessus et
+les fonctions d’échappement WordPress. Il n’exige aucun helper métier de
+normalisation des chaînes ou liens. Contrat de portabilité :
+<code>php web/wp-content/themes/starterkit-lonsdale-2027/tests/actions-standalone-contract.php</code>.</p>
+<h5>Raccourci pour une icône</h5>
+<p>Une chaîne non vide est équivalente à <code>['name' =&gt; 'shares']</code>, avec les
+dimensions par défaut de 16 × 16. Le format tableau reste disponible pour
+personnaliser les dimensions et les autres options. Une chaîne vide est ignorée.</p>
+<pre><code class="language-php"><span class="hljs-title function_ invoke__">component</span>(<span class="hljs-string">&#x27;link&#x27;</span>, [
+    <span class="hljs-string">&#x27;icon&#x27;</span> =&gt; <span class="hljs-string">&#x27;shares&#x27;</span>,
+    <span class="hljs-string">&#x27;attributes&#x27;</span> =&gt; [<span class="hljs-string">&#x27;aria-label&#x27;</span> =&gt; <span class="hljs-string">&#x27;Partager&#x27;</span>],
+]);
+</code></pre>
+<p>Le <code>aria-label</code> reste obligatoire sans texte visible.</p>
             </aside>
         </section>
         <section class="design-system-section design-system-section--component" id="component-list">
@@ -5841,11 +2731,11 @@ soulignement visibles avec <code>currentColor</code>.</p>
     <a class="card-content"  href="#component-list" >
         <picture class="picture cover card-image">
     
-    <img src="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/placeholder.svg" alt="" loading="lazy">
+    <img src="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/placeholders/429-1240x800.jpg" alt="" width="1240" height="800" loading="lazy">
 </picture>
 
         <div class="card-header">
-            <time class="date" datetime="2026-07-20">20 juillet 2026</time>
+            <time class="date" datetime="2026-07-20">2026-07-20</time>
         </div>
 
         <h3 class="title title-3">Une actualité présentée dans une carte</h3>
@@ -5861,11 +2751,11 @@ soulignement visibles avec <code>currentColor</code>.</p>
     <a class="card-content"  href="#component-list" >
         <picture class="picture cover card-image">
     
-    <img src="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/placeholder.svg" alt="" loading="lazy">
+    <img src="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/placeholders/429-1240x800.jpg" alt="" width="1240" height="800" loading="lazy">
 </picture>
 
         <div class="card-header">
-            <time class="date" datetime="2026-07-18">18 juillet 2026</time>
+            <time class="date" datetime="2026-07-18">2026-07-18</time>
         </div>
 
         <h3 class="title title-3">Un deuxième exemple de contenu</h3>
@@ -5881,11 +2771,11 @@ soulignement visibles avec <code>currentColor</code>.</p>
     <a class="card-content"  href="#component-list" >
         <picture class="picture cover card-image">
     
-    <img src="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/placeholder.svg" alt="" loading="lazy">
+    <img src="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/placeholders/429-1240x800.jpg" alt="" width="1240" height="800" loading="lazy">
 </picture>
 
         <div class="card-header">
-            <time class="date" datetime="2026-07-18">18 juillet 2026</time>
+            <time class="date" datetime="2026-07-18">2026-07-18</time>
         </div>
 
         <h3 class="title title-3">Un deuxième exemple de contenu</h3>
@@ -6248,12 +3138,12 @@ Le schéma n’est pas produit sur l’accueil ni sur une erreur 404.</p>
                 <div class="design-system-preview">
                     <span class="picto">
     <svg class="icon icon-email" width="24" height="24" role="img" aria-label="email" focusable="false">
-    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg#email"></use>
+    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg?ver=1798369960#email"></use>
 </svg>
 </span>
                     <span class="picto">
     <svg class="icon icon-linkedin" width="24" height="24" role="img" aria-label="email" focusable="false">
-    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg#linkedin"></use>
+    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg?ver=1798369960#linkedin"></use>
 </svg>
 </span>
 
@@ -6328,7 +3218,7 @@ le pictogramme transmet une information absente du texte voisin.</p>
         <section class="design-system-section design-system-section--component" id="component-picture">
             <div class="design-system-demo">
                 <h2 class="design-system-section-title"><code>picture</code></h2>
-                <p class="design-system-note">Version 2.0.0</p>
+                <p class="design-system-note">Version 2.1.0</p>
                 <div class="design-system-preview design-system-preview--media">
                     <picture class="picture design-system-picture">
                     <source width="1240" height="800" srcset="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/placeholders/429-1240x800.jpg" media="(max-width:767px)" type="image/jpeg">
@@ -6571,6 +3461,14 @@ desktop, mobile ou WebP précise.</p>
 <li><code>starter_enqueue_preload_image()</code> ;</li>
 <li><code>wp_check_filetype()</code>.</li>
 </ul>
+<h5>Modèle ACF Forge</h5>
+<p><code>picture.json</code> fournit le groupe <code>images</code>, avec deux champs image <code>desktop</code> et
+<code>mobile</code> retournant des IDs. Son insertion dans l’éditeur ACF de Forge produit
+une copie éditable. Le payload correspondant est :</p>
+<pre><code class="language-php"><span class="hljs-title function_ invoke__">component</span>(<span class="hljs-string">&#x27;picture&#x27;</span>, [<span class="hljs-string">&#x27;images&#x27;</span> =&gt; <span class="hljs-variable">$args</span>[<span class="hljs-string">&#x27;images&#x27;</span>] ?? <span class="hljs-literal">null</span>]);
+</code></pre>
+<p>Les champs sont facultatifs par défaut. Le modèle ne crée aucun groupe ACF
+partagé dans le BO et ne change pas l’API du composant.</p>
             </aside>
         </section>
         <section class="design-system-section design-system-section--component" id="component-select-lang">
@@ -6590,7 +3488,7 @@ desktop, mobile ou WebP précise.</p>
     >
         <span class="select-lang-current">FR</span>
         <svg class="icon icon-caret select-lang-chevron" width="11" height="7" aria-hidden="true" focusable="false">
-    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg#caret"></use>
+    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg?ver=1798369960#caret"></use>
 </svg>
     </button>
 
@@ -7681,7 +4579,7 @@ nettoyage retire les écouteurs, annule les tâches différées et restaure le
                         href="mailto:?body=https%3A%2F%2Fstarterkit-lonsdale-2027.code%2Fdesign-system%2Fcomponents%2F"
                                             >
                         <svg class="icon icon-email" width="40" height="40" aria-hidden="true" focusable="false">
-    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg#email"></use>
+    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg?ver=1798369960#email"></use>
 </svg>
                         <span class="sr-only">Partager par e-mail</span>
                     </a>
@@ -7692,7 +4590,7 @@ nettoyage retire les écouteurs, annule les tâches différées et restaure le
                         href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fstarterkit-lonsdale-2027.code%2Fdesign-system%2Fcomponents%2F"
                         target="_blank" rel="noopener noreferrer"                    >
                         <svg class="icon icon-linkedin" width="40" height="40" aria-hidden="true" focusable="false">
-    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg#linkedin"></use>
+    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg?ver=1798369960#linkedin"></use>
 </svg>
                         <span class="sr-only">Partager sur LinkedIn</span>
                     </a>
@@ -7859,7 +4757,7 @@ contrôlés par le composant.</p>
                     aria-label="LinkedIn"
                 >
                     <svg class="icon icon-linkedin" width="24" height="24" aria-hidden="true" focusable="false">
-    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg#linkedin"></use>
+    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg?ver=1798369960#linkedin"></use>
 </svg>
                     <span class="socials-label">LinkedIn</span>
                 </a>
@@ -7873,7 +4771,7 @@ contrôlés par le composant.</p>
                     aria-label="Facebook"
                 >
                     <svg class="icon icon-facebook" width="24" height="24" aria-hidden="true" focusable="false">
-    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg#facebook"></use>
+    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg?ver=1798369960#facebook"></use>
 </svg>
                     <span class="socials-label">Facebook</span>
                 </a>
@@ -7887,7 +4785,7 @@ contrôlés par le composant.</p>
                     aria-label="Instagram"
                 >
                     <svg class="icon icon-instagram" width="24" height="24" aria-hidden="true" focusable="false">
-    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg#instagram"></use>
+    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg?ver=1798369960#instagram"></use>
 </svg>
                     <span class="socials-label">Instagram</span>
                 </a>
@@ -8305,7 +5203,7 @@ pendant l’animation et les écritures de progression limitées aux changements
         <section class="design-system-section design-system-section--component" id="component-tag">
             <div class="design-system-demo">
                 <h2 class="design-system-section-title"><code>tag</code></h2>
-                <p class="design-system-note">Version 1.0.0</p>
+                <p class="design-system-note">Version 1.1.1</p>
                 <div class="design-system-preview">
                     <span class="tag">Information</span>
                     <button type="button" class="btn tag">
@@ -8395,12 +5293,20 @@ la classe <code>tag</code>.</p>
 <li><code>esc_html()</code> pour sécuriser le contenu ;</li>
 <li><code>assets/components/tag/tag.scss</code> pour les styles.</li>
 </ul>
+<h5>Modèle de champs ACF pour Forge</h5>
+<p>Le manifeste propose le groupe <strong>Tag</strong> (<code>tag</code>), contenant le champ texte <code>name</code>, dans
+« Ajouter les champs d’un composant ». C’est un modèle éditorial copié et
+modifiable ; il ne crée pas de groupe ACF global. Dans une strate Forge, son
+insertion ajoute aussi la dépendance au composant.</p>
+<pre><code class="language-php"><span class="hljs-title function_ invoke__">component</span>(<span class="hljs-string">&#x27;tag&#x27;</span>, <span class="hljs-variable">$args</span>[<span class="hljs-string">&#x27;tag&#x27;</span>] ?? []);
+</code></pre>
+<p>Le champ utilise un texte simple, sans HTML.</p>
             </aside>
         </section>
         <section class="design-system-section design-system-section--component" id="component-text">
             <div class="design-system-demo">
                 <h2 class="design-system-section-title"><code>text</code></h2>
-                <p class="design-system-note">Version 1.0.0</p>
+                <p class="design-system-note">Version 1.1.0</p>
                 <h3 class="design-system-example-title"><code>.intro</code></h3>
                 <div class="design-system-preview design-system-preview--block">
                     <div class="text intro">
@@ -8500,6 +5406,12 @@ payload associatif.</p>
 <td>Contenu éditorial</td>
 </tr>
 <tr>
+<td><code>paragraph</code></td>
+<td><code>bool</code></td>
+<td><code>false</code></td>
+<td>Entoure explicitement le contenu d’un <code>&lt;p&gt;</code></td>
+</tr>
+<tr>
 <td><code>classes</code></td>
 <td><code>string|array</code></td>
 <td><code>''</code></td>
@@ -8526,6 +5438,11 @@ ne sont plus interprétées : elles doivent être mappées explicitement à l'ap
 <li>la balise générée est toujours un <code>&lt;div&gt;</code> ;</li>
 <li>la classe structurelle <code>text</code> est toujours présente ;</li>
 <li>le contenu passe par <code>wp_kses_post()</code> ;</li>
+<li>aucun paragraphe n'est ajouté par défaut, même pour du texte brut ;</li>
+<li><code>paragraph =&gt; true</code> entoure explicitement le contenu nettoyé de <code>&lt;p&gt;…&lt;/p&gt;</code> ;</li>
+<li>utiliser cette option pour du texte brut ou du HTML inline (WYSIWYG light) ;
+ne pas l'activer si le contenu possède déjà des paragraphes ou autres blocs ;</li>
+<li>les retours à la ligne ne créent pas de paragraphes supplémentaires ;</li>
 <li>les classes sont nettoyées et dédupliquées ;</li>
 <li>les attributs sont validés et échappés ;</li>
 <li><code>class</code> ne peut pas être remplacé via <code>attributes</code>.</li>
@@ -8549,7 +5466,8 @@ alignées en haut à gauche, et des en-têtes en gras.</p>
 <ul>
 <li><code>component_classes()</code> ;</li>
 <li><code>component_attributes()</code> ;</li>
-<li><code>wp_kses_post()</code>.</li>
+<li><code>wp_kses_post()</code> ;</li>
+<li><code>component_bool()</code>.</li>
 </ul>
 <h5>Dépendance de l’éditeur WordPress</h5>
 <p><code>.rte</code> et le format <code>.intro</code> sont définis dans <code>assets/components/text/text.scss</code>.
@@ -8559,6 +5477,39 @@ pour Intro. Forge conserve le composant <code>text</code> lors du nettoyage.</p>
 <p>Le composant <code>intro</code> a été retiré. Pour une introduction éditoriale, utiliser
 <code>component('text', ['text' =&gt; $text, 'classes' =&gt; 'intro'])</code>. La strate <code>intro</code>
 et le format Intro du WYSIWYG restent disponibles.</p>
+<h5>Paragraphe explicite</h5>
+<p>L'option <code>paragraph</code> vaut <code>false</code> par défaut. Le composant ne détecte pas
+le type de contenu pour ajouter automatiquement des paragraphes.</p>
+<p>Pour du texte brut ou un WYSIWYG light :</p>
+<pre><code class="language-php"><span class="hljs-title function_ invoke__">component</span>(<span class="hljs-string">&#x27;text&#x27;</span>, [
+    <span class="hljs-string">&#x27;text&#x27;</span> =&gt; <span class="hljs-string">&#x27;Une information &lt;strong&gt;importante&lt;/strong&gt;.&lt;br&gt;La suite.&#x27;</span>,
+    <span class="hljs-string">&#x27;paragraph&#x27;</span> =&gt; <span class="hljs-literal">true</span>,
+]);
+</code></pre>
+<p>Produit :</p>
+<pre><code class="language-html"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Une information <span class="hljs-tag">&lt;<span class="hljs-name">strong</span>&gt;</span>importante<span class="hljs-tag">&lt;/<span class="hljs-name">strong</span>&gt;</span>.<span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>La suite.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+</code></pre>
+<p>Le WYSIWYG light du projet fournit du texte avec d'éventuelles balises
+<code>&lt;strong&gt;</code> et <code>&lt;br&gt;</code>, sans paragraphes. Cette option permet donc d'en créer
+un explicitement au rendu, sans modifier le contenu enregistré.</p>
+<p>Pour du HTML contenant déjà des blocs, laisser l'option désactivée :</p>
+<pre><code class="language-php"><span class="hljs-title function_ invoke__">component</span>(<span class="hljs-string">&#x27;text&#x27;</span>, [
+    <span class="hljs-string">&#x27;text&#x27;</span> =&gt; <span class="hljs-string">&#x27;&lt;p&gt;Premier paragraphe.&lt;/p&gt;&lt;p&gt;Second paragraphe.&lt;/p&gt;&#x27;</span>,
+]);
+</code></pre>
+<p>L'option entoure tout le contenu d'un unique <code>&lt;p&gt;</code> ; elle ne remplace pas
+<code>wpautop()</code>, ne découpe pas les retours à la ligne et ne corrige pas des
+paragraphes imbriqués. Le contenu reste nettoyé par <code>wp_kses_post()</code>.</p>
+<h5>Modèle de champs ACF pour Forge</h5>
+<p>Le manifeste propose le champ <strong>Texte</strong> (<code>text</code>) dans
+« Ajouter les champs d’un composant ». C’est un modèle éditorial copié et
+modifiable ; il ne crée pas de groupe ACF global. Dans une strate Forge, son
+insertion ajoute aussi la dépendance au composant.</p>
+<pre><code class="language-php"><span class="hljs-title function_ invoke__">component</span>(<span class="hljs-string">&#x27;text&#x27;</span>, [<span class="hljs-string">&#x27;text&#x27;</span> =&gt; <span class="hljs-variable">$args</span>[<span class="hljs-string">&#x27;text&#x27;</span>] ?? <span class="hljs-string">&#x27;&#x27;</span>]);
+</code></pre>
+<p>Le champ utilise un WYSIWYG Full avec paragraphes.</p>
             </aside>
         </section>
         <section class="design-system-section design-system-section--component" id="component-tab">
@@ -8929,7 +5880,7 @@ préférer un template métier dédié.</p>
         <section class="design-system-section design-system-section--component" id="component-title">
             <div class="design-system-demo">
                 <h2 class="design-system-section-title"><code>title</code></h2>
-                <p class="design-system-note">Version 1.0.0</p>
+                <p class="design-system-note">Version 1.1.0</p>
                 <div class="design-system-preview design-system-preview--stack">
                     <h1 class="title title-1">Titre de niveau 1</h1>
                     <h2 class="title title-2">Titre de niveau 2</h2>
@@ -9026,7 +5977,242 @@ avant l'appel :</p>
 <li><code>component_attributes()</code> ;</li>
 <li><code>wp_kses_post()</code>.</li>
 </ul>
+<h5>Modèle de champs ACF pour Forge</h5>
+<p>Le manifeste propose le champ <strong>Titre</strong> (<code>title</code>) dans
+« Ajouter les champs d’un composant ». C’est un modèle éditorial copié et
+modifiable ; il ne crée pas de groupe ACF global. Dans une strate Forge, son
+insertion ajoute aussi la dépendance au composant.</p>
+<pre><code class="language-php"><span class="hljs-title function_ invoke__">component</span>(<span class="hljs-string">&#x27;title&#x27;</span>, [<span class="hljs-string">&#x27;title&#x27;</span> =&gt; <span class="hljs-variable">$args</span>[<span class="hljs-string">&#x27;title&#x27;</span>] ?? <span class="hljs-string">&#x27;&#x27;</span>]);
+</code></pre>
+<p>Le champ utilise un WYSIWYG Light pour le texte et le gras inline.</p>
             </aside>
+        </section>
+        <section class="design-system-section design-system-section--component" id="component-popover">
+            <div class="design-system-demo">
+                <h2 class="design-system-section-title"><code>popover</code></h2>
+                <p class="design-system-note">Version 1.0.0</p>
+                <div class="design-system-preview">
+                    <link rel="stylesheet" id="split-components-popover-popover" href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/css/components/popover/popover.css?ver=1798369959" media="all">
+
+<div class="popover popover-top popover-align-center" data-popover data-module="components/popover">
+    <button type="button" class="btn popover-trigger" popovertarget="popover-12" aria-controls="popover-12" style="anchor-name: --popover-12">
+            En savoir plus        </button>
+
+    <div
+        id="popover-12"
+        class="popover-content"
+        popover
+        data-lenis-prevent
+        style="position-anchor: --popover-12">
+        <div class="popover-body rte">
+            <p>Un complément d’information ouvert au clic, accessible au clavier.</p><p><a href="#component-popover">Exemple de lien dans le cadre</a></p>        </div>
+
+                    <button
+                type="button"
+                class="popover-close"
+                popovertarget="popover-12"
+                popovertargetaction="hide">
+                <span class="sr-only">Fermer les informations</span>
+            </button>
+            </div>
+</div>
+                </div>
+            </div>
+            <aside class="design-system-readme"><h4>Composant <code>popover</code></h4>
+<p>Affiche un contenu éditorial dans un cadre flottant ouvert au clic sur un
+bouton (pattern « toggletip »). Le cadre s’affiche dans la couche supérieure du
+navigateur : il ne pousse pas le contenu et n’est pas rogné par un parent en
+<code>overflow: hidden</code> ou une section en <code>100vh</code>.</p>
+<p>Exemple d’usage : un complément de description pour une image ou un contenu
+éditorial. La strate ou la card appelante fournit explicitement ces données.</p>
+<h5>Utilisation</h5>
+<pre><code class="language-php"><span class="hljs-title function_ invoke__">component</span>(<span class="hljs-string">&#x27;popover&#x27;</span>, [
+    <span class="hljs-string">&#x27;id&#x27;</span> =&gt; <span class="hljs-string">&#x27;image-description-1&#x27;</span>,
+    <span class="hljs-string">&#x27;label&#x27;</span> =&gt; <span class="hljs-title function_ invoke__">__</span>(<span class="hljs-string">&#x27;Description de l’image&#x27;</span>, <span class="hljs-string">&#x27;theme&#x27;</span>),
+    <span class="hljs-string">&#x27;content&#x27;</span> =&gt; <span class="hljs-variable">$description</span>,
+    <span class="hljs-string">&#x27;placement&#x27;</span> =&gt; <span class="hljs-string">&#x27;top&#x27;</span>,
+    <span class="hljs-string">&#x27;align&#x27;</span> =&gt; <span class="hljs-string">&#x27;right&#x27;</span>,
+    <span class="hljs-string">&#x27;close_label&#x27;</span> =&gt; <span class="hljs-title function_ invoke__">__</span>(<span class="hljs-string">&#x27;Fermer la description de l’image&#x27;</span>, <span class="hljs-string">&#x27;theme&#x27;</span>),
+    <span class="hljs-string">&#x27;trigger_classes&#x27;</span> =&gt; <span class="hljs-string">&#x27;&#x27;</span>,
+    <span class="hljs-string">&#x27;classes&#x27;</span> =&gt; <span class="hljs-string">&#x27;image-description&#x27;</span>,
+    <span class="hljs-string">&#x27;attributes&#x27;</span> =&gt; [<span class="hljs-string">&#x27;data-tracking&#x27;</span> =&gt; <span class="hljs-string">&#x27;image-description&#x27;</span>],
+]);
+</code></pre>
+<h5>Payload</h5>
+<table>
+<thead>
+<tr>
+<th>Clé</th>
+<th>Type</th>
+<th>Défaut</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>label</code></td>
+<td><code>scalar|Stringable</code></td>
+<td><code>''</code></td>
+<td>Texte du bouton, obligatoire</td>
+</tr>
+<tr>
+<td><code>content</code></td>
+<td><code>scalar|Stringable</code></td>
+<td><code>''</code></td>
+<td>Contenu HTML éditorial, obligatoire</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td><code>string</code></td>
+<td>identifiant unique</td>
+<td><code>id</code> du cadre, utilisable par <code>aria-details</code></td>
+</tr>
+<tr>
+<td><code>placement</code></td>
+<td><code>'top'|'bottom'</code></td>
+<td><code>'top'</code></td>
+<td>Position préférée du cadre par rapport au bouton</td>
+</tr>
+<tr>
+<td><code>align</code></td>
+<td><code>'center'|'left'|'right'</code></td>
+<td><code>'center'</code></td>
+<td>Alignement horizontal du cadre : centré sur le bouton, ferré sur son bord gauche ou sur son bord droit</td>
+</tr>
+<tr>
+<td><code>close_label</code></td>
+<td><code>scalar|Stringable</code></td>
+<td><code>''</code></td>
+<td>Nom accessible du bouton de fermeture. Vide : pas de bouton de fermeture</td>
+</tr>
+<tr>
+<td><code>trigger_classes</code></td>
+<td><code>string|array</code></td>
+<td><code>''</code></td>
+<td>Classes supplémentaires du bouton</td>
+</tr>
+<tr>
+<td><code>classes</code></td>
+<td><code>string|array</code></td>
+<td><code>''</code></td>
+<td>Classes supplémentaires du conteneur</td>
+</tr>
+<tr>
+<td><code>attributes</code></td>
+<td><code>array</code></td>
+<td><code>[]</code></td>
+<td>Attributs supplémentaires du conteneur</td>
+</tr>
+</tbody>
+</table>
+<p>Un <code>label</code> ou un <code>content</code> vide ne produit aucun HTML. Toute valeur de
+<code>placement</code> autre que <code>bottom</code> vaut <code>top</code>, toute valeur d’<code>align</code> autre que
+<code>left</code> ou <code>right</code> vaut <code>center</code>.</p>
+<p>Choisir <code>right</code> pour un bouton placé à droite de son conteneur et <code>left</code> pour
+un bouton placé à gauche : le cadre s’étend alors vers l’intérieur.</p>
+<h5>Rendu</h5>
+<pre><code class="language-html"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;popover popover-top popover-align-right&quot;</span> <span class="hljs-attr">data-popover</span> <span class="hljs-attr">data-module</span>=<span class="hljs-string">&quot;components/popover&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn popover-trigger&quot;</span> <span class="hljs-attr">popovertarget</span>=<span class="hljs-string">&quot;ID&quot;</span> <span class="hljs-attr">aria-controls</span>=<span class="hljs-string">&quot;ID&quot;</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;anchor-name: --ID&quot;</span>&gt;</span>…<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;ID&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;popover-content&quot;</span> <span class="hljs-attr">popover</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;position-anchor: --ID&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;popover-body rte&quot;</span>&gt;</span>…<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;popover-close&quot;</span> <span class="hljs-attr">popovertarget</span>=<span class="hljs-string">&quot;ID&quot;</span> <span class="hljs-attr">popovertargetaction</span>=<span class="hljs-string">&quot;hide&quot;</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;sr-only&quot;</span>&gt;</span>Fermer la description de l’image<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+</code></pre>
+<ul>
+<li>Le bouton d’ouverture est rendu par le composant <code>btn</code>.</li>
+<li>Le contenu passe par <code>wp_kses_post()</code>.</li>
+<li>Le <code>label</code> est échappé par <code>btn</code>, le <code>close_label</code> par <code>esc_html()</code>.</li>
+</ul>
+<h5>Accessibilité et interactions</h5>
+<ul>
+<li>L’attribut natif <code>popover</code> gère l’ouverture et la fermeture au clic sur le
+bouton, la fermeture par <code>Escape</code> et au clic extérieur, ainsi que l’état
+<code>aria-expanded</code> exposé par le bouton.</li>
+<li>Au clavier, la tabulation suivante après le bouton entre dans le cadre.</li>
+<li>Avec <code>close_label</code>, un bouton de fermeture natif (<code>popovertargetaction=&quot;hide&quot;</code>)
+s’affiche en haut à droite du cadre. Il est placé après la description dans
+le DOM : le lecteur d’écran lit d’abord le contenu, et la tabulation passe par
+ses liens avant d’atteindre « Fermer ». Il reste collé en haut du cadre quand
+celui-ci défile. Sa zone cliquable fait 32 × 32 px et sa croix, dessinée en
+CSS, utilise la couleur du texte. Après fermeture, le navigateur rend le
+focus au bouton d’ouverture.</li>
+<li>Fournir un libellé précis (« Fermer la description de l’image ») plutôt
+qu’un simple « Fermer » lorsque plusieurs popovers coexistent sur la page.</li>
+<li>Le contenu reste dans le DOM : une image peut le référencer avec
+<code>aria-details</code>.</li>
+<li>Les animations respectent <code>prefers-reduced-motion</code>.</li>
+</ul>
+<h5>Fermeture au défilement</h5>
+<p>Le cadre se ferme lorsque son bouton n’est plus visible : sorti du viewport ou
+passé sous le header fixe (<code>--header-height</code> est retiré de la zone observée).
+Si le focus était dans le cadre, il revient au bouton sans faire défiler la
+page. Tant que le bouton reste visible, le défilement ne ferme pas le cadre.</p>
+<h5>Défilement</h5>
+<p>Un contenu plus haut que le cadre défile dans <code>.popover-content</code> ouvert
+(<code>overflow-y: auto</code>) ; la croix de fermeture reste visible (<code>position: sticky</code>).
+Lorsque le module limite la hauteur entre le header et le bouton,
+<code>.popover-content</code> reçoit <code>is-height-limited</code>, un <code>max-height</code> calculé et
+<code>min-height: 0</code> (le minimum de 300 px ne s’applique plus).</p>
+<p><code>.popover-content</code> porte <code>data-lenis-prevent</code>, afin que Lenis laisse la molette
+et le trackpad au cadre, et <code>overscroll-behavior: contain</code> empêche
+la page de prendre le relais en bout de contenu.</p>
+<p>Pendant l’ouverture, le module bloque aussi la molette sur le cadre lorsqu’il
+ne peut plus défiler dans la direction demandée (contenu court ou bout
+atteint). Sans cela, le navigateur ferait défiler la page en scroll natif, hors
+de Lenis, et un conteneur aimanté comme la strate <code>snap</code> réalignerait la page
+derrière le cadre. La molette en dehors du cadre fait toujours défiler la page,
+ce qui ferme le cadre dès que son bouton sort de l’écran.</p>
+<h5>Positionnement</h5>
+<ul>
+<li>Le module <code>components/popover</code> choisit le côté du cadre dans tous les
+navigateurs, à l’ouverture, au défilement et au redimensionnement. Il pose
+<code>data-side=&quot;top&quot;</code> ou <code>data-side=&quot;bottom&quot;</code> sur <code>.popover-content</code>. Les replis
+CSS <code>position-try</code> ne sont pas utilisés pour ce choix : leur comportement
+diffère selon les navigateurs, notamment Firefox.</li>
+<li>Le côté demandé par <code>placement</code> est retenu si le cadre y tient entier, puis
+l’autre côté. S’il ne tient entier d’aucun côté, il s’ouvre du côté qui offre
+le plus de hauteur, avec un <code>max-height</code> réduit à cette place. Son contenu
+défile alors, le bouton de fermeture restant collé en haut.</li>
+<li>Avec le positionnement d’ancre CSS (<code>anchor-name</code>, <code>position-area</code>), le CSS
+colle le cadre au bouton selon <code>data-side</code> et l’alignement demandé.
+<code>flip-inline</code> inverse l’alignement horizontal lorsqu’il manque de place.
+Sans ce support, le module calcule aussi <code>top</code> et <code>left</code>.</li>
+<li>Le cadre est dans le top layer du navigateur : il passe au-dessus du header
+fixe quel que soit son <code>z-index</code>. Pour ne jamais le recouvrir, la bande de
+<code>--header-height</code> est exclue de la place disponible au-dessus du bouton
+(<code>top: var(--header-height)</code> côté CSS, même calcul côté JavaScript), et
+<code>max-height</code> déduit aussi la hauteur du header.</li>
+<li>Si le bouton lui-même défile sous le header, le cadre se ferme (voir
+« Fermeture au défilement ») : il ne recouvre donc jamais le header.</li>
+</ul>
+<h5>Personnalisation</h5>
+<p>Variables CSS : <code>--popover-background</code>, <code>--popover-color</code>, <code>--popover-border</code>.</p>
+<h5>Attributs protégés</h5>
+<p>Le composant contrôle <code>class</code>, <code>data-module</code> et <code>data-popover</code> sur le
+conteneur.</p>
+<h5>Dépendances</h5>
+<ul>
+<li><code>assets/components/popover/popover.scss</code> (split) ;</li>
+<li><code>assets/components/popover/popover.js</code> ;</li>
+<li>composant <code>btn</code> ;</li>
+<li><code>component_string()</code>, <code>normalize_args()</code>, <code>component_classes()</code>, <code>component_attributes()</code> et <code>wp_kses_post()</code>.</li>
+</ul>
+<h5>Intégration au starter</h5>
+<p>Le manifeste <code>popover.json</code> déclare le CSS split, le JavaScript hydraté et les
+composants <code>btn</code> et <code>text</code> (styles <code>.rte</code>). L’import split dans <code>assets/app.scss</code>
+permet la compilation ; le helper <code>component()</code> enregistre la feuille au rendu.
+Le Design System propose un exemple dans Composants → Popover.
+Le navigateur doit prendre en charge l’API native Popover ; le positionnement
+JavaScript assure le repli si les ancres CSS ne sont pas disponibles.
+La destruction du module ferme le cadre, annule ses RAF et retire ses listeners
+et observers. Un petit écran n’impose pas une largeur minimale de 300 px.</p>
+<p>Contrôles : <code>php -l</code> du template, contrats PHP des composants et
+<code>node web/wp-content/themes/starterkit-lonsdale-2027/tests/popover-browser-contract.mjs</code>
+(Chrome isolé, ancres CSS natives et repli JavaScript, sans serveur WordPress).</p>
+</aside>
         </section>
         <section class="design-system-section design-system-section--component" id="component-tooltip">
             <div class="design-system-demo">
@@ -9042,12 +6228,12 @@ avant l'appel :</p>
     <button
         class="trigger-button"
         type="button"
-        aria-describedby="tooltip-12">
+        aria-describedby="tooltip-13">
         API    </button>
 
     <span
         class="tooltip-content"
-        id="tooltip-12"
+        id="tooltip-13"
         role="tooltip">
         Application Programming Interface    </span>
 </span>
@@ -9148,7 +6334,7 @@ de traduction ou de contenu PHP.</p>
         <section class="design-system-section design-system-section--component" id="component-video">
             <div class="design-system-demo">
                 <h2 class="design-system-section-title"><code>video</code></h2>
-                <p class="design-system-note">Version 1.0.0</p>
+                <p class="design-system-note">Version 1.0.1</p>
                 <div class="design-system-preview design-system-preview--media">
                     <div class="video" data-type="youtube" data-autoplay="false" data-autoplay-src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0&amp;autoplay=1&amp;mute=1" data-module="components/video" data-context="@visible true">
             <iframe
@@ -9350,7 +6536,7 @@ ne contourne jamais le clic obligatoire.</p>
         <div class="footer-brand">
             <a class="footer-logo" href="/" aria-label="Starter kit 2027">
                 <svg class="icon icon-logo" width="54" height="55" aria-hidden="true" focusable="false">
-    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg#logo"></use>
+    <use href="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/img/icons.svg?ver=1798369960#logo"></use>
 </svg>
                 <span>Starter kit 2027</span>
             </a>
@@ -9367,11 +6553,6 @@ ne contourne jamais le clic obligatoire.</p>
     </div>
 </footer>
 <script id="forge-design-system-js-module" src="/starterkit-lonsdale-2027/assets/boot.js?ver=1794653906" type="module"></script>
-<script id="app-js-js-extra">
-var ParamsData = {"ajaxUrl":"/wp-admin/admin-ajax.php","nonce":"defc338493"};
-//# sourceURL=app-js-js-extra
-</script>
-<script id="app-js-js" defer src="/starterkit-lonsdale-2027/wp-content/themes/starterkit-lonsdale-2027/assets/js/app.js?ver=1794832314"></script>
 
 </body>
 </html>
