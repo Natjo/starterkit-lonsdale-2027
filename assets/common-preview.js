@@ -65,7 +65,7 @@ export default function initCommonPreview(form) {
                     return response.json();
                 }).catch(error => { staticPreviews = undefined; throw error; });
             const previews = await staticPreviews;
-            const params = [...url.searchParams].filter(([key]) => key.startsWith(region + '_') || (region === 'footer' && key === 'forge_footer'));
+            const params = [...url.searchParams].filter(([key]) => key.startsWith(region + '_') || key === 'forge_' + region);
             params.sort(([first], [second]) => first < second ? -1 : first > second ? 1 : 0);
             const html = previews[region]?.[new URLSearchParams(params).toString()];
             if (typeof html !== 'string') throw new Error('Configuration indisponible.');
@@ -86,7 +86,7 @@ export default function initCommonPreview(form) {
         try {
             const parsed = new DOMParser().parseFromString(await readFragment(url, region, request.signal), 'text/html');
             if (request.signal.aborted || requests.get(region) !== request) return;
-            const selector = region === 'header' ? 'header[id^="header-nav"]' : '[data-common-footer-slot]';
+            const selector = region === 'header' ? 'header[id^="header-nav"]' : `[data-common-${region}-slot]`;
             const source = parsed.querySelector(selector);
             const previous = demo.querySelector(':scope > ' + selector);
             if (!source || !previous || (region === 'header' && !moduleNames.has(source.id))) throw new Error('Aperçu incomplet.');
@@ -127,17 +127,27 @@ export default function initCommonPreview(form) {
             if (!requests.size) demo.removeAttribute('aria-busy');
         }
     };
+    // Newsletter forms demonstrate their fields without subscribing from the DS.
+    demo.addEventListener('submit', (event) => {
+        if (event.target instanceof HTMLFormElement && event.target.matches('.newsletter-form')) event.preventDefault();
+    }, { signal: events.signal });
     form.querySelector('[data-common-apply]').hidden = true;
     form.addEventListener('change', (event) => {
         if (!event.target.name) return;
         if (event.target.name === 'header_navigation') updateDescription();
         if (event.target.name === 'footer_type') updateFooterOptions();
-        update(event.target.name === 'forge_footer' || event.target.name.startsWith('footer_') ? 'footer' : 'header');
+        const name = event.target.name;
+        const region = name === 'forge_prefooter' ? 'prefooter'
+            : name.startsWith('breadcrumb_') ? 'breadcrumb'
+            : name === 'forge_footer' || name.startsWith('footer_') ? 'footer' : 'header';
+        update(region);
     }, { signal: events.signal });
     form.addEventListener('submit', (event) => {
         event.preventDefault();
         if (form.querySelector('[name="header_navigation"]')) update('header');
         if (form.querySelector('[name="footer_type"], [name="forge_footer"]:not(:disabled)')) update('footer');
+        if (form.querySelector('[name="forge_prefooter"]:not(:disabled)')) update('prefooter');
+        if (form.querySelector('[name="breadcrumb_visible"]:not(:disabled)')) update('breadcrumb');
     }, { signal: events.signal });
     return () => {
         events.abort();
