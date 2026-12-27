@@ -13,7 +13,7 @@ export default function initCommonPreview(form) {
         });
     };
     scopeFooterSearch(demo.querySelector('[data-common-footer-slot]'));
-    // Each header owns direct #nav and .btn-nav rules: keep one stylesheet active.
+    // Keep only the selected split variant active; the standard header is critical.
     const selectHeaderStyles = (id) => {
         if (!id) return;
         const selected = `split-common-${id}-${id}`;
